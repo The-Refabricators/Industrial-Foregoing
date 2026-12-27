@@ -37,7 +37,8 @@
     "java": ">=21",
     "fabric-api": "*",
     "neoport": "*",
-    "titanium": "*"
+    "titanium": "*",
+    "forgeconfigapiport": "*"
   },
   "suggests": {
     "jei": "*",
