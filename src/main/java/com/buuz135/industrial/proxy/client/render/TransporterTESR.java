@@ -118,6 +118,7 @@ public class TransporterTESR implements BlockEntityRenderer<TransporterTile> {
 
     @Override
     public void render(TransporterTile tile, float partialTicks, PoseStack stack, MultiBufferSource buffer, int combinedLightIn, int combinedOverlayIn) {
+        com.buuz135.industrial.proxy.client.model.TransportStorageModels.renderTransporterUpgrades(tile, stack, buffer, combinedLightIn, combinedOverlayIn);
         Map<Direction, TransporterType> transporters = tile.getTransporterTypeMap();
         for (Direction direction : transporters.keySet()) {
             if (transporters.get(direction).getAction() == TransporterTypeFactory.TransporterAction.EXTRACT) {

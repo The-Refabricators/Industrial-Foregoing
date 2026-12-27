@@ -1,83 +1,107 @@
 package com.buuz135.industrial.proxy.client.model;
 
-import com.acula.neoport.neoforge.client.event.ModelEvent;
-import com.acula.neoport.neoforge.client.model.SimpleModelState;
-import com.buuz135.industrial.block.transportstorage.ConveyorBlock;
 import com.buuz135.industrial.api.conveyor.ConveyorUpgradeFactory;
+import com.buuz135.industrial.api.transporter.TransporterType;
 import com.buuz135.industrial.api.transporter.TransporterTypeFactory;
-import com.buuz135.industrial.module.ModuleTransportStorage;
-import com.buuz135.industrial.utils.Reference;
-import com.hrznstudio.titanium.event.handler.EventManager;
-import com.mojang.math.Transformation;
+import com.buuz135.industrial.api.conveyor.ConveyorUpgrade;
+import com.buuz135.industrial.block.transportstorage.tile.ConveyorTile;
+import com.buuz135.industrial.block.transportstorage.tile.TransporterTile;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.List;
+import com.buuz135.industrial.block.transportstorage.ConveyorBlock;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.Material;
-import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 
 /** Client-only model loading hooks for conveyors and transporters. */
 public final class TransportStorageModels {
 
     public static HashMap<ResourceLocation, BakedModel> CONVEYOR_UPGRADES_CACHE = new HashMap<>();
     public static HashMap<ResourceLocation, BakedModel> TRANSPORTER_CACHE = new HashMap<>();
+    private static final Set<ResourceLocation> TRANSPORTER_MODELS = new HashSet<>();
+    private static final Set<ResourceLocation> CONVEYOR_MODELS = new HashSet<>();
 
     private TransportStorageModels() {}
 
+    public static void renderConveyorUpgrades(ConveyorTile tile, PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
+        BlockState state = tile.getBlockState();
+        for (ConveyorUpgrade upgrade : tile.getUpgradeMap().values()) {
+            if (upgrade == null) continue;
+            BakedModel model = CONVEYOR_UPGRADES_CACHE.get(upgrade.getFactory().getModel(upgrade.getSide(), tile.getFacing()));
+            if (model != null) renderModel(model, tile.getBlockState(), stack, buffer, light, overlay);
+        }
+    }
+
+    public static void renderTransporterUpgrades(TransporterTile tile, PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
+        for (TransporterType type : tile.getTransporterTypeMap().values()) {
+            if (type == null) continue;
+            BakedModel model = TRANSPORTER_CACHE.get(type.getFactory().getModel(type.getSide(), type.getAction()));
+            if (model != null) renderModel(model, tile.getBlockState(), stack, buffer, light, overlay);
+        }
+    }
+
+    private static void renderModel(BakedModel model, BlockState state, PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
+        VertexConsumer consumer = buffer.getBuffer(RenderType.cutout());
+        RandomSource random = RandomSource.create(42);
+        for (Direction side : Direction.values()) {
+            renderQuads(model.getQuads(state, side, random), consumer, stack, light, overlay);
+        }
+        renderQuads(model.getQuads(state, null, random), consumer, stack, light, overlay);
+    }
+
+    private static void renderQuads(List<BakedQuad> quads, VertexConsumer consumer, PoseStack stack, int light, int overlay) {
+        for (BakedQuad quad : quads) {
+            consumer.putBulkData(stack.last(), quad, 1f, 1f, 1f, 1f, light, overlay);
+        }
+    }
+
     public static void init() {
-        EventManager.mod(ModelEvent.BakingCompleted.class).process(TransportStorageModels::bakingCompleted).subscribe();
-        EventManager.mod(ModelEvent.ModifyBakingResult.class).process(TransportStorageModels::modifyBakingResult).subscribe();
-    }
-
-    private static void bakingCompleted(ModelEvent.BakingCompleted event) {
-        var models = event.getModels();
-        var modelBakery = event.getModelBakery();
-        for (TransporterTypeFactory transporterTypeFactory : TransporterTypeFactory.FACTORIES) {
-            for (Direction upgradeFacing : transporterTypeFactory.getValidFacings()) {
-                for (TransporterTypeFactory.TransporterAction actions : TransporterTypeFactory.TransporterAction.values()) {
-                    try {
-                        ResourceLocation resourceLocation = transporterTypeFactory.getModel(upgradeFacing, actions);
-                        var modelResourceLocation = new ModelResourceLocation(resourceLocation, "standalone");
-                        UnbakedModel unbakedModel = event.getModelBakery().getModel(resourceLocation);
-                        ModelBaker baker = modelBakery.new ModelBakerImpl((modelLoc, material) -> material.sprite(), modelResourceLocation);
-                        BakedModel bakedModel = unbakedModel.bake(baker, Material::sprite, new SimpleModelState(Transformation.identity()));
-                        TRANSPORTER_CACHE.put(resourceLocation, bakedModel);
-                    } catch (Exception e) {
-                        e.printStackTrace();
+        ModelLoadingPlugin.register(context -> {
+            Set<ResourceLocation> all = new HashSet<>();
+            for (TransporterTypeFactory factory : TransporterTypeFactory.FACTORIES) {
+                for (Direction facing : factory.getValidFacings()) {
+                    for (TransporterTypeFactory.TransporterAction action : TransporterTypeFactory.TransporterAction.values()) {
+                        ResourceLocation id = factory.getModel(facing, action);
+                        TRANSPORTER_MODELS.add(id);
+                        all.add(id);
                     }
                 }
             }
-        }
-        for (ConveyorUpgradeFactory conveyorUpgradeFactory : ConveyorUpgradeFactory.FACTORIES) {
-            for (Direction upgradeFacing : conveyorUpgradeFactory.getValidFacings()) {
-                for (Direction conveyorFacing : ConveyorBlock.FACING.getPossibleValues()) {
-                    try {
-                        ResourceLocation resourceLocation = conveyorUpgradeFactory.getModel(upgradeFacing, conveyorFacing);
-                        var modelResourceLocation = new ModelResourceLocation(resourceLocation, "standalone");
-                        UnbakedModel unbakedModel = event.getModelBakery().getModel(resourceLocation);
-                        ModelBaker baker = modelBakery.new ModelBakerImpl((modelLoc, material) -> material.sprite(), modelResourceLocation);
-                        CONVEYOR_UPGRADES_CACHE.put(resourceLocation, unbakedModel.bake(baker, Material::sprite, new SimpleModelState(Transformation.identity())));
-                    } catch (Exception e) {
-                        e.printStackTrace();
+            for (ConveyorUpgradeFactory factory : ConveyorUpgradeFactory.FACTORIES) {
+                for (Direction upgradeFacing : factory.getValidFacings()) {
+                    for (Direction conveyorFacing : ConveyorBlock.FACING.getPossibleValues()) {
+                        ResourceLocation id = factory.getModel(upgradeFacing, conveyorFacing);
+                        CONVEYOR_MODELS.add(id);
+                        all.add(id);
                     }
                 }
             }
-        }
-    }
-
-    private static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
-        for (ModelResourceLocation resourceLocation : event.getModels().keySet()) {
-            if (resourceLocation.id().getNamespace().equals(Reference.MOD_ID)) {
-                if (resourceLocation.id().getPath().contains("transporter") && !resourceLocation.id().getPath().contains("transporters/") && !resourceLocation.id().getPath().contains("type")) {
-                    event.getModels().put(resourceLocation, new TransporterBlockModel(event.getModels().get(resourceLocation)));
+            context.addModels(all);
+            context.modifyModelAfterBake().register((model, afterBakeContext) -> {
+                ResourceLocation id = afterBakeContext.resourceId();
+                ModelResourceLocation topLevel = afterBakeContext.topLevelId();
+                if (topLevel != null && "standalone".equals(topLevel.variant())) {
+                    if (TRANSPORTER_MODELS.contains(id)) {
+                        TRANSPORTER_CACHE.put(id, model);
+                    }
+                    if (CONVEYOR_MODELS.contains(id)) {
+                        CONVEYOR_UPGRADES_CACHE.put(id, model);
+                    }
                 }
-                if (resourceLocation.id().getPath().contains("conveyor") && !resourceLocation.id().getPath().contains("upgrade")) {
-                    event.getModels().put(resourceLocation, new ConveyorBlockModel(event.getModels().get(resourceLocation)));
-                }
-            }
-        }
+                return model;
+            });
+        });
     }
 }

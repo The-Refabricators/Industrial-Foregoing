@@ -71,6 +71,7 @@ public class FluidConveyorTESR implements BlockEntityRenderer<ConveyorTile> {
 
     @Override
     public void render(ConveyorTile te, float p_225616_2_, PoseStack matrixStack, MultiBufferSource typeBuffer, int p_225616_5_, int p_225616_6_) {
+        com.buuz135.industrial.proxy.client.model.TransportStorageModels.renderConveyorUpgrades(te, matrixStack, typeBuffer, p_225616_5_, p_225616_6_);
         if (te.getTank().getFluidAmount() > 0) {
             int x = te.getBlockPos().getX();
             int y = te.getBlockPos().getY();

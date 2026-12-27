@@ -46,7 +46,6 @@ import com.hrznstudio.titanium.reward.RewardGiver;
 import com.hrznstudio.titanium.reward.RewardManager;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -59,7 +58,6 @@ import com.acula.neoport.fml.ModContainer;
 import com.acula.neoport.fml.event.lifecycle.FMLClientSetupEvent;
 import com.acula.neoport.fml.event.lifecycle.FMLCommonSetupEvent;
 import com.acula.neoport.neoforge.client.event.ClientTickEvent;
-import com.acula.neoport.neoforge.client.event.ModelEvent;
 import com.acula.neoport.neoforge.client.event.RegisterKeyMappingsEvent;
 import com.acula.neoport.neoforge.client.event.RegisterMenuScreensEvent;
 import com.acula.neoport.neoforge.common.NeoForgeMod;
@@ -100,10 +98,6 @@ public class IndustrialForegoing extends ModuleController {
         if (dist.isClient()) {
             modBus.register(ClientProxy.class);
             EventManager.mod(FMLClientSetupEvent.class).process(fmlClientSetupEvent -> fmlClientSetupEvent.enqueueWork(() -> new ClientProxy().run())).subscribe();
-            EventManager.mod(ModelEvent.RegisterAdditional.class).process(modelRegistryEvent -> {
-                modelRegistryEvent.register(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/catears"), "standalone"));
-                modelRegistryEvent.register(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "item/clean_hydroponic_simulation_processor"), "standalone"));
-            }).subscribe();
             this.initClient();
         }
 
@@ -184,10 +178,6 @@ public class IndustrialForegoing extends ModuleController {
         EventManager.mod(RegisterMenuScreensEvent.class).process(registerMenuScreensEvent -> {
             registerMenuScreensEvent.register((MenuType<? extends ContainerTransporter>) ContainerTransporter.TYPE.get(), GuiTransporter::new);
             registerMenuScreensEvent.register((MenuType<? extends ContainerConveyor>) ContainerConveyor.TYPE.get(), GuiConveyor::new);
-        }).subscribe();
-        EventManager.mod(ModelEvent.BakingCompleted.class).process(event -> {
-            ClientProxy.ears_baked = event.getModels().get(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/catears"), "standalone"));
-            ClientProxy.HYDROPONIC_SIM_PROCESSOR = event.getModels().get(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "item/clean_hydroponic_simulation_processor"), "standalone"));
         }).subscribe();
         ClientProxy.OPEN_BACKPACK = new KeyMapping("key.industrialforegoing.backpack.desc", -1, "key.industrialforegoing.category");
         EventManager.mod(RegisterKeyMappingsEvent.class).process(event -> {

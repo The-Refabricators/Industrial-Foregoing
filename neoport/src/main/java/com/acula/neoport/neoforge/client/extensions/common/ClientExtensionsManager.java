@@ -2,7 +2,9 @@ package com.acula.neoport.neoforge.client.extensions.common;
 
 import com.acula.neoport.neoforge.fluids.FluidStack;
 import com.acula.neoport.neoforge.fluids.FluidType;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
+import net.minecraft.client.renderer.RenderType;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRenderHandler;
 import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
@@ -39,6 +41,7 @@ public final class ClientExtensionsManager {
                     return (view == null || pos == null ? extensions.getTintColor() : extensions.getTintColor(state, view, pos)) & 0xFFFFFF;
                 }
             });
+            BlockRenderLayerMap.INSTANCE.putFluid(fluid, RenderType.translucent());
             FluidVariantRendering.register(fluid, new FluidVariantRenderHandler() {
                 @Override
                 public int getColor(FluidVariant variant, @Nullable BlockAndTintGetter view, @Nullable BlockPos pos) {

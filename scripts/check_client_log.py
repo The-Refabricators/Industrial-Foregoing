@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Validate a client smoke run log and screenshot."""
+import os
+import sys
+
+
+def main():
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    log_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, "run", "logs", "latest.log")
+    shot = sys.argv[2] if len(sys.argv) > 2 else os.path.join(root, "build", "client-smoke.png")
+    if not os.path.exists(log_path):
+        print(f"FAIL: client log not found: {log_path}")
+        return 1
+    log = open(log_path, encoding="utf-8", errors="replace").read()
+    errors = []
+    if "Sound engine started" not in log:
+        errors.append("client did not finish resource loading")
+    if "Time elapsed:" not in log:
+        errors.append("client did not join the world")
+    if "Smoke GUI screen opened:" not in log:
+        errors.append("machine GUI screen did not open")
+    if "Smoke GUI screen did not open" in log:
+        errors.append("machine GUI screen failed to open")
+    if not os.path.exists(shot) or os.path.getsize(shot) < 1000:
+        errors.append(f"missing/empty screenshot: {shot}")
+    for line in log.splitlines():
+        low = line.lower()
+        if "error" in low or "exception" in low or "mixin apply failed" in low:
+            # Ignore unrelated vanilla/Fabric noise that is not from our mods.
+            if any(tag in line for tag in ("industrialforegoing", "neoport", "titanium")) and "WARN" not in line:
+                errors.append(f"error log line: {line.strip()}")
+        if "Unable to load model" in line or "missing model" in line or "Missing texture" in line:
+            if "industrialforegoing" in line or "neoport" in line:
+                errors.append(f"model error: {line.strip()}")
+    if errors:
+        for e in errors:
+            print(f"FAIL: {e}")
+        return 1
+    print("Client smoke check passed:")
+    print(f"  log: {log_path}")
+    print(f"  screenshot: {shot} ({os.path.getsize(shot)} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

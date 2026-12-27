@@ -69,8 +69,8 @@ public class ContributorsCatEarsRender extends RenderLayer<AbstractClientPlayer,
             spookyScarySkeletons(stack, buffer);
         } else if ((calendar.get(Calendar.MONTH) == Calendar.DECEMBER && type.equalsIgnoreCase("normal")) || type.equalsIgnoreCase("snowy")) {
             itsSnowyHere(stack, buffer);
-        } else if (ClientProxy.ears_baked != null) {
-            Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(stack.last(), buffer.getBuffer(RenderType.cutout()), null, ClientProxy.ears_baked, 1f, 1f, 1f, p_225628_3_, OverlayTexture.NO_OVERLAY);
+        } else if (ClientProxy.getEarsBaked() != null) {
+            Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(stack.last(), buffer.getBuffer(RenderType.entityCutoutNoCull(ResourceLocation.fromNamespaceAndPath("industrialforegoing", "textures/block/catears.png"))), null, ClientProxy.getEarsBaked(), 1f, 1f, 1f, p_225628_3_, OverlayTexture.NO_OVERLAY);
         }
         stack.popPose();
     }

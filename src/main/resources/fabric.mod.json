@@ -13,6 +13,9 @@
   "entrypoints": {
     "main": [
       "com.buuz135.industrial.IndustrialForegoingFabric"
+    ],
+    "client": [
+      "com.buuz135.industrial.IndustrialForegoingClient"
     ]
   },
   "mixins": [

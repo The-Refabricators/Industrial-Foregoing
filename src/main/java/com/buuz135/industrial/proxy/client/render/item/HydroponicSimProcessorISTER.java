@@ -29,7 +29,7 @@ public class HydroponicSimProcessorISTER extends IndustrialForegoingISTER {
         if (displayContext == ItemDisplayContext.GUI) Lighting.setupForFlatItems();
         matrix.translate(0.5, 0.5, 0.5);
         if (!Screen.hasShiftDown() || displayContext != ItemDisplayContext.GUI)
-            renderItem(stack, displayContext, false, matrix, renderer, light, overlayLight, ClientProxy.HYDROPONIC_SIM_PROCESSOR);
+            renderItem(stack, displayContext, false, matrix, renderer, light, overlayLight, ClientProxy.getHydroponicSimProcessor());
         if (stack.has(IFAttachments.HYDROPONIC_SIMULATION_PROCESSOR)) {
             var simulation = new HydroponicSimulationProcessorItem.Simulation(stack.get(IFAttachments.HYDROPONIC_SIMULATION_PROCESSOR));
             if (!simulation.getCrop().isEmpty()) {
@@ -41,7 +41,7 @@ public class HydroponicSimProcessorISTER extends IndustrialForegoingISTER {
                 }
                 Minecraft.getInstance().getItemRenderer().renderStatic(simulation.getCrop(), displayContext, light, overlayLight, matrix, renderer, Minecraft.getInstance().level, 0);
             } else if (Screen.hasShiftDown()) {
-                renderItem(stack, displayContext, false, matrix, renderer, light, overlayLight, ClientProxy.HYDROPONIC_SIM_PROCESSOR);
+                renderItem(stack, displayContext, false, matrix, renderer, light, overlayLight, ClientProxy.getHydroponicSimProcessor());
             }
         }
 

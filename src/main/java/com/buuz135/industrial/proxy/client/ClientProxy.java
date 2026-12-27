@@ -79,8 +79,13 @@ import java.util.Calendar;
 public class ClientProxy extends CommonProxy {
 
     public static ResourceLocation GUI = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/machines.png");
-    public static BakedModel ears_baked;
-    public static BakedModel HYDROPONIC_SIM_PROCESSOR;
+    public static BakedModel getEarsBaked() {
+        return Minecraft.getInstance().getModelManager().getModel(new net.minecraft.client.resources.model.ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/catears"), "standalone"));
+    }
+
+    public static BakedModel getHydroponicSimProcessor() {
+        return Minecraft.getInstance().getModelManager().getModel(new net.minecraft.client.resources.model.ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "item/clean_hydroponic_simulation_processor"), "standalone"));
+    }
 
     public static KeyMapping OPEN_BACKPACK;
 

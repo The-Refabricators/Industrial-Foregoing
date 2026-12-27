@@ -1,5 +1,5 @@
 {
   "parent": "neoforge:item/bucket",
   "loader": "neoforge:fluid_container",
-  "fluid": "industrialforegoing:ether"
+  "fluid": "industrialforegoing:ether_gas"
 }

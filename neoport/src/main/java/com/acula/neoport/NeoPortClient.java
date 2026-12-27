@@ -17,6 +17,7 @@ import com.acula.neoport.neoforge.common.NeoForgeMod;
 import com.acula.neoport.neoforge.event.entity.player.ItemTooltipEvent;
 import com.acula.neoport.neoforge.event.tick.LevelTickEvent;
 import com.acula.neoport.neoforge.registries.NeoForgeRegistries;
+import com.acula.neoport.client.NeoPortModels;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -33,6 +34,7 @@ public class NeoPortClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        NeoPortModels.register();
         LogicalSidedProvider.setClient(Minecraft::getInstance);
         LogicalSidedProvider.setServer(ServerLifecycleHooks::getCurrentServer);
         FabricModLoading.commonSetup();

@@ -43,6 +43,12 @@ loom {
     runs {
         client {
             client()
+            if (project.hasProperty('quickPlay')) {
+                programArgs '--quickPlaySingleplayer', project.property('quickPlay').toString()
+            }
+            if (project.hasProperty('smokeGui')) {
+                vmArg '-Dindustrialforegoing.smoke.openGui=true'
+            }
         }
         server {
             server()
