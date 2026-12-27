@@ -173,6 +173,19 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
     }
 
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void conflictingItemExtensionDefaultsAreOverridden(GameTestHelper ctx) throws NoSuchMethodException {
+        ctx.assertTrue(net.minecraft.world.item.ItemStack.class
+                        .getMethod("getBurnTime", net.minecraft.world.item.crafting.RecipeType.class)
+                        .getDeclaringClass() == net.minecraft.world.item.ItemStack.class,
+                "ItemStack.getBurnTime is still only a default interface method and can conflict with other mods' item stack extensions");
+        ctx.assertTrue(net.minecraft.world.item.Item.class
+                        .getMethod("shouldCauseReequipAnimation", net.minecraft.world.item.ItemStack.class, net.minecraft.world.item.ItemStack.class, boolean.class)
+                        .getDeclaringClass() == net.minecraft.world.item.Item.class,
+                "Item.shouldCauseReequipAnimation is still only a default interface method and can conflict with other mods' item extensions");
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
     public void trinketsIntegrationWorksWhenLoaded(GameTestHelper ctx) {
         if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("trinkets")) {
             ctx.succeed();

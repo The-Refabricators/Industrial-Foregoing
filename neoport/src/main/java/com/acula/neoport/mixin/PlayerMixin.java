@@ -1,12 +1,18 @@
 package com.acula.neoport.mixin;
 
 import com.acula.neoport.neoforge.common.NeoForge;
+import com.acula.neoport.neoforge.common.EffectCures;
+import com.acula.neoport.neoforge.common.extensions.IMenuTypeExtension;
 import com.acula.neoport.neoforge.common.extensions.IPlayerExtension;
 import com.acula.neoport.neoforge.event.entity.player.PlayerInteractEvent;
 import com.acula.neoport.neoforge.event.tick.PlayerTickEvent;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,8 +20,22 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.function.Consumer;
+
 @Mixin(Player.class)
 public abstract class PlayerMixin implements IPlayerExtension {
+    @Override
+    public void openMenu(MenuProvider menuProvider, Consumer<RegistryFriendlyByteBuf> extraDataWriter) {
+        if ((Object) this instanceof ServerPlayer player) IMenuTypeExtension.openMenu(player, menuProvider, extraDataWriter);
+    }
+
+    @Override
+    public void removeEffectsCuredBy(EffectCures.EffectCure cure) {
+        if ((Object) this instanceof LivingEntity living && cure == EffectCures.MILK) {
+            living.removeAllEffects();
+        }
+    }
+
     @Inject(method = "tick", at = @At("TAIL"))
     private void neoport$onTick(CallbackInfo ci) {
         NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post((Player) (Object) this));

@@ -1,5 +1,6 @@
 package com.acula.neoport.mixin;
 
+import com.acula.neoport.neoforge.capabilities.EntityCapability;
 import com.acula.neoport.neoforge.common.NeoForge;
 import com.acula.neoport.neoforge.common.extensions.IEntityExtension;
 import com.acula.neoport.neoforge.event.entity.EntityMountEvent;
@@ -7,6 +8,7 @@ import com.acula.neoport.neoforge.event.tick.EntityTickEvent;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -22,6 +24,16 @@ public abstract class EntityMixin implements IEntityExtension {
 
     @Unique
     private CompoundTag neoport$persistentData;
+
+    @Override
+    public @Nullable <T, C> T getCapability(EntityCapability<T, C> capability, C context) {
+        return capability.getCapability((Entity) (Object) this, context);
+    }
+
+    @Override
+    public @Nullable <T> T getCapability(EntityCapability<T, Void> capability) {
+        return capability.getCapability((Entity) (Object) this, null);
+    }
 
     @Override
     public CompoundTag getPersistentData() {
