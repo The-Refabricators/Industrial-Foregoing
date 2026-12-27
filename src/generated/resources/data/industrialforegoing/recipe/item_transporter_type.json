@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "industrialforegoing:item_transporter_type"
-    }
-  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
@@ -32,5 +26,14 @@
   "result": {
     "count": 2,
     "id": "industrialforegoing:item_transporter_type"
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "industrialforegoing:item_transporter_type"
+      ]
+    }
+  ]
 }

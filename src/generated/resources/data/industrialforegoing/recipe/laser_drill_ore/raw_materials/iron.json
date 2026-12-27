@@ -1,13 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:raw_materials/iron"
-      }
-    }
-  ],
   "type": "industrialforegoing:laser_drill_ore",
   "catalyst": {
     "item": "industrialforegoing:brown_laser_lens"
@@ -46,6 +37,21 @@
         "whitelist": []
       },
       "weight": 3
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:not",
+        "value": {
+          "condition": "fabric:tags_populated",
+          "registry": "minecraft:item",
+          "values": [
+            "c:raw_materials/iron"
+          ]
+        }
+      }
     }
   ]
 }

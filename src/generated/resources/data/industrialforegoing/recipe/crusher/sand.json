@@ -1,18 +1,24 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:silicon"
-      }
-    }
-  ],
   "type": "industrialforegoing:crusher",
   "input": {
     "tag": "c:sands"
   },
   "output": {
     "tag": "c:silicon"
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:not",
+        "value": {
+          "condition": "fabric:tags_populated",
+          "registry": "minecraft:item",
+          "values": [
+            "c:silicon"
+          ]
+        }
+      }
+    }
+  ]
 }

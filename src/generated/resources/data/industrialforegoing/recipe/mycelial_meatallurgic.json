@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "industrialforegoing:mycelial_meatallurgic"
-    }
-  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
@@ -29,5 +23,14 @@
   "result": {
     "count": 1,
     "id": "industrialforegoing:mycelial_meatallurgic"
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "industrialforegoing:mycelial_meatallurgic"
+      ]
+    }
+  ]
 }

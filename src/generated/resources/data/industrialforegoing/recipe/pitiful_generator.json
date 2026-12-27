@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "industrialforegoing:pitiful_generator"
-    }
-  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
@@ -32,5 +26,14 @@
   "result": {
     "count": 1,
     "id": "industrialforegoing:pitiful_generator"
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "industrialforegoing:pitiful_generator"
+      ]
+    }
+  ]
 }

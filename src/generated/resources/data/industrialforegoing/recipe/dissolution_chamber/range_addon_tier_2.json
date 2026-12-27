@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "industrialforegoing:range_addon_tier_2"
-    }
-  ],
   "type": "industrialforegoing:dissolution_chamber",
   "input": [
     {
@@ -45,5 +39,14 @@
     "count": 1,
     "id": "industrialforegoing:range_addon_tier_2"
   },
-  "processingTime": 200
+  "processingTime": 200,
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "industrialforegoing:range_addon_tier_2"
+      ]
+    }
+  ]
 }
