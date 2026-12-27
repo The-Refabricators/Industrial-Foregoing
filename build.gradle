@@ -53,6 +53,13 @@ loom {
         server {
             server()
         }
+        gametestServer {
+            server()
+            name('GameTests')
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/gametest-junit.xml"
+            runDir 'run/gametest'
+        }
     }
 }
 

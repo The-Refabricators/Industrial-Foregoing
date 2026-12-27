@@ -16,6 +16,9 @@
     ],
     "client": [
       "com.buuz135.industrial.IndustrialForegoingClient"
+    ],
+    "fabric-gametest": [
+      "com.buuz135.industrial.gametest.IndustrialForegoingGameTests"
     ]
   },
   "mixins": [
