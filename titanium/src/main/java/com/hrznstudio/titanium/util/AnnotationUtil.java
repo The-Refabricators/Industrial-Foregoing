@@ -84,7 +84,16 @@ public class AnnotationUtil {
     private static List<Annotated> getScan(String modId) {
         return SCANS.computeIfAbsent(modId, id -> {
             List<Annotated> result = new ArrayList<>();
-            ModList.get().getModContainerById(id).orElseThrow().getFabricContainer().getRootPaths().forEach(root -> scan(root, result));
+            ModList.get().getModContainerById(id).orElseThrow().getFabricContainer().getRootPaths().forEach(root -> {
+                scan(root, result);
+                // In a Loom development environment the mod's root path only points at its resources directory;
+                // the compiled classes live in the sibling classes/java/main directory.
+                Path parent = root.getParent();
+                if (parent != null && parent.getFileName() != null && parent.getFileName().toString().equals("resources")) {
+                    Path classes = parent.getParent().resolve("classes").resolve("java").resolve("main");
+                    if (Files.isDirectory(classes)) scan(classes, result);
+                }
+            });
             return result;
         });
     }

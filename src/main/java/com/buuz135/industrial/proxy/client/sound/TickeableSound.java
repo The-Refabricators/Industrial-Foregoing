@@ -45,6 +45,9 @@
  */
 package com.buuz135.industrial.proxy.client.sound;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractSoundInstance;
 import net.minecraft.client.resources.sounds.TickableSoundInstance;
@@ -53,10 +56,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 
-@OnlyIn(Dist.CLIENT)
+@Environment(EnvType.CLIENT)
 public class TickeableSound extends AbstractSoundInstance implements TickableSoundInstance {
 
     private boolean done;

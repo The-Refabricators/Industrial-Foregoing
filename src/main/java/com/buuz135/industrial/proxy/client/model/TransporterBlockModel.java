@@ -24,7 +24,7 @@ package com.buuz135.industrial.proxy.client.model;
 
 import com.buuz135.industrial.api.transporter.TransporterType;
 import com.buuz135.industrial.api.transporter.TransporterTypeFactory;
-import com.buuz135.industrial.module.ModuleTransportStorage;
+import com.buuz135.industrial.proxy.client.model.TransportStorageModels;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import net.minecraft.client.renderer.RenderType;
@@ -73,7 +73,7 @@ public class TransporterBlockModel extends BakedModelWrapper<BakedModel> {
                 List<BakedQuad> upgradeQuads = CACHE.getIfPresent(Pair.of(Pair.of(upgrade.getFactory().getName(), Pair.of(upgrade.getSide(), upgrade.getAction())), side));
                 if (upgradeQuads == null) {
                     try {
-                        BakedModel model = ModuleTransportStorage.TRANSPORTER_CACHE.get(upgrade.getFactory().getModel(upgrade.getSide(), upgrade.getAction()));
+                        BakedModel model = TransportStorageModels.TRANSPORTER_CACHE.get(upgrade.getFactory().getModel(upgrade.getSide(), upgrade.getAction()));
                         upgradeQuads = model.getQuads(state, side, rand);
                     } catch (Exception e) {
                         e.printStackTrace();

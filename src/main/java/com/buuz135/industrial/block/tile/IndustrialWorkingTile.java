@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.block.tile;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.item.addon.ProcessingAddonItem;
 import com.buuz135.industrial.proxy.client.IndustrialAssetProvider;
 import com.hrznstudio.titanium.annotation.Save;
@@ -43,8 +46,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -60,7 +61,7 @@ public abstract class IndustrialWorkingTile<T extends IndustrialWorkingTile<T>> 
         super(basicTileBlock, blockPos, blockState);
         this.addProgressBar(workingBar = new ProgressBarComponent<T>(30, 20, getMaxProgress(), getMaxProgress()) {
             @Override
-            @OnlyIn(Dist.CLIENT)
+            @Environment(EnvType.CLIENT)
             public List<IFactory<? extends IScreenAddon>> getScreenAddons() {
                 return Collections.singletonList(() -> new ProgressBarScreenAddon(30, 20, workingBar) {
                     @Override

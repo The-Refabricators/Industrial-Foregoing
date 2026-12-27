@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.proxy.client.render;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.proxy.client.ClientProxy;
 import com.buuz135.industrial.utils.Reference;
 import com.hrznstudio.titanium.reward.storage.ClientRewardStorage;
@@ -38,8 +41,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 
 import java.util.Calendar;
 
@@ -74,7 +75,7 @@ public class ContributorsCatEarsRender extends RenderLayer<AbstractClientPlayer,
         stack.popPose();
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     public void spookyScarySkeletons(PoseStack stack, MultiBufferSource buffer) {
         BakedModel pumpkin = Minecraft.getInstance().getBlockRenderer().getBlockModel(Minecraft.getInstance().level.getGameTime() % 200 < 100 ? Blocks.CARVED_PUMPKIN.defaultBlockState() : Blocks.JACK_O_LANTERN.defaultBlockState());
         stack.mulPose(Axis.YN.rotationDegrees(90f));
@@ -86,7 +87,7 @@ public class ContributorsCatEarsRender extends RenderLayer<AbstractClientPlayer,
         Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(stack.last(), buffer.getBuffer(RenderType.solid()), null, pumpkin, 0.5f, 255, 255, 255, 255);
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     public void itsSnowyHere(PoseStack stack, MultiBufferSource buffer) {
         BakedModel pumpkin = Minecraft.getInstance().getBlockRenderer().getBlockModel(Blocks.CAKE.defaultBlockState());
         stack.mulPose(Axis.YN.rotationDegrees(90f));

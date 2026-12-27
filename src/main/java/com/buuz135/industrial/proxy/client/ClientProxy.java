@@ -140,6 +140,7 @@ public class ClientProxy extends CommonProxy {
     public void run() {
 
         NeoForge.EVENT_BUS.register(new IFClientEvents());
+        NeoForge.EVENT_BUS.register(com.buuz135.industrial.proxy.client.event.OneThreeFiveClientHandler.class);
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
             if (entityRenderer instanceof PlayerRenderer playerRenderer) {
                 registrationHelper.register(new ContributorsCatEarsRender(playerRenderer));

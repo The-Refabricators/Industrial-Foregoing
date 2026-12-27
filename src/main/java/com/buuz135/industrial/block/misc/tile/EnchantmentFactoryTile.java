@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.block.misc.tile;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.block.tile.IndustrialProcessingTile;
 import com.buuz135.industrial.config.machine.misc.EnchantmentFactoryConfig;
 import com.buuz135.industrial.gui.component.TextureScreenAddon;
@@ -53,8 +56,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.neoforge.capabilities.Capabilities;
 import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
 
@@ -100,53 +101,11 @@ public class EnchantmentFactoryTile extends IndustrialProcessingTile<Enchantment
         );
     }
 
-    @OnlyIn(Dist.CLIENT)
     @Override
+    @Environment(EnvType.CLIENT)
     public void initClient() {
         super.initClient();
-        this.addGuiAddonFactory(() -> new TextScreenAddon(Component.translatable("text.industrialforegoing.display.enchantment_level").getString(), 60, 24, false));
-        this.addGuiAddonFactory(() -> new TextScreenAddon(Component.translatable("text.industrialforegoing.display.cost").getString(), 60, 38, false) {
-            @Override
-            public String getText() {
-                return super.getText() + ChatFormatting.DARK_GREEN + new DecimalFormat().format(EnchantmentApplicatorTile.getEssenceConsumed(selectedLevel)) + ChatFormatting.DARK_GRAY + "mb";
-            }
-        });
-        this.addGuiAddonFactory(() -> {
-            var edit = new EditBox(Minecraft.getInstance().font, 80, 26, 40, 12, Component.literal(this.selectedLevel + "")) {
-                @Override
-                public String getValue() {
-                    return selectedLevel + "";
-                }
-            };
-            edit.setValue(selectedLevel + "");
-            edit.setFilter(string -> {
-                if (string.isEmpty()) return true;
-                try {
-                    Integer.decode(string);
-                    return true;
-                } catch (NumberFormatException e) {
-                    return false;
-                }
-            });
-            edit.setResponder(string -> {
-                if (!string.isEmpty()) {
-                    CompoundTag compoundTag = new CompoundTag();
-                    compoundTag.putInt("EnchantmentLevel", Integer.decode(string));
-                    Titanium.NETWORK.sendToServer(new ButtonClickNetworkMessage(new TileEntityLocatorInstance(this.getBlockPos()), 5487, compoundTag));
-                }
-            });
-            return new WidgetScreenAddon(120, 22, edit);
-        });
-        ResourceLocation res = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/machines.png");
-        this.addGuiAddonFactory(() -> new TextureScreenAddon(158, 4, 14, 14, res, 96, 233) {
-
-            @Override
-            public List<Component> getTooltipLines() {
-                List<Component> components = new ArrayList<>();
-                components.add(Component.translatable("text.industrialforegoing.tooltip.accepts_fluid_on_top"));
-                return components;
-            }
-        });
+        ClientInit.init(this);
     }
 
     @Override
@@ -217,5 +176,54 @@ public class EnchantmentFactoryTile extends IndustrialProcessingTile<Enchantment
     public void saveSettings(Player player, CompoundTag tag) {
         super.saveSettings(player, tag);
         tag.putInt("SelectedLevel", this.selectedLevel);
+    }
+
+    @Environment(EnvType.CLIENT)
+    public static class ClientInit {
+        public static void init(EnchantmentFactoryTile tile) {
+        tile.addGuiAddonFactory(() -> new TextScreenAddon(Component.translatable("text.industrialforegoing.display.enchantment_level").getString(), 60, 24, false));
+        tile.addGuiAddonFactory(() -> new TextScreenAddon(Component.translatable("text.industrialforegoing.display.cost").getString(), 60, 38, false) {
+            @Override
+            public String getText() {
+                return super.getText() + ChatFormatting.DARK_GREEN + new DecimalFormat().format(EnchantmentApplicatorTile.getEssenceConsumed(tile.selectedLevel)) + ChatFormatting.DARK_GRAY + "mb";
+            }
+        });
+        tile.addGuiAddonFactory(() -> {
+            var edit = new EditBox(Minecraft.getInstance().font, 80, 26, 40, 12, Component.literal(tile.selectedLevel + "")) {
+                @Override
+                public String getValue() {
+                    return tile.selectedLevel + "";
+                }
+            };
+            edit.setValue(tile.selectedLevel + "");
+            edit.setFilter(string -> {
+                if (string.isEmpty()) return true;
+                try {
+                    Integer.decode(string);
+                    return true;
+                } catch (NumberFormatException e) {
+                    return false;
+                }
+            });
+            edit.setResponder(string -> {
+                if (!string.isEmpty()) {
+                    CompoundTag compoundTag = new CompoundTag();
+                    compoundTag.putInt("EnchantmentLevel", Integer.decode(string));
+                    Titanium.NETWORK.sendToServer(new ButtonClickNetworkMessage(new TileEntityLocatorInstance(tile.getBlockPos()), 5487, compoundTag));
+                }
+            });
+            return new WidgetScreenAddon(120, 22, edit);
+        });
+        ResourceLocation res = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/machines.png");
+        tile.addGuiAddonFactory(() -> new TextureScreenAddon(158, 4, 14, 14, res, 96, 233) {
+
+            @Override
+            public List<Component> getTooltipLines() {
+                List<Component> components = new ArrayList<>();
+                components.add(Component.translatable("text.industrialforegoing.tooltip.accepts_fluid_on_top"));
+                return components;
+            }
+        });
+        }
     }
 }

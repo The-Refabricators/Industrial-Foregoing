@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.item.infinity.item;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.entity.InfinityTridentEntity;
 import com.buuz135.industrial.item.infinity.InfinityTier;
 import com.buuz135.industrial.item.infinity.ItemInfinity;
@@ -66,8 +69,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.neoforge.fluids.FluidStack;
 
 import java.util.List;
@@ -240,7 +241,7 @@ public class ItemInfinityTrident extends ItemInfinity {
     }
 
     //GUI Stuff
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     @Override
     public List<IFactory<? extends IScreenAddon>> getScreenAddons(Supplier<ItemStack> stack) {
         List<IFactory<? extends IScreenAddon>> factory = super.getScreenAddons(stack);

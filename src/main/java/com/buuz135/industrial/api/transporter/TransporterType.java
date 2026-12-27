@@ -21,6 +21,9 @@
  */
 package com.buuz135.industrial.api.transporter;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.IndustrialForegoing;
 import com.buuz135.industrial.api.IBlockContainer;
 import com.buuz135.industrial.api.conveyor.gui.IGuiComponent;
@@ -41,8 +44,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.neoforge.common.util.INBTSerializable;
 import org.joml.Vector3f;
 
@@ -229,7 +230,7 @@ public class TransporterType implements INBTSerializable<CompoundTag> {
         return 1;
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     public void renderTransfer(Vector3f pos, Direction direction, int step, PoseStack stack, int combinedOverlayIn, MultiBufferSource buffer, float frame, Level level) {
 
     }

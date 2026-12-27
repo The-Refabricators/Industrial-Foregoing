@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.utils;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -29,8 +32,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.neoforge.capabilities.Capabilities;
 import com.acula.neoport.neoforge.items.ItemStackHandler;
 
@@ -62,7 +63,7 @@ public class ItemStackUtils {
     }
 
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     public static int getColor(ItemStack stack) {
         return ColorUtils.getColorFrom(Minecraft.getInstance().getItemRenderer().getModel(stack, Minecraft.getInstance().level, Minecraft.getInstance().player, 0).getParticleIcon());
     }

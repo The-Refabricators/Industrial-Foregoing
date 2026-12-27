@@ -21,6 +21,9 @@
  */
 package com.buuz135.industrial.item.infinity;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.IndustrialForegoing;
 import com.buuz135.industrial.item.IFCustomItem;
 import com.buuz135.industrial.module.ModuleCore;
@@ -75,8 +78,6 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.fml.loading.FMLEnvironment;
 import com.acula.neoport.neoforge.capabilities.Capabilities;
 import com.acula.neoport.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -379,7 +380,7 @@ public class ItemInfinity extends IFCustomItem implements MenuProvider, IButtonH
 
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     @Override
     public List<IFactory<? extends IScreenAddon>> getScreenAddons(Supplier<ItemStack> stack) {
         List<IFactory<? extends IScreenAddon>> factory = new ArrayList<>();

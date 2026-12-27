@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.block.generator.tile;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.block.generator.mycelial.IMycelialGeneratorType;
 import com.buuz135.industrial.block.tile.IndustrialGeneratorTile;
 import com.buuz135.industrial.gui.component.GeneratorBackgroundScreenAddon;
@@ -43,8 +46,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.neoforge.common.util.INBTSerializable;
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -89,10 +90,10 @@ public class MycelialGeneratorTile extends IndustrialGeneratorTile<MycelialGener
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     public void initClient() {
         super.initClient();
-        addGuiAddonFactory(() -> new GeneratorBackgroundScreenAddon(128, 39, type));
+        ClientInit.init(this);
     }
 
     @Override
@@ -116,11 +117,11 @@ public class MycelialGeneratorTile extends IndustrialGeneratorTile<MycelialGener
     public ProgressBarComponent<MycelialGeneratorTile> getProgressBar() {
         bar = new ProgressBarComponent<MycelialGeneratorTile>(30, 20, 0, 100) {
             @Override
-            @OnlyIn(Dist.CLIENT)
+            @Environment(EnvType.CLIENT)
             public List<IFactory<? extends IScreenAddon>> getScreenAddons() {
                 return Collections.singletonList(() -> new ProgressBarScreenAddon(30, 20, bar) {
                     @Override
-                    @OnlyIn(Dist.CLIENT)
+                    @Environment(EnvType.CLIENT)
                     public List<Component> getTooltipLines() {
                         List<Component> tooltip = new ArrayList<>();
                         tooltip.add(Component.literal(ChatFormatting.GOLD + Component.translatable("tooltip.titanium.progressbar.progress").getString() + ChatFormatting.WHITE + new DecimalFormat().format(bar.getProgress()) + ChatFormatting.GOLD + "/" + ChatFormatting.WHITE + new DecimalFormat().format(bar.getMaxProgress())));
@@ -191,5 +192,12 @@ public class MycelialGeneratorTile extends IndustrialGeneratorTile<MycelialGener
 
     public void setOwner(String owner) {
         this.owner = owner;
+    }
+
+    @Environment(EnvType.CLIENT)
+    public static class ClientInit {
+        public static void init(MycelialGeneratorTile tile) {
+        tile.addGuiAddonFactory(() -> new GeneratorBackgroundScreenAddon(128, 39, tile.type));
+        }
     }
 }

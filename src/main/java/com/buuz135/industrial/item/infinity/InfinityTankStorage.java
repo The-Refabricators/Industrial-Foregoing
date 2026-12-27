@@ -1,5 +1,8 @@
 package com.buuz135.industrial.item.infinity;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.gui.component.ItemStackTankScreenAddon;
 import com.buuz135.industrial.utils.IFAttachments;
 import com.hrznstudio.titanium.api.IFactory;
@@ -8,8 +11,6 @@ import com.hrznstudio.titanium.api.client.IScreenAddonProvider;
 import com.hrznstudio.titanium.component.fluid.FluidTankComponent;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.neoforge.fluids.FluidStack;
 import com.acula.neoport.neoforge.fluids.capability.IFluidHandlerItem;
 import com.acula.neoport.neoforge.fluids.capability.templates.FluidTank;
@@ -123,7 +124,7 @@ public class InfinityTankStorage implements IFluidHandlerItem, IScreenAddonProvi
         this.stack.set(IFAttachments.INFINITY_TANKS, component);
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     @Override
     public @NotNull List<IFactory<? extends IScreenAddon>> getScreenAddons() {
         List<IFactory<? extends IScreenAddon>> list = new ArrayList<>();

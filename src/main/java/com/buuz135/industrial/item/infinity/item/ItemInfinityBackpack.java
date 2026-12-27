@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.item.infinity.item;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.IndustrialForegoing;
 import com.buuz135.industrial.block.tool.tile.InfinityBackpackTile;
 import com.buuz135.industrial.container.BackpackContainer;
@@ -91,8 +94,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.neoforge.capabilities.Capabilities;
 import com.acula.neoport.neoforge.common.Tags;
 import com.acula.neoport.neoforge.common.util.TriState;
@@ -519,7 +520,7 @@ public class ItemInfinityBackpack extends ItemInfinity {
         }).orElse(null);
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     @Override
     public List<IFactory<? extends IScreenAddon>> getScreenAddons(Supplier<ItemStack> stack) {
         List<IFactory<? extends IScreenAddon>> factory = new ArrayList<>();

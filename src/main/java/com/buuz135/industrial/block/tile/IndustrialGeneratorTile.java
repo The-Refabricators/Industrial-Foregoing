@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.block.tile;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 
 import com.buuz135.industrial.capability.tile.BigEnergyHandler;
 import com.buuz135.industrial.config.ClientConfig;
@@ -36,8 +39,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 
 import javax.annotation.Nonnull;
 
@@ -47,11 +48,11 @@ public abstract class IndustrialGeneratorTile<T extends IndustrialGeneratorTile<
         super((BasicTileBlock<T>) basicTileBlock.getBlock(), basicTileBlock.type().get(), blockPos, blockState);
     }
 
-    @OnlyIn(Dist.CLIENT)
     @Override
+    @Environment(EnvType.CLIENT)
     public void initClient() {
         super.initClient();
-        if (ClientConfig.DONATION_LINK_ENABLED) this.addGuiAddonFactory(() -> new DonationGuiAddon(-22, 4));
+        ClientInit.init(this);
     }
 
     @Override
@@ -74,4 +75,11 @@ public abstract class IndustrialGeneratorTile<T extends IndustrialGeneratorTile<
         };
     }
 
+
+    @Environment(EnvType.CLIENT)
+    public static class ClientInit {
+        public static void init(IndustrialGeneratorTile tile) {
+        if (ClientConfig.DONATION_LINK_ENABLED) tile.addGuiAddonFactory(() -> new DonationGuiAddon(-22, 4));
+        }
+    }
 }

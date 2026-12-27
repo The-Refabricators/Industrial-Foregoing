@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.block.agriculturehusbandry.tile;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.block.tile.IndustrialAreaWorkingTile;
 import com.buuz135.industrial.block.tile.RangeManager;
 import com.buuz135.industrial.config.machine.agriculturehusbandry.AnimalBabySeparatorConfig;
@@ -43,8 +46,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 
 import javax.annotation.Nonnull;
 import java.util.Collections;
@@ -63,7 +64,7 @@ public class AnimalBabySeparatorTile extends IndustrialAreaWorkingTile<AnimalBab
         this.movingAdults = false;
         addButton(new ButtonComponent(42, 20, 18, 18) {
             @Override
-            @OnlyIn(Dist.CLIENT)
+            @Environment(EnvType.CLIENT)
             public List<IFactory<? extends IScreenAddon>> getScreenAddons() {
                 return Collections.singletonList(() -> new StateButtonAddon(this, new StateButtonInfo(0, AssetTypes.ITEM_BACKGROUND, Component.translatable("text.industrialforegoing.display.moving_babies").getString()), new StateButtonInfo(1, AssetTypes.ITEM_BACKGROUND, Component.translatable("text.industrialforegoing.display.moving_adults").getString())) {
                     @Override
@@ -81,15 +82,10 @@ public class AnimalBabySeparatorTile extends IndustrialAreaWorkingTile<AnimalBab
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     public void initClient() {
         super.initClient();
-        addGuiAddonFactory(() -> new ItemGuiAddon(42, 20) {
-            @Override
-            public ItemStack getItemStack() {
-                return new ItemStack(movingAdults ? Items.WHEAT : Items.WHEAT_SEEDS);
-            }
-        }.withoutTooltip());
+        ClientInit.init(this);
     }
 
     @Override
@@ -131,5 +127,17 @@ public class AnimalBabySeparatorTile extends IndustrialAreaWorkingTile<AnimalBab
     public void loadSettings(Player player, CompoundTag tag) {
         if (tag.contains("ABS_movingAdults")) this.movingAdults = tag.getBoolean("ABS_movingAdults");
         super.loadSettings(player, tag);
+    }
+
+    @Environment(EnvType.CLIENT)
+    public static class ClientInit {
+        public static void init(AnimalBabySeparatorTile tile) {
+        tile.addGuiAddonFactory(() -> new ItemGuiAddon(42, 20) {
+            @Override
+            public ItemStack getItemStack() {
+                return new ItemStack(tile.movingAdults ? Items.WHEAT : Items.WHEAT_SEEDS);
+            }
+        }.withoutTooltip());
+        }
     }
 }

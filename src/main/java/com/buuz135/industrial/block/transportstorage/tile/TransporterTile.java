@@ -21,6 +21,9 @@
  */
 package com.buuz135.industrial.block.transportstorage.tile;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.api.IBlockContainer;
 import com.buuz135.industrial.api.transporter.TransporterType;
 import com.buuz135.industrial.api.transporter.TransporterTypeFactory;
@@ -59,8 +62,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.neoforge.client.model.data.ModelData;
 
 import javax.annotation.Nonnull;
@@ -86,10 +87,10 @@ public class TransporterTile extends ActiveTile<TransporterTile> implements IBlo
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     public void initClient() {
         super.initClient();
-        addGuiAddonFactory(getAugmentBackground());
+        ClientInit.init(this);
     }
 
     @Nonnull
@@ -266,7 +267,7 @@ public class TransporterTile extends ActiveTile<TransporterTile> implements IBlo
                 .setRange(1, 4);
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     public IFactory<? extends IScreenAddon> getAugmentBackground() {
         return () -> new AssetScreenAddon(AssetTypes.AUGMENT_BACKGROUND, 175, 4, true);
     }
@@ -294,5 +295,12 @@ public class TransporterTile extends ActiveTile<TransporterTile> implements IBlo
 
     public SidedInventoryComponent<TransporterTile> getAugmentInventory() {
         return augmentInventory;
+    }
+
+    @Environment(EnvType.CLIENT)
+    public static class ClientInit {
+        public static void init(TransporterTile tile) {
+        tile.addGuiAddonFactory(tile.getAugmentBackground());
+        }
     }
 }

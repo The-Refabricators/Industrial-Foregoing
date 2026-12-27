@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.block.resourceproduction.tile;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.block.tile.IndustrialMachineTile;
 import com.buuz135.industrial.config.machine.resourceproduction.FluidLaserBaseConfig;
 import com.buuz135.industrial.module.ModuleCore;
@@ -64,8 +67,6 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
 
 import java.text.DecimalFormat;
@@ -92,7 +93,7 @@ public class FluidLaserBaseTile extends IndustrialMachineTile<FluidLaserBaseTile
         this.miningDepth = this.getBlockPos().getY();
         this.addProgressBar(work = new ProgressBarComponent<FluidLaserBaseTile>(74, 24 + 18, 0, FluidLaserBaseConfig.maxProgress) {
                     @Override
-                    @OnlyIn(Dist.CLIENT)
+                    @Environment(EnvType.CLIENT)
                     public List<IFactory<? extends IScreenAddon>> getScreenAddons() {
                         return Collections.singletonList(() -> new ProgressBarScreenAddon<FluidLaserBaseTile>(work.getPosX(), work.getPosY(), this) {
                             @Override
@@ -128,41 +129,10 @@ public class FluidLaserBaseTile extends IndustrialMachineTile<FluidLaserBaseTile
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     public void initClient() {
         super.initClient();
-        this.addGuiAddonFactory(() -> new TextScreenAddon("", 70, 84 + 3, false) {
-            @Override
-            public String getText() {
-                return ChatFormatting.DARK_GRAY + Component.translatable("text.industrialforegoing.depth").getString();
-            }
-        });
-        this.addGuiAddonFactory(() -> {
-            var edit = new EditBox(Minecraft.getInstance().font, 80, 26, 40, 12, Component.literal(this.miningDepth + "")) {
-                @Override
-                public String getValue() {
-                    return miningDepth + "";
-                }
-            };
-            edit.setValue(miningDepth + "");
-            edit.setFilter(string -> {
-                if (string.isEmpty()) return true;
-                try {
-                    Integer.decode(string);
-                    return true;
-                } catch (NumberFormatException e) {
-                    return false;
-                }
-            });
-            edit.setResponder(string -> {
-                if (!string.isEmpty()) {
-                    CompoundTag compoundTag = new CompoundTag();
-                    compoundTag.putInt("MiningLevel", Integer.decode(string));
-                    Titanium.NETWORK.sendToServer(new ButtonClickNetworkMessage(new TileEntityLocatorInstance(this.getBlockPos()), 5487, compoundTag));
-                }
-            });
-            return new WidgetScreenAddon(102, 85, edit);
-        });
+        ClientInit.init(this);
     }
 
     @Override
@@ -259,5 +229,43 @@ public class FluidLaserBaseTile extends IndustrialMachineTile<FluidLaserBaseTile
             this.miningDepth = tag.getInt("FL_miningDepth");
         }
         super.loadSettings(player, tag);
+    }
+
+    @Environment(EnvType.CLIENT)
+    public static class ClientInit {
+        public static void init(FluidLaserBaseTile tile) {
+        tile.addGuiAddonFactory(() -> new TextScreenAddon("", 70, 84 + 3, false) {
+            @Override
+            public String getText() {
+                return ChatFormatting.DARK_GRAY + Component.translatable("text.industrialforegoing.depth").getString();
+            }
+        });
+        tile.addGuiAddonFactory(() -> {
+            var edit = new EditBox(Minecraft.getInstance().font, 80, 26, 40, 12, Component.literal(tile.miningDepth + "")) {
+                @Override
+                public String getValue() {
+                    return tile.miningDepth + "";
+                }
+            };
+            edit.setValue(tile.miningDepth + "");
+            edit.setFilter(string -> {
+                if (string.isEmpty()) return true;
+                try {
+                    Integer.decode(string);
+                    return true;
+                } catch (NumberFormatException e) {
+                    return false;
+                }
+            });
+            edit.setResponder(string -> {
+                if (!string.isEmpty()) {
+                    CompoundTag compoundTag = new CompoundTag();
+                    compoundTag.putInt("MiningLevel", Integer.decode(string));
+                    Titanium.NETWORK.sendToServer(new ButtonClickNetworkMessage(new TileEntityLocatorInstance(tile.getBlockPos()), 5487, compoundTag));
+                }
+            });
+            return new WidgetScreenAddon(102, 85, edit);
+        });
+        }
     }
 }

@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.block.tile;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.api.IMachineSettings;
 import com.buuz135.industrial.config.ClientConfig;
 import com.buuz135.industrial.gui.component.DonationGuiAddon;
@@ -58,8 +61,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.neoforge.items.ItemHandlerHelper;
 
 import java.util.Optional;
@@ -97,11 +98,11 @@ public abstract class IndustrialMachineTile<T extends IndustrialMachineTile<T>> 
         }
     }
 
-    @OnlyIn(Dist.CLIENT)
     @Override
+    @Environment(EnvType.CLIENT)
     public void initClient() {
         super.initClient();
-        if (ClientConfig.DONATION_LINK_ENABLED) this.addGuiAddonFactory(() -> new DonationGuiAddon(-22, 4));
+        ClientInit.init(this);
     }
 
     @Override
@@ -163,7 +164,7 @@ public abstract class IndustrialMachineTile<T extends IndustrialMachineTile<T>> 
     }
 
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     @Override
     public void clientTick(Level level, BlockPos pos, BlockState state, T blockEntity) {
         super.clientTick(level, pos, state, blockEntity);
@@ -272,5 +273,12 @@ public abstract class IndustrialMachineTile<T extends IndustrialMachineTile<T>> 
 
     public void setUuid(String uuid) {
         this.uuid = uuid;
+    }
+
+    @Environment(EnvType.CLIENT)
+    public static class ClientInit {
+        public static void init(IndustrialMachineTile tile) {
+        if (ClientConfig.DONATION_LINK_ENABLED) tile.addGuiAddonFactory(() -> new DonationGuiAddon(-22, 4));
+        }
     }
 }

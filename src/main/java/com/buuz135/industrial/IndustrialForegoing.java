@@ -21,6 +21,9 @@
  */
 package com.buuz135.industrial;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.gui.conveyor.ContainerConveyor;
 import com.buuz135.industrial.gui.conveyor.GuiConveyor;
 import com.buuz135.industrial.gui.transporter.ContainerTransporter;
@@ -51,7 +54,6 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.bus.api.IEventBus;
 import com.acula.neoport.fml.ModContainer;
 import com.acula.neoport.fml.event.lifecycle.FMLClientSetupEvent;
@@ -60,12 +62,10 @@ import com.acula.neoport.neoforge.client.event.ClientTickEvent;
 import com.acula.neoport.neoforge.client.event.ModelEvent;
 import com.acula.neoport.neoforge.client.event.RegisterKeyMappingsEvent;
 import com.acula.neoport.neoforge.client.event.RegisterMenuScreensEvent;
-import com.acula.neoport.neoforge.common.NeoForge;
 import com.acula.neoport.neoforge.common.NeoForgeMod;
 import com.acula.neoport.neoforge.common.util.FakePlayer;
 import com.acula.neoport.neoforge.event.server.ServerStartingEvent;
 import com.acula.neoport.neoforge.registries.NewRegistryEvent;
-import com.buuz135.industrial.item.infinity.OneThreeFiveHandler;
 import com.buuz135.industrial.proxy.client.ClientProxy;
 import net.fabricmc.loader.api.FabricLoader;
 import org.apache.logging.log4j.LogManager;
@@ -128,7 +128,6 @@ public class IndustrialForegoing extends ModuleController {
         NeoForgeMod.enableMilkFluid();
 
         IFAttachments.DR.register(modBus);
-        NeoForge.EVENT_BUS.register(OneThreeFiveHandler.class);
 
         OWN_MODS_LOADED = FabricLoader.getInstance().getAllMods().stream()
                 .filter(mod -> mod.getMetadata().getAuthors().stream().anyMatch(person -> person.getName().contains("Buuz135")))
@@ -180,7 +179,7 @@ public class IndustrialForegoing extends ModuleController {
         this.addCreativeTab("tool", () ->  new ItemStack(ModuleTool.INFINITY_DRILL.get()), Reference.MOD_ID + "_tool", ModuleTool.TAB_TOOL);
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     private void initClient() {
         EventManager.mod(RegisterMenuScreensEvent.class).process(registerMenuScreensEvent -> {
             registerMenuScreensEvent.register((MenuType<? extends ContainerTransporter>) ContainerTransporter.TYPE.get(), GuiTransporter::new);

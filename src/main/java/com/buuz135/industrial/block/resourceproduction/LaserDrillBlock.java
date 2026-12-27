@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.block.resourceproduction;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.block.IndustrialBlock;
 import com.buuz135.industrial.block.resourceproduction.tile.LaserDrillTile;
 import com.buuz135.industrial.module.ModuleResourceProduction;
@@ -38,8 +41,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 
 public class LaserDrillBlock extends IndustrialBlock<LaserDrillTile> {
 
@@ -57,7 +58,7 @@ public class LaserDrillBlock extends IndustrialBlock<LaserDrillTile> {
         return RotationType.SIX_WAY;
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     @Override
     public void animateTick(BlockState stateIn, Level world, BlockPos pos, RandomSource rand) {
         if (world.getBlockEntity(pos) instanceof LaserDrillTile tile) {

@@ -23,20 +23,15 @@
 package com.buuz135.industrial.item.infinity;
 
 import com.buuz135.industrial.IndustrialForegoing;
-import com.buuz135.industrial.proxy.client.particle.ParticleVex;
 import com.buuz135.industrial.proxy.network.SpecialParticleMessage;
 import com.buuz135.industrial.utils.IFAttachments;
 import com.buuz135.industrial.utils.Reference;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.bus.api.SubscribeEvent;
-import com.acula.neoport.neoforge.client.event.ClientTickEvent;
 import com.acula.neoport.neoforge.common.util.FakePlayer;
 import com.acula.neoport.neoforge.event.entity.living.LivingDeathEvent;
 import com.acula.neoport.neoforge.event.tick.PlayerTickEvent;
@@ -48,30 +43,9 @@ import java.util.UUID;
 
 public class OneThreeFiveHandler {
 
-    private static final String SPECIAL = "135135";
+    public static final String SPECIAL = "135135";
 
     public static HashMap<UUID, Long> SPECIAL_ENTITIES = new HashMap<>();
-
-    @OnlyIn(Dist.CLIENT)
-    @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
-        if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.level() != null && !Minecraft.getInstance().isPaused() && Minecraft.getInstance().player.level().getGameTime() % 5 == 0) {
-            BlockPos pos = new BlockPos(Minecraft.getInstance().player.blockPosition().getX(), Minecraft.getInstance().player.blockPosition().getY(), Minecraft.getInstance().player.blockPosition().getZ());
-            Minecraft.getInstance().player.level().getEntitiesOfClass(LivingEntity.class, new AABB(pos.offset(32, 32, 32).getCenter(), pos.offset(-32, -32, -32).getCenter()),
-                            input -> input.getUUID().toString().contains(SPECIAL)).
-                    forEach(living -> Minecraft.getInstance().particleEngine.add(new ParticleVex(living)));
-            Minecraft.getInstance().player.level().getEntitiesOfClass(Player.class, new AABB(pos.offset(32, 32, 32).getCenter(), pos.offset(-32, -32, -32).getCenter()),
-                            input -> SPECIAL_ENTITIES.containsKey(input.getUUID())).
-                    forEach(living -> Minecraft.getInstance().particleEngine.add(new ParticleVex(living)));
-        }
-        List<UUID> toRemove = new ArrayList<>();
-        for (UUID uuid : SPECIAL_ENTITIES.keySet()) {
-            if (System.currentTimeMillis() >= SPECIAL_ENTITIES.get(uuid) + 1000) {
-                toRemove.add(uuid);
-            }
-        }
-        toRemove.forEach(uuid -> SPECIAL_ENTITIES.remove(uuid));
-    }
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {

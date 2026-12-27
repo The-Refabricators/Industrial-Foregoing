@@ -21,6 +21,9 @@
  */
 package com.buuz135.industrial.block.misc.tile;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.block.tile.IndustrialProcessingTile;
 import com.buuz135.industrial.config.machine.misc.EnchantmentApplicatorConfig;
 import com.buuz135.industrial.gui.component.TextureScreenAddon;
@@ -48,8 +51,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.neoforge.capabilities.Capabilities;
 import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
 import org.apache.commons.lang3.tuple.Pair;
@@ -126,20 +127,11 @@ public class EnchantmentApplicatorTile extends IndustrialProcessingTile<Enchantm
         return xp > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) xp;
     }
 
-    @OnlyIn(Dist.CLIENT)
     @Override
+    @Environment(EnvType.CLIENT)
     public void initClient() {
         super.initClient();
-        ResourceLocation res = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/machines.png");
-        this.addGuiAddonFactory(() -> new TextureScreenAddon(158, 4, 14, 14, res, 96, 233) {
-
-            @Override
-            public List<Component> getTooltipLines() {
-                List<Component> components = new ArrayList<>();
-                components.add(Component.translatable("text.industrialforegoing.tooltip.accepts_fluid_on_top"));
-                return components;
-            }
-        });
+        ClientInit.init(this);
     }
 
     @Override
@@ -294,6 +286,22 @@ public class EnchantmentApplicatorTile extends IndustrialProcessingTile<Enchantm
             }
             //return inputFirstCopy
             return Pair.of(inputFirstCopy, maximumCost);
+        }
+    }
+
+    @Environment(EnvType.CLIENT)
+    public static class ClientInit {
+        public static void init(EnchantmentApplicatorTile tile) {
+        ResourceLocation res = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/machines.png");
+        tile.addGuiAddonFactory(() -> new TextureScreenAddon(158, 4, 14, 14, res, 96, 233) {
+
+            @Override
+            public List<Component> getTooltipLines() {
+                List<Component> components = new ArrayList<>();
+                components.add(Component.translatable("text.industrialforegoing.tooltip.accepts_fluid_on_top"));
+                return components;
+            }
+        });
         }
     }
 }

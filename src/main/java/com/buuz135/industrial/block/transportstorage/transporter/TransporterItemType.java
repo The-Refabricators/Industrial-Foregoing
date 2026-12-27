@@ -21,6 +21,9 @@
  */
 package com.buuz135.industrial.block.transportstorage.transporter;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.api.IBlockContainer;
 import com.buuz135.industrial.api.transporter.FilteredTransporterType;
 import com.buuz135.industrial.api.transporter.TransporterType;
@@ -47,8 +50,6 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.neoforge.capabilities.Capabilities;
 import com.acula.neoport.neoforge.common.Tags;
 import com.acula.neoport.neoforge.items.IItemHandler;
@@ -188,7 +189,7 @@ public class TransporterItemType extends FilteredTransporterType<ItemStack, IIte
         this.queue.computeIfAbsent(origin, direction -> new ArrayList<>()).addFirst(ItemStack.parseOptional(getLevel().registryAccess(), compoundNBT));
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     @Override
     public void renderTransfer(Vector3f pos, Direction direction, int step, PoseStack stack, int combinedOverlayIn, MultiBufferSource buffer, float frame, Level level) {
         super.renderTransfer(pos, direction, step, stack, combinedOverlayIn, buffer, frame, level);

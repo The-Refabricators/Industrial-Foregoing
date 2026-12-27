@@ -21,6 +21,9 @@
  */
 package com.buuz135.industrial.entity;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.IndustrialForegoing;
 import com.buuz135.industrial.item.MobImprisonmentToolItem;
 import com.buuz135.industrial.item.infinity.item.ItemInfinityLauncher;
@@ -47,8 +50,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 
 public class InfinityLauncherProjectileEntity extends AbstractArrow {
 
@@ -65,7 +66,7 @@ public class InfinityLauncherProjectileEntity extends AbstractArrow {
         this.entityData.set(TIER, tier);
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     public InfinityLauncherProjectileEntity(Level worldIn, double x, double y, double z) {
         super((EntityType<? extends AbstractArrow>) ModuleTool.INFINITY_LAUNCHER_PROJECTILE_ENTITY_TYPE.value(), x, y, z, worldIn, ItemStack.EMPTY, ItemStack.EMPTY);
     }
@@ -113,12 +114,12 @@ public class InfinityLauncherProjectileEntity extends AbstractArrow {
         return ItemStack.EMPTY;
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     public boolean isEnchanted() {
         return false;
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     @Override
     public boolean shouldRender(double x, double y, double z) {
         return true;

@@ -22,6 +22,9 @@
 
 package com.buuz135.industrial.block.resourceproduction.tile;
 
+import net.fabricmc.api.Environment;
+import net.fabricmc.api.EnvType;
+
 import com.buuz135.industrial.block.tile.IndustrialAreaWorkingTile;
 import com.buuz135.industrial.block.tile.RangeManager;
 import com.buuz135.industrial.config.machine.resourceproduction.LaserDrillConfig;
@@ -37,8 +40,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.api.distmarker.OnlyIn;
 
 public class LaserDrillTile extends IndustrialAreaWorkingTile<LaserDrillTile> {
 
@@ -51,19 +52,10 @@ public class LaserDrillTile extends IndustrialAreaWorkingTile<LaserDrillTile> {
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     public void initClient() {
         super.initClient();
-        addGuiAddonFactory(() -> new TextScreenAddon(ChatFormatting.DARK_GRAY + Component.translatable("text.industrialforegoing.target").getString(), 44, 26, false));
-        addGuiAddonFactory(() -> new TextScreenAddon(Component.translatable("text.industrialforegoing.target").getString(), 44, 36, false) {
-                    @Override
-                    public String getText() {
-                        if (target.equals(BlockPos.ZERO) || target == null)
-                            return ChatFormatting.DARK_GRAY + Component.translatable("text.industrialforegoing.target_not_found").getString();
-                        return ChatFormatting.DARK_GRAY + "X: " + target.getX() + " Y: " + target.getY() + " Z: " + target.getZ();
-                    }
-                }
-        );
+        ClientInit.init(this);
     }
 
     @Override
@@ -124,5 +116,21 @@ public class LaserDrillTile extends IndustrialAreaWorkingTile<LaserDrillTile> {
     @Override
     public int getMaxProgress() {
         return LaserDrillConfig.maxProgress;
+    }
+
+    @Environment(EnvType.CLIENT)
+    public static class ClientInit {
+        public static void init(LaserDrillTile tile) {
+        tile.addGuiAddonFactory(() -> new TextScreenAddon(ChatFormatting.DARK_GRAY + Component.translatable("text.industrialforegoing.target").getString(), 44, 26, false));
+        tile.addGuiAddonFactory(() -> new TextScreenAddon(Component.translatable("text.industrialforegoing.target").getString(), 44, 36, false) {
+                    @Override
+                    public String getText() {
+                        if (tile.target.equals(BlockPos.ZERO) || tile.target == null)
+                            return ChatFormatting.DARK_GRAY + Component.translatable("text.industrialforegoing.target_not_found").getString();
+                        return ChatFormatting.DARK_GRAY + "X: " + tile.target.getX() + " Y: " + tile.target.getY() + " Z: " + tile.target.getZ();
+                    }
+                }
+        );
+        }
     }
 }

@@ -24,7 +24,7 @@ package com.buuz135.industrial.proxy.client.model;
 
 import com.buuz135.industrial.api.conveyor.ConveyorUpgrade;
 import com.buuz135.industrial.block.transportstorage.ConveyorBlock;
-import com.buuz135.industrial.module.ModuleTransportStorage;
+import com.buuz135.industrial.proxy.client.model.TransportStorageModels;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import net.minecraft.client.renderer.RenderType;
@@ -72,7 +72,7 @@ public class ConveyorBlockModel extends BakedModelWrapper<BakedModel> {
                 List<BakedQuad> upgradeQuads = CACHE.getIfPresent(Pair.of(Pair.of(upgrade.getFactory().getName(), Pair.of(upgrade.getSide(), state.getValue(ConveyorBlock.FACING))), side));
                 if (upgradeQuads == null) {
                     try {
-                        BakedModel model = ModuleTransportStorage.CONVEYOR_UPGRADES_CACHE.get(upgrade.getFactory().getModel(upgrade.getSide(), state.getValue(ConveyorBlock.FACING)));
+                        BakedModel model = TransportStorageModels.CONVEYOR_UPGRADES_CACHE.get(upgrade.getFactory().getModel(upgrade.getSide(), state.getValue(ConveyorBlock.FACING)));
                         upgradeQuads = model.getQuads(state, side, rand);
                     } catch (Exception e) {
                         e.printStackTrace();
