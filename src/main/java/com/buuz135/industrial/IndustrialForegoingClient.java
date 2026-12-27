@@ -29,6 +29,7 @@ public class IndustrialForegoingClient implements ClientModInitializer {
             if (state[0] == 2) {
                 // Give recipe viewers and Patchouli a moment to finish their reload after joining.
                 if (++optionalCheckTicks[0] >= 60) {
+                    com.buuz135.industrial.proxy.client.smoke.SmokeOptionalChecks.runBase();
                     com.buuz135.industrial.proxy.client.smoke.SmokeOptionalChecks.run();
                     state[0] = 3;
                 }

@@ -2,6 +2,7 @@ package com.buuz135.industrial.plugin.emi.recipe;
 
 import com.buuz135.industrial.config.machine.core.LatexProcessingUnitConfig;
 import com.buuz135.industrial.module.ModuleCore;
+import com.buuz135.industrial.plugin.emi.EmiFluids;
 import com.buuz135.industrial.plugin.emi.IFEmiPlugin;
 import com.buuz135.industrial.plugin.emi.widget.EnergyBarEmiWidget;
 import com.buuz135.industrial.plugin.emi.widget.NormalTankEmiWidget;
@@ -21,8 +22,8 @@ import java.awt.*;
 import java.util.List;
 
 public class LatexProcessingUnitEmiRecipe extends CustomEmiRecipe {
-    public static final EmiStack LATEX = EmiStack.of(ModuleCore.LATEX.getFlowingFluid().get(), 750);
-    public static final EmiStack WATER = EmiStack.of(Fluids.WATER.getSource(), 500);
+    public static final EmiStack LATEX = EmiFluids.of(ModuleCore.LATEX.getFlowingFluid().get(), 750);
+    public static final EmiStack WATER = EmiFluids.of(Fluids.WATER.getSource(), 500);
 
     public LatexProcessingUnitEmiRecipe() {
         super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi/latex_processing_unit"), IFEmiPlugin.LATEX_PROCESSING_UNIT_EMI_CATEGORY,

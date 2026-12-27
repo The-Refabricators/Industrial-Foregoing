@@ -17,7 +17,6 @@ import java.util.List;
 import com.buuz135.industrial.block.transportstorage.ConveyorBlock;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 
@@ -91,14 +90,13 @@ public final class TransportStorageModels {
             context.addModels(all);
             context.modifyModelAfterBake().register((model, afterBakeContext) -> {
                 ResourceLocation id = afterBakeContext.resourceId();
-                ModelResourceLocation topLevel = afterBakeContext.topLevelId();
-                if (topLevel != null && "standalone".equals(topLevel.variant())) {
-                    if (TRANSPORTER_MODELS.contains(id)) {
-                        TRANSPORTER_CACHE.put(id, model);
-                    }
-                    if (CONVEYOR_MODELS.contains(id)) {
-                        CONVEYOR_UPGRADES_CACHE.put(id, model);
-                    }
+                // Models registered through Fabric's addModels() are baked with the "fabric_resource" variant,
+                // not NeoForge's "standalone" variant, so match them by their resource id directly.
+                if (TRANSPORTER_MODELS.contains(id)) {
+                    TRANSPORTER_CACHE.put(id, model);
+                }
+                if (CONVEYOR_MODELS.contains(id)) {
+                    CONVEYOR_UPGRADES_CACHE.put(id, model);
                 }
                 return model;
             });

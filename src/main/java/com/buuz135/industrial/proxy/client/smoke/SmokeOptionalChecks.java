@@ -12,6 +12,23 @@ public final class SmokeOptionalChecks {
     private SmokeOptionalChecks() {
     }
 
+    public static void runBase() {
+        try {
+            var modelManager = net.minecraft.client.Minecraft.getInstance().getModelManager();
+            var missing = modelManager.getMissingModel();
+            var ears = com.buuz135.industrial.proxy.client.ClientProxy.getEarsBaked();
+            var hydroponic = com.buuz135.industrial.proxy.client.ClientProxy.getHydroponicSimProcessor();
+            boolean earsOk = ears != null && ears != missing;
+            boolean hydroponicOk = hydroponic != null && hydroponic != missing;
+            int conveyorUpgrades = com.buuz135.industrial.proxy.client.model.TransportStorageModels.CONVEYOR_UPGRADES_CACHE.size();
+            int transporterUpgrades = com.buuz135.industrial.proxy.client.model.TransportStorageModels.TRANSPORTER_CACHE.size();
+            IndustrialForegoing.LOGGER.info("Smoke client check: catears={} hydroponic={} conveyorUpgrades={} transporterUpgrades={}",
+                    earsOk, hydroponicOk, conveyorUpgrades, transporterUpgrades);
+        } catch (Throwable t) {
+            IndustrialForegoing.LOGGER.info("Smoke client check failed: {}", t.toString());
+        }
+    }
+
     public static void run() {
         if (FabricLoader.getInstance().isModLoaded("emi")) EmiCheck.run();
         if (FabricLoader.getInstance().isModLoaded("jei")) JeiCheck.run();
@@ -23,13 +40,43 @@ public final class SmokeOptionalChecks {
     private static final class EmiCheck {
         static void run() {
             try {
-                long count = dev.emi.emi.api.EmiApi.getRecipeManager().getRecipes().stream()
-                        .filter(recipe -> recipe.getId() != null && "industrialforegoing".equals(recipe.getId().getNamespace()))
-                        .count();
-                IndustrialForegoing.LOGGER.info("Smoke optional check: EMI industrialforegoing recipes={}", count);
+                long recipes = 0;
+                long fluidStacks = 0;
+                boolean fluidUnitsOk = true;
+                for (dev.emi.emi.api.recipe.EmiRecipe recipe : dev.emi.emi.api.EmiApi.getRecipeManager().getRecipes()) {
+                    if (recipe.getId() == null || !"industrialforegoing".equals(recipe.getId().getNamespace())) continue;
+                    recipes++;
+                    for (var input : recipe.getInputs()) {
+                        for (var stack : input.getEmiStacks()) {
+                            if (stack.getKey() instanceof net.minecraft.world.level.material.Fluid) {
+                                fluidStacks++;
+                                if (stack.getAmount() % 81 != 0) fluidUnitsOk = false;
+                            }
+                        }
+                    }
+                    for (var stack : recipe.getOutputs()) {
+                        if (stack.getKey() instanceof net.minecraft.world.level.material.Fluid) {
+                            fluidStacks++;
+                            if (stack.getAmount() % 81 != 0) fluidUnitsOk = false;
+                        }
+                    }
+                }
+                boolean tankUnitsOk = tankCapacity(new com.buuz135.industrial.plugin.emi.widget.NormalTankEmiWidget(dev.emi.emi.api.stack.EmiStack.of(net.minecraft.world.level.material.Fluids.WATER), 10, 0, 0)) == 810
+                        && tankCapacity(new com.buuz135.industrial.plugin.emi.widget.SmallTankEmiWidget(dev.emi.emi.api.stack.EmiStack.of(net.minecraft.world.level.material.Fluids.WATER), 10, 0, 0)) == 810;
+                IndustrialForegoing.LOGGER.info("Smoke optional check: EMI industrialforegoing recipes={} fluidUnitsOk={} tankUnitsOk={} fluidStacks={}",
+                        recipes, fluidUnitsOk, tankUnitsOk, fluidStacks);
             } catch (Throwable t) {
                 IndustrialForegoing.LOGGER.info("Smoke optional check: EMI check failed: {}", t.toString());
             }
+        }
+
+        private static long tankCapacity(dev.emi.emi.api.widget.SlotWidget wrapper) throws ReflectiveOperationException {
+            var widgetField = wrapper.getClass().getDeclaredField("widget");
+            widgetField.setAccessible(true);
+            Object tankWidget = widgetField.get(wrapper);
+            var capacityField = dev.emi.emi.api.widget.TankWidget.class.getDeclaredField("capacity");
+            capacityField.setAccessible(true);
+            return capacityField.getLong(tankWidget);
         }
     }
 

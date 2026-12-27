@@ -61,7 +61,7 @@ public abstract class CustomEmiRecipe implements EmiRecipe {
     public static List<EmiStack> fromOutput(ItemStack output, FluidStack fluidStack) {
         var list = new ArrayList<EmiStack>();
         list.add(EmiStack.of(output));
-        list.add(EmiStack.of(fluidStack.getFluid(), fluidStack.getComponentsPatch(), fluidStack.getAmount()));
+        list.add(EmiFluids.of(fluidStack));
         return list;
     }
 

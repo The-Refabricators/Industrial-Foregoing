@@ -13,6 +13,10 @@ public final class EmiFluids {
         return stack.isEmpty() ? EmiStack.EMPTY : EmiStack.of(stack.getFluid(), stack.getComponentsPatch(), droplets(stack.getAmount()));
     }
 
+    public static EmiStack of(net.minecraft.world.level.material.Fluid fluid, long millibuckets) {
+        return EmiStack.of(fluid, droplets(millibuckets));
+    }
+
     public static long droplets(long millibuckets) {
         return millibuckets * FluidBridge.DROPLETS_PER_MB;
     }

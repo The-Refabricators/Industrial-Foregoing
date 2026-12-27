@@ -43,7 +43,9 @@ def main():
         if not match:
             errors.append(f"optional integration check missing/failed for {mod}: {description}")
 
-    check_pattern("emi", r"Smoke optional check: EMI industrialforegoing recipes=([1-9]\d*)", "no industrialforegoing EMI recipes")
+    if not re.search(r"Smoke client check: catears=true hydroponic=true conveyorUpgrades=[1-9]\d* transporterUpgrades=[1-9]\d*", log):
+        errors.append("base client model check missing/failed (standalone models or upgrade models not baked)")
+    check_pattern("emi", r"Smoke optional check: EMI industrialforegoing recipes=[1-9]\d* fluidUnitsOk=true tankUnitsOk=true fluidStacks=[1-9]\d*", "EMI fluid recipes missing or not converted to droplets")
     check_pattern("jei", r"Smoke optional check: JEI industrialforegoing recipes=([1-9]\d*)", "no industrialforegoing JEI recipes")
     check_pattern("patchouli", r"Smoke optional check: Patchouli page=true book=true ok=true", "dissolution page type or book failed to load")
     check_pattern("trinkets", r"Smoke optional check: Trinkets backpack renderer=true", "backpack renderer not registered")

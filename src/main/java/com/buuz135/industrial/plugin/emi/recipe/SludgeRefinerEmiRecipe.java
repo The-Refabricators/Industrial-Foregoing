@@ -2,6 +2,7 @@ package com.buuz135.industrial.plugin.emi.recipe;
 
 import com.buuz135.industrial.config.machine.resourceproduction.SludgeRefinerConfig;
 import com.buuz135.industrial.module.ModuleCore;
+import com.buuz135.industrial.plugin.emi.EmiFluids;
 import com.buuz135.industrial.plugin.emi.IFEmiPlugin;
 import com.buuz135.industrial.plugin.emi.widget.EnergyBarEmiWidget;
 import com.buuz135.industrial.plugin.emi.widget.NormalTankEmiWidget;
@@ -22,7 +23,7 @@ import java.awt.*;
 import java.util.List;
 
 public class SludgeRefinerEmiRecipe extends CustomEmiRecipe {
-    public static final EmiStack SLUDGE = EmiStack.of(ModuleCore.SLUDGE.getSourceFluid().get(), 500);
+    public static final EmiStack SLUDGE = EmiFluids.of(ModuleCore.SLUDGE.getSourceFluid().get(), 500);
     private static List<EmiStack> POSSIBLE_OUTPUTS = null;
 
     public SludgeRefinerEmiRecipe(EmiStack output) {

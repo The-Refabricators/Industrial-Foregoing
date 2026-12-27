@@ -1,5 +1,6 @@
 package com.buuz135.industrial.plugin.emi.widget;
 
+import com.buuz135.industrial.plugin.emi.EmiFluids;
 import com.hrznstudio.titanium.api.client.AssetTypes;
 import com.hrznstudio.titanium.client.screen.asset.DefaultAssetProvider;
 import com.hrznstudio.titanium.util.AssetUtil;
@@ -27,7 +28,7 @@ public class NormalTankEmiWidget extends SlotWidget {
         this.x = x;
         this.y = y;
 
-        this.widget = new TankWidget(stack, x + 2, y + 2, 14, 52, capacity).drawBack(false);
+        this.widget = new TankWidget(stack, x + 2, y + 2, 14, 52, EmiFluids.droplets(capacity)).drawBack(false);
     }
 
     @Override

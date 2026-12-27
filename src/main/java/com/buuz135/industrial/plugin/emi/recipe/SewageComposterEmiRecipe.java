@@ -2,6 +2,7 @@ package com.buuz135.industrial.plugin.emi.recipe;
 
 import com.buuz135.industrial.config.machine.agriculturehusbandry.SewageComposterConfig;
 import com.buuz135.industrial.module.ModuleCore;
+import com.buuz135.industrial.plugin.emi.EmiFluids;
 import com.buuz135.industrial.plugin.emi.IFEmiPlugin;
 import com.buuz135.industrial.plugin.emi.widget.EnergyBarEmiWidget;
 import com.buuz135.industrial.plugin.emi.widget.NormalTankEmiWidget;
@@ -20,7 +21,7 @@ import java.awt.*;
 import java.util.List;
 
 public class SewageComposterEmiRecipe extends CustomEmiRecipe {
-    public static final EmiStack SEWAGE = EmiStack.of(ModuleCore.SEWAGE.getSourceFluid().get(), 1000);
+    public static final EmiStack SEWAGE = EmiFluids.of(ModuleCore.SEWAGE.getSourceFluid().get(), 1000);
 
     public SewageComposterEmiRecipe() {
         super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi/sewage_composter"), IFEmiPlugin.SEWAGE_COMPOSTER_EMI_CATEGORY,

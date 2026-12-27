@@ -100,9 +100,10 @@ python3 -m unittest scripts/test_translate_conditions.py   # data-condition tran
 `scripts/run_server_smoke.sh` checks the server log (`scripts/check_server_log.py`), the generated
 config count, the translated data-condition count and resource parity counts. `scripts/run_client_smoke.sh`
 prepares a superflat smoke world on a dedicated server, launches the client into it, opens a machine GUI,
-takes a screenshot and validates the client log (`scripts/check_client_log.py`), including checks for
-each optional mod that is loaded (EMI/JEI recipe counts, Patchouli page + book, Trinkets renderer,
-FTB Chunks manager). The GameTests cover machine capabilities and processing, NBT persistence, data
+takes a screenshot and validates the client log (`scripts/check_client_log.py`), including checks that
+the standalone Cat Ears and Hydroponic Simulation Processor models and the conveyor/transporter upgrade
+models baked correctly, plus checks for each optional mod that is loaded (EMI/JEI recipe counts, EMI
+fluid droplet units, Patchouli page + book, Trinkets renderer, FTB Chunks manager). The GameTests cover machine capabilities and processing, NBT persistence, data
 conditions, item components, Trinkets and FTB Chunks when those mods are present.
 
 To run the smoke scripts without optional mods, pass the Gradle property through the environment:
