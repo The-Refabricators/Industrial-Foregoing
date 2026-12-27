@@ -23,9 +23,9 @@
 package com.buuz135.industrial.proxy.event;
 
 import com.buuz135.industrial.utils.Reference;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import com.acula.neoport.bus.api.SubscribeEvent;
+import com.acula.neoport.fml.common.EventBusSubscriber;
+import com.acula.neoport.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid = Reference.MOD_ID)
 public class CocoaBeanRightClickHarvesting {

@@ -48,12 +48,12 @@ import net.minecraft.client.resources.model.*;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.SimpleModelState;
-import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import com.acula.neoport.api.distmarker.Dist;
+import com.acula.neoport.api.distmarker.OnlyIn;
+import com.acula.neoport.fml.loading.FMLEnvironment;
+import com.acula.neoport.neoforge.client.event.ModelEvent;
+import com.acula.neoport.neoforge.client.model.SimpleModelState;
+import com.acula.neoport.neoforge.common.extensions.IMenuTypeExtension;
 
 import java.util.HashMap;
 

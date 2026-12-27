@@ -59,9 +59,9 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.acula.neoport.api.distmarker.Dist;
+import com.acula.neoport.api.distmarker.OnlyIn;
+import com.acula.neoport.neoforge.fluids.FluidStack;
 
 import java.util.List;
 import java.util.Locale;

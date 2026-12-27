@@ -21,7 +21,7 @@
  */
 package com.buuz135.industrial.utils.explosion;
 
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import com.acula.neoport.neoforge.event.tick.ServerTickEvent;
 
 import java.util.ArrayList;
 import java.util.List;

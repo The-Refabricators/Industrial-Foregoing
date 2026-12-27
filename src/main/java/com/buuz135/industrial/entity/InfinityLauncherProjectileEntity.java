@@ -47,8 +47,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+import com.acula.neoport.api.distmarker.Dist;
+import com.acula.neoport.api.distmarker.OnlyIn;
 
 public class InfinityLauncherProjectileEntity extends AbstractArrow {
 

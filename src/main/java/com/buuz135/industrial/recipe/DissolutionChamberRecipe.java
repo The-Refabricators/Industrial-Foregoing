@@ -42,12 +42,12 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.neoforge.common.conditions.ItemExistsCondition;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.acula.neoport.neoforge.common.conditions.ICondition;
+import com.acula.neoport.neoforge.common.conditions.ItemExistsCondition;
+import com.acula.neoport.neoforge.fluids.FluidStack;
+import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
+import com.acula.neoport.neoforge.fluids.crafting.SizedFluidIngredient;
+import com.acula.neoport.neoforge.items.IItemHandler;
 
 import java.util.ArrayList;
 import java.util.List;

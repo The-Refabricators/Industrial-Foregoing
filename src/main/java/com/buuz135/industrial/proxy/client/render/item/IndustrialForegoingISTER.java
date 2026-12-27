@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import net.minecraft.world.level.block.StainedGlassPaneBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import com.acula.neoport.neoforge.client.model.data.ModelData;
 import org.jetbrains.annotations.NotNull;
 
 import static net.minecraft.client.renderer.entity.ItemRenderer.*;
@@ -119,7 +119,7 @@ public abstract class IndustrialForegoingISTER extends BlockEntityWithoutLevelRe
             poseStack.pushPose();
             boolean flag = displayContext == ItemDisplayContext.GUI || displayContext == ItemDisplayContext.GROUND || displayContext == ItemDisplayContext.FIXED;
 
-            p_model = net.neoforged.neoforge.client.ClientHooks.handleCameraTransforms(poseStack, p_model, displayContext, leftHand);
+            p_model = com.acula.neoport.neoforge.client.ClientHooks.handleCameraTransforms(poseStack, p_model, displayContext, leftHand);
             poseStack.translate(-0.5F, -0.5F, -0.5F);
             if (flag || true) {
                 boolean flag1;

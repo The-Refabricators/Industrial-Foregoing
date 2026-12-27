@@ -32,7 +32,7 @@ import com.hrznstudio.titanium.plugin.PluginPhase;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import com.acula.neoport.neoforge.event.BuildCreativeModeTabContentsEvent;
 import vazkii.patchouli.client.book.ClientBookRegistry;
 import vazkii.patchouli.common.item.PatchouliDataComponents;
 

@@ -3,7 +3,7 @@ package com.buuz135.industrial.utils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.item.Rarity;
-import net.neoforged.fml.common.asm.enumextension.EnumProxy;
+import com.acula.neoport.fml.common.asm.enumextension.EnumProxy;
 
 import java.util.function.UnaryOperator;
 

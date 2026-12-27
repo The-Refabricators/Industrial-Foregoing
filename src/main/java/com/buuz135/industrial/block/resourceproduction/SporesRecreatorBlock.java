@@ -32,7 +32,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.neoforge.common.Tags;
+import com.acula.neoport.neoforge.common.Tags;
 
 import javax.annotation.Nonnull;
 

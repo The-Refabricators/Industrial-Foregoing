@@ -47,9 +47,9 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
-import net.neoforged.neoforge.common.conditions.NotCondition;
-import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
-import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import com.acula.neoport.neoforge.common.conditions.NotCondition;
+import com.acula.neoport.neoforge.common.conditions.TagEmptyCondition;
+import com.acula.neoport.neoforge.common.crafting.SizedIngredient;
 
 import java.util.List;
 import java.util.Optional;

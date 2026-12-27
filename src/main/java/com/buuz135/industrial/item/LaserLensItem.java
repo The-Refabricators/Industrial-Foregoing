@@ -30,8 +30,8 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.acula.neoport.neoforge.common.Tags;
+import com.acula.neoport.neoforge.fluids.FluidStack;
 import org.spongepowered.asm.mixin.Mutable;
 
 import java.util.List;

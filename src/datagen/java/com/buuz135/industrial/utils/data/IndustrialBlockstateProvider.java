@@ -34,12 +34,12 @@ import net.minecraft.data.DataGenerator;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.common.util.Lazy;
+import com.acula.neoport.neoforge.client.model.generators.BlockStateProvider;
+import com.acula.neoport.neoforge.client.model.generators.ConfiguredModel;
+import com.acula.neoport.neoforge.client.model.generators.ModelFile;
+import com.acula.neoport.neoforge.client.model.generators.VariantBlockStateBuilder;
+import com.acula.neoport.neoforge.common.data.ExistingFileHelper;
+import com.acula.neoport.neoforge.common.util.Lazy;
 
 import java.util.List;
 

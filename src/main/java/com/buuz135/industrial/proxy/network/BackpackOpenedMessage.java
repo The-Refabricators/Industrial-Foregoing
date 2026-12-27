@@ -25,7 +25,7 @@ package com.buuz135.industrial.proxy.network;
 import com.buuz135.industrial.item.infinity.InfinityStackHolder;
 import com.hrznstudio.titanium.network.Message;
 import com.hrznstudio.titanium.network.locator.PlayerInventoryFinder;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.acula.neoport.neoforge.network.handling.IPayloadContext;
 
 public class BackpackOpenedMessage extends Message {
 

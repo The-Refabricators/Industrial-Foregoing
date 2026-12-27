@@ -73,8 +73,8 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.acula.neoport.neoforge.common.Tags;
+import com.acula.neoport.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.Comparator;

@@ -36,9 +36,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.neoforge.common.conditions.NotCondition;
-import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
+import com.acula.neoport.neoforge.common.conditions.ICondition;
+import com.acula.neoport.neoforge.common.conditions.NotCondition;
+import com.acula.neoport.neoforge.common.conditions.TagEmptyCondition;
 
 import java.util.ArrayList;
 import java.util.List;

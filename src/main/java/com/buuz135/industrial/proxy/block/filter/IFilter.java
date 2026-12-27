@@ -32,7 +32,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.acula.neoport.neoforge.fluids.FluidStack;
 
 
 public interface IFilter<T extends Entity> {

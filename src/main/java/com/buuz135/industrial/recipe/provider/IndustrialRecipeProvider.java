@@ -46,9 +46,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.util.Lazy;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import com.acula.neoport.neoforge.common.Tags;
+import com.acula.neoport.neoforge.common.util.Lazy;
+import com.acula.neoport.neoforge.registries.DeferredHolder;
 
 import java.util.Arrays;
 import java.util.List;

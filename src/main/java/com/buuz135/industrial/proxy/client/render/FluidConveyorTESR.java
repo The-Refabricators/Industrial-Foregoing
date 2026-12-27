@@ -42,8 +42,8 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.acula.neoport.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import com.acula.neoport.neoforge.fluids.FluidStack;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 

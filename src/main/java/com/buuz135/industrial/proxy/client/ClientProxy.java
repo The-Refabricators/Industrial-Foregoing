@@ -64,15 +64,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import com.acula.neoport.api.distmarker.Dist;
+import com.acula.neoport.bus.api.SubscribeEvent;
+import com.acula.neoport.fml.common.EventBusSubscriber;
+import com.acula.neoport.neoforge.capabilities.Capabilities;
+import com.acula.neoport.neoforge.client.event.EntityRenderersEvent;
+import com.acula.neoport.neoforge.client.extensions.common.IClientItemExtensions;
+import com.acula.neoport.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import com.acula.neoport.neoforge.common.NeoForge;
+import com.acula.neoport.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.Calendar;
 

@@ -28,8 +28,8 @@ import com.buuz135.industrial.utils.Reference;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.registries.NewRegistryEvent;
-import net.neoforged.neoforge.registries.RegistryBuilder;
+import com.acula.neoport.neoforge.registries.NewRegistryEvent;
+import com.acula.neoport.neoforge.registries.RegistryBuilder;
 
 public class IFRegistries {
 

@@ -26,8 +26,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.common.EffectCures;
-import net.neoforged.neoforge.common.NeoForgeMod;
+import com.acula.neoport.neoforge.common.EffectCures;
+import com.acula.neoport.neoforge.common.NeoForgeMod;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 

@@ -1,6 +1,6 @@
 package com.buuz135.industrial.recipe;
 
-import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
+import com.acula.neoport.neoforge.common.conditions.ModLoadedCondition;
 
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;

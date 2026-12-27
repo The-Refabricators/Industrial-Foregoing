@@ -31,7 +31,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.neoforge.common.Tags;
+import com.acula.neoport.neoforge.common.Tags;
 
 public class OreLaserBaseBlock extends IndustrialBlock<OreLaserBaseTile> {
 

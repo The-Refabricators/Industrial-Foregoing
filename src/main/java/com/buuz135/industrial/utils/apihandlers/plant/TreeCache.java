@@ -32,7 +32,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.IShearable;
+import com.acula.neoport.neoforge.common.IShearable;
 
 import java.util.*;
 

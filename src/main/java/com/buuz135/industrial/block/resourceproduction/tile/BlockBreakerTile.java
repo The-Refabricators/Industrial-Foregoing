@@ -38,8 +38,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.acula.neoport.neoforge.common.util.FakePlayer;
+import com.acula.neoport.neoforge.items.ItemHandlerHelper;
 
 import javax.annotation.Nonnull;
 
