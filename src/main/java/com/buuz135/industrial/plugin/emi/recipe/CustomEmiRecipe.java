@@ -1,6 +1,6 @@
 package com.buuz135.industrial.plugin.emi.recipe;
 
-import dev.emi.emi.api.neoforge.NeoForgeEmiStack;
+import com.buuz135.industrial.plugin.emi.EmiFluids;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
@@ -51,11 +51,11 @@ public abstract class CustomEmiRecipe implements EmiRecipe {
     }
 
     public static List<EmiIngredient> fromInput(FluidStack fluidStack) {
-        return fromInput(EmiIngredient.of(Collections.singletonList(NeoForgeEmiStack.of(fluidStack))));
+        return fromInput(EmiIngredient.of(Collections.singletonList(EmiFluids.of(fluidStack))));
     }
 
     public static EmiIngredient fromInput(SizedFluidIngredient fluidStack) {
-        return EmiIngredient.of(Arrays.stream(fluidStack.getFluids()).map(NeoForgeEmiStack::of).toList());
+        return EmiIngredient.of(Arrays.stream(fluidStack.getFluids()).map(EmiFluids::of).toList());
     }
 
     public static List<EmiStack> fromOutput(ItemStack output, FluidStack fluidStack) {

@@ -6,7 +6,7 @@ cd "$ROOT"
 mkdir -p run/gametest
 printf 'eula=true\n' > run/gametest/eula.txt
 rm -f build/gametest-junit.xml
-timeout 180 ./gradlew :runGametestServer --console=plain > build/gametest.log 2>&1 || true
+timeout 180 ./gradlew :runGametestServer ${GRADLE_EXTRA_ARGS:-} --console=plain > build/gametest.log 2>&1 || true
 if [ ! -f build/gametest-junit.xml ]; then
   echo "GameTest report missing; tail of log:" >&2
   tail -60 build/gametest.log >&2

@@ -164,7 +164,7 @@ public class LaserDrillOreCategory implements IRecipeCategory<LaserDrillOreRecip
             else {
                 for (TagKey<Biome> registryKey : recipe.rarity.get(recipe.pointer).biomeRarity().whitelist()) {
                     for (Holder<Biome> biomeHolder : Minecraft.getInstance().level.registryAccess().registryOrThrow(Registries.BIOME).getTagOrEmpty(registryKey)) {
-                        tooltip.add(Component.literal("- ").append(Component.translatable("biome." + biomeHolder.getKey().location().getNamespace() + "." + biomeHolder.getKey().location().getPath())));
+                        tooltip.add(Component.literal("- ").append(Component.translatable("biome." + biomeHolder.unwrapKey().orElseThrow().location().getNamespace() + "." + biomeHolder.unwrapKey().orElseThrow().location().getPath())));
                     }
                 }
             }
@@ -185,7 +185,7 @@ public class LaserDrillOreCategory implements IRecipeCategory<LaserDrillOreRecip
             else {
                 for (TagKey<Biome> registryKey : recipe.rarity.get(recipe.pointer).biomeRarity().blacklist()) {
                     for (Holder<Biome> biomeHolder : Minecraft.getInstance().level.registryAccess().registryOrThrow(Registries.BIOME).getTagOrEmpty(registryKey)) {
-                        tooltip.add(Component.literal("- ").append(Component.translatable("biome." + biomeHolder.getKey().location().getNamespace() + "." + biomeHolder.getKey().location().getPath())));
+                        tooltip.add(Component.literal("- ").append(Component.translatable("biome." + biomeHolder.unwrapKey().orElseThrow().location().getNamespace() + "." + biomeHolder.unwrapKey().orElseThrow().location().getPath())));
                     }
                 }
             }

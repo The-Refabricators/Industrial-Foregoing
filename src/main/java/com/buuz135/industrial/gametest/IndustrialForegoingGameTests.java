@@ -172,6 +172,26 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
         ctx.succeed();
     }
 
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void trinketsIntegrationWorksWhenLoaded(GameTestHelper ctx) {
+        if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("trinkets")) {
+            ctx.succeed();
+            return;
+        }
+        TrinketsGameTestHelper.run(ctx);
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void ftbChunksProtectionWorksWhenLoaded(GameTestHelper ctx) {
+        if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("ftbchunks")) {
+            ctx.succeed();
+            return;
+        }
+        FTBChunksGameTestHelper.run(ctx);
+        ctx.succeed();
+    }
+
     private static Direction findItemSide(ServerLevel level, BlockPos pos) {
         for (Direction direction : Direction.values()) {
             if (Capabilities.ItemHandler.BLOCK.getCapability(level, pos, direction) != null) return direction;

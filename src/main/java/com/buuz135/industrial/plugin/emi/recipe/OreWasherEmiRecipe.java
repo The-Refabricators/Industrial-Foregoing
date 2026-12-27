@@ -8,7 +8,7 @@ import com.buuz135.industrial.plugin.emi.widget.SmallTankEmiWidget;
 import com.buuz135.industrial.utils.Reference;
 import com.hrznstudio.titanium.client.screen.addon.SlotsScreenAddon;
 import com.hrznstudio.titanium.client.screen.asset.DefaultAssetProvider;
-import dev.emi.emi.api.neoforge.NeoForgeEmiStack;
+import com.buuz135.industrial.plugin.emi.EmiFluids;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.widget.WidgetHolder;
 import net.minecraft.client.Minecraft;
@@ -24,9 +24,9 @@ public class OreWasherEmiRecipe extends CustomEmiRecipe {
     private final OreFluidEntryRaw recipe;
 
     public OreWasherEmiRecipe(OreFluidEntryRaw recipe) {
-        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "washing_" + ResourceLocation.parse(OreTitaniumFluidType.getFluidTag(recipe.getOutput())).getPath()), IFEmiPlugin.ORE_WASHER_EMI_CATEGORY,
+        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/washing_" + ResourceLocation.parse(OreTitaniumFluidType.getFluidTag(recipe.getOutput())).getPath()), IFEmiPlugin.ORE_WASHER_EMI_CATEGORY,
                 combineIng(fromInput(recipe.getInput()), fromInput(EmiIngredient.of(recipe.getOre()))),
-                fromOutput(NeoForgeEmiStack.of(recipe.getOutput())));
+                fromOutput(EmiFluids.of(recipe.getOutput())));
         this.recipe = recipe;
     }
 

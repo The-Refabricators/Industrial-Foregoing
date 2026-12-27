@@ -4,7 +4,7 @@ import com.buuz135.industrial.plugin.emi.IFEmiPlugin;
 import com.buuz135.industrial.plugin.emi.widget.NormalTankEmiWidget;
 import com.hrznstudio.titanium.client.screen.addon.SlotsScreenAddon;
 import com.hrznstudio.titanium.client.screen.asset.DefaultAssetProvider;
-import dev.emi.emi.api.neoforge.NeoForgeEmiStack;
+import com.buuz135.industrial.plugin.emi.EmiFluids;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.widget.WidgetHolder;
 import net.minecraft.client.Minecraft;
@@ -23,9 +23,9 @@ public class BioreactorEmiRecipe extends CustomEmiRecipe {
 
 
     public BioreactorEmiRecipe(TagKey<Item> stack, FluidStack fluid) {
-        super(ResourceLocation.fromNamespaceAndPath(stack.location().getNamespace(), "emi_" + stack.location().getPath()), IFEmiPlugin.BIOREACTOR_EMI_CATEGORY,
+        super(ResourceLocation.fromNamespaceAndPath(stack.location().getNamespace(), "/emi_" + stack.location().getPath()), IFEmiPlugin.BIOREACTOR_EMI_CATEGORY,
                 fromInput(EmiIngredient.of(stack)),
-                fromOutput(NeoForgeEmiStack.of(fluid)));
+                fromOutput(EmiFluids.of(fluid)));
     }
 
 

@@ -22,13 +22,14 @@ spawn-protection=0
 EOF
 
 SERVER_LOG="$ROOT/build/client-smoke-world-server.log"
+rm -f run/logs/latest.log
 FIFO=$(mktemp -u /tmp/if-world-in.XXXXXX)
 mkfifo "$FIFO"
 cleanup() {
   rm -f "$FIFO"
 }
 trap cleanup EXIT
-(./gradlew :runServer --console=plain > "$SERVER_LOG" 2>&1) < "$FIFO" &
+(./gradlew :runServer ${GRADLE_EXTRA_ARGS:-} --console=plain > "$SERVER_LOG" 2>&1) < "$FIFO" &
 SERVER_PID=$!
 exec 3>"$FIFO"
 DEADLINE=$((SECONDS + 120))
@@ -96,7 +97,7 @@ PY
 # 3. Launch the client with quick play into the smoke world and capture a screenshot.
 CLIENT_LOG="$ROOT/build/client-smoke.log"
 rm -f "$CLIENT_LOG" build/client-smoke.png run/logs/latest.log
-DISPLAY=:0 ./gradlew :runClient -PquickPlay=smokeworld -PsmokeGui --console=plain > "$CLIENT_LOG" 2>&1 &
+DISPLAY=:0 ./gradlew :runClient -PquickPlay=smokeworld -PsmokeGui ${GRADLE_EXTRA_ARGS:-} --console=plain > "$CLIENT_LOG" 2>&1 &
 CLIENT_PID=$!
 DEADLINE=$((SECONDS + 180))
 IN_WORLD=0
@@ -126,7 +127,7 @@ if [ -n "$SHOT" ]; then
   cp "$SHOT" build/client-smoke.png
 fi
 kill "$CLIENT_PID" 2>/dev/null || true
-pkill -f 'net.fabricmc.devlaunchinjector.Main' 2>/dev/null || true
+pkill -f "fabric.dli.config=$ROOT/.gradle/loom-cache/launch.cfg" 2>/dev/null || true
 sleep 2
 
 python3 scripts/check_client_log.py run/logs/latest.log build/client-smoke.png

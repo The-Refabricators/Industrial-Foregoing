@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate a client smoke run log and screenshot."""
 import os
+import re
 import sys
 
 
@@ -32,6 +33,22 @@ def main():
         if "Unable to load model" in line or "missing model" in line or "Missing texture" in line:
             if "industrialforegoing" in line or "neoport" in line:
                 errors.append(f"model error: {line.strip()}")
+    # Optional integration smoke checks: required only for mods that are actually loaded.
+    loaded_mods = set(re.findall(r"^\s+- (\w+) ", log, re.M))
+
+    def check_pattern(mod, pattern, description):
+        if mod not in loaded_mods:
+            return
+        match = re.search(pattern, log)
+        if not match:
+            errors.append(f"optional integration check missing/failed for {mod}: {description}")
+
+    check_pattern("emi", r"Smoke optional check: EMI industrialforegoing recipes=([1-9]\d*)", "no industrialforegoing EMI recipes")
+    check_pattern("jei", r"Smoke optional check: JEI industrialforegoing recipes=([1-9]\d*)", "no industrialforegoing JEI recipes")
+    check_pattern("patchouli", r"Smoke optional check: Patchouli page=true book=true ok=true", "dissolution page type or book failed to load")
+    check_pattern("trinkets", r"Smoke optional check: Trinkets backpack renderer=true", "backpack renderer not registered")
+    check_pattern("ftbchunks", r"Smoke optional check: FTBChunks managerLoaded=true", "chunk manager not loaded")
+
     if errors:
         for e in errors:
             print(f"FAIL: {e}")

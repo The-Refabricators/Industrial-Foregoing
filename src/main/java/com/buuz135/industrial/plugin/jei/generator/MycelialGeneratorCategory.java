@@ -22,6 +22,8 @@
 
 package com.buuz135.industrial.plugin.jei.generator;
 
+import mezz.jei.api.fabric.constants.FabricTypes;
+import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.block.generator.mycelial.IMycelialGeneratorType;
 import com.buuz135.industrial.utils.Reference;
 import com.hrznstudio.titanium.api.client.AssetTypes;
@@ -32,7 +34,6 @@ import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
@@ -97,9 +98,9 @@ public class MycelialGeneratorCategory implements IRecipeCategory<MycelialGenera
                         .addItemStacks(recipe.getInputItems().get(i).stream().map(ingredient -> Arrays.asList(ingredient.getItems())).flatMap(Collection::stream).collect(Collectors.toList()));
             } else if (input == IMycelialGeneratorType.Input.TANK) {
                 builder.addSlot(RecipeIngredientRole.INPUT, 20 * i + 3, 3 + Minecraft.getInstance().font.lineHeight / 2)
-                        .setFluidRenderer(1000, false, 12, 13)
+                        .setFluidRenderer(JeiFluids.droplets(1000), false, 12, 13)
                         .setOverlay(smallTank, 0, 0)
-                        .addIngredients(NeoForgeTypes.FLUID_STACK, recipe.getFluidItems().get(i));
+                        .addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.getFluidItems().get(i)));
             }
         }
     }

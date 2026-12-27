@@ -19,6 +19,12 @@
     ],
     "fabric-gametest": [
       "com.buuz135.industrial.gametest.IndustrialForegoingGameTests"
+    ],
+    "jei_mod_plugin": [
+      "com.buuz135.industrial.plugin.jei.JEICustomPlugin"
+    ],
+    "emi": [
+      "com.buuz135.industrial.plugin.emi.IFEmiPlugin"
     ]
   },
   "mixins": [
@@ -38,6 +44,7 @@
     "emi": "*",
     "patchouli": "*",
     "trinkets": "*",
-    "ftbchunks": "*"
+    "ftbchunks": "*",
+    "ftblibrary": "*"
   }
 }

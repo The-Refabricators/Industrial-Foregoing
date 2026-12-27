@@ -21,6 +21,8 @@
  */
 package com.buuz135.industrial.plugin.jei.category;
 
+import mezz.jei.api.fabric.constants.FabricTypes;
+import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.block.core.tile.DissolutionChamberTile;
 import com.buuz135.industrial.config.machine.core.DissolutionChamberConfig;
 import com.buuz135.industrial.module.ModuleCore;
@@ -37,7 +39,6 @@ import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
@@ -93,16 +94,16 @@ public class DissolutionChamberCategory implements IRecipeCategory<DissolutionCh
         }
         if (recipe.inputFluid != null && !recipe.inputFluid.ingredient().isEmpty()) {
             builder.addSlot(RecipeIngredientRole.INPUT, 33 + 12 + 3, 32 + 3)
-                .setFluidRenderer(1000, false, 12, 13)
+                .setFluidRenderer(JeiFluids.droplets(1000), false, 12, 13)
                 .setOverlay(smallTank, 0, 0)
-                .addIngredients(NeoForgeTypes.FLUID_STACK, Arrays.asList(recipe.inputFluid.getFluids()));
+                .addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(Arrays.asList(recipe.inputFluid.getFluids())));
         }
         if (!recipe.output.isEmpty()) {
             ItemStack stack = recipe.output.get();
             builder.addSlot(RecipeIngredientRole.OUTPUT, 119, 16).addIngredient(VanillaTypes.ITEM_STACK, stack);
         }
         if (recipe.outputFluid != null && !recipe.outputFluid.isEmpty()) {
-            builder.addSlot(RecipeIngredientRole.OUTPUT, 139 + 3, 14 + 3).setFluidRenderer(1000, false, 12, 50).setOverlay(bigTank, 0, 0).addIngredient(NeoForgeTypes.FLUID_STACK, recipe.outputFluid.get());
+            builder.addSlot(RecipeIngredientRole.OUTPUT, 139 + 3, 14 + 3).setFluidRenderer(JeiFluids.droplets(1000), false, 12, 50).setOverlay(bigTank, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.outputFluid.get()));
         }
     }
 

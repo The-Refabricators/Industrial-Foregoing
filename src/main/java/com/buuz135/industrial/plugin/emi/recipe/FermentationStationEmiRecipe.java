@@ -4,7 +4,7 @@ import com.buuz135.industrial.api.recipe.ore.OreFluidEntryFermenter;
 import com.buuz135.industrial.fluid.OreTitaniumFluidType;
 import com.buuz135.industrial.plugin.emi.IFEmiPlugin;
 import com.buuz135.industrial.plugin.emi.widget.NormalTankEmiWidget;
-import dev.emi.emi.api.neoforge.NeoForgeEmiStack;
+import com.buuz135.industrial.plugin.emi.EmiFluids;
 import dev.emi.emi.api.widget.WidgetHolder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -16,9 +16,9 @@ public class FermentationStationEmiRecipe extends CustomEmiRecipe {
     private final OreFluidEntryFermenter recipe;
 
     public FermentationStationEmiRecipe(OreFluidEntryFermenter recipe) {
-        super(ResourceLocation.parse(OreTitaniumFluidType.getFluidTag(recipe.getOutput())), IFEmiPlugin.FERMENTATION_STATION_EMI_CATEGORY,
+        super(syntheticId(OreTitaniumFluidType.getFluidTag(recipe.getOutput())), IFEmiPlugin.FERMENTATION_STATION_EMI_CATEGORY,
                 fromInput(recipe.getInput()),
-                fromOutput(NeoForgeEmiStack.of(recipe.getOutput())));
+                fromOutput(EmiFluids.of(recipe.getOutput())));
         this.recipe = recipe;
     }
 
@@ -42,5 +42,10 @@ public class FermentationStationEmiRecipe extends CustomEmiRecipe {
         widgets.addDrawable(0, 0, 0, 0, (draw, mouseX, mouseY, delta) -> {
             draw.drawString(Minecraft.getInstance().font, ChatFormatting.DARK_AQUA + Component.translatable("text.industrialforegoing.jei.recipe.up_to_500mb").getString(), 8, 59, 0xFFFFFF, false);
         });
+    }
+
+    private static ResourceLocation syntheticId(String raw) {
+        ResourceLocation id = ResourceLocation.parse(raw);
+        return ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "/" + id.getPath());
     }
 }

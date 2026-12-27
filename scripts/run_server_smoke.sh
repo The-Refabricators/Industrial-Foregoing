@@ -11,6 +11,7 @@ if [ ! -f run/server.properties ]; then
 fi
 
 LOG="$ROOT/build/server-smoke.log"
+rm -f run/logs/latest.log
 FIFO=$(mktemp -u /tmp/if-server-in.XXXXXX)
 mkfifo "$FIFO"
 cleanup() {
@@ -18,7 +19,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-(./gradlew :runServer --console=plain > "$LOG" 2>&1) < "$FIFO" &
+(./gradlew :runServer ${GRADLE_EXTRA_ARGS:-} --console=plain > "$LOG" 2>&1) < "$FIFO" &
 SERVER_PID=$!
 exec 3>"$FIFO"
 

@@ -18,7 +18,7 @@ public class StoneWorkEmiRecipe extends CustomEmiRecipe {
     private final StoneWorkWrapper wrapper;
 
     public StoneWorkEmiRecipe(StoneWorkWrapper stoneWorkWrapper) {
-        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "stonework_" + BuiltInRegistries.ITEM.getKey(stoneWorkWrapper.input().getItem()).getPath() + "_" + BuiltInRegistries.ITEM.getKey(stoneWorkWrapper.output().getItem()).getPath()), IFEmiPlugin.STONE_WORK_EMI_CATEGORY,
+        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/stonework_" + BuiltInRegistries.ITEM.getKey(stoneWorkWrapper.input().getItem()).getPath() + "_" + BuiltInRegistries.ITEM.getKey(stoneWorkWrapper.output().getItem()).getPath()), IFEmiPlugin.STONE_WORK_EMI_CATEGORY,
                 fromInput(EmiIngredient.of(Ingredient.of(stoneWorkWrapper.input()))),
                 fromOutput(EmiStack.of(stoneWorkWrapper.output())));
         this.wrapper = stoneWorkWrapper;

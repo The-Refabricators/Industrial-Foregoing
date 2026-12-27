@@ -36,6 +36,33 @@ dependencies {
     implementation project(path: ':titanium', configuration: 'namedElements')
     include project(':titanium')
     include project(':neoport')
+
+    modCompileOnly "mezz.jei:jei-1.21.1-fabric-api:${jei_version}"
+    modCompileOnly("dev.emi:emi-fabric:${emi_version}:api") { transitive = false }
+    modCompileOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
+    modCompileOnly "dev.emi:trinkets:${trinkets_version}"
+    modCompileOnly("dev.ftb.mods:ftb-chunks-fabric:${ftb_chunks_version}") { transitive = false }
+    modCompileOnly("dev.ftb.mods:ftb-library-fabric:${ftb_library_version}") { transitive = false }
+    modCompileOnly("dev.ftb.mods:ftb-teams-fabric:${ftb_teams_version}") { transitive = false }
+
+    if (!project.hasProperty('noOptional')) {
+        // The recipe viewer is chosen per run: EMI by default (so it can be inspected in dev),
+        // or JEI with -Pjei. Both can be forced with -Pjei -Pemi.
+        if (!project.hasProperty('jei') || project.hasProperty('emi')) {
+            modRuntimeOnly("dev.emi:emi-fabric:${emi_version}") { transitive = false }
+        }
+        if (project.hasProperty('jei')) {
+            modRuntimeOnly "mezz.jei:jei-1.21.1-fabric:${jei_version}"
+        }
+        modRuntimeOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
+        modRuntimeOnly("dev.emi:trinkets:${trinkets_version}") { transitive = false }
+        modRuntimeOnly "org.ladysnake.cardinal-components-api:cardinal-components-base:${cca_version}"
+        modRuntimeOnly "org.ladysnake.cardinal-components-api:cardinal-components-entity:${cca_version}"
+        modRuntimeOnly("dev.ftb.mods:ftb-chunks-fabric:${ftb_chunks_version}") { transitive = false }
+        modRuntimeOnly("dev.ftb.mods:ftb-library-fabric:${ftb_library_version}") { transitive = false }
+        modRuntimeOnly("dev.ftb.mods:ftb-teams-fabric:${ftb_teams_version}") { transitive = false }
+        modRuntimeOnly "dev.architectury:architectury-fabric:${architectury_version}"
+    }
 }
 
 loom {
@@ -64,25 +91,6 @@ loom {
 }
 
 sourceSets.main.resources.srcDir 'src/generated/resources'
-sourceSets.main.java.exclude(
-        'com/buuz135/industrial/plugin/emi/**',
-        'com/buuz135/industrial/plugin/patchouli/**',
-        'com/buuz135/industrial/plugin/curios/**',
-        'com/buuz135/industrial/plugin/jei/CustomJeiDrawable.java',
-        'com/buuz135/industrial/plugin/jei/JEIHelper.java',
-        'com/buuz135/industrial/plugin/jei/JEICustomPlugin.java',
-        'com/buuz135/industrial/plugin/jei/IndustrialRecipeTypes.java',
-        'com/buuz135/industrial/plugin/jei/StoneWorkWrapper.java',
-        'com/buuz135/industrial/plugin/jei/category/**',
-        'com/buuz135/industrial/plugin/jei/ghost/**',
-        'com/buuz135/industrial/plugin/jei/machineproduce/**',
-        'com/buuz135/industrial/plugin/jei/subtype/**',
-        'com/buuz135/industrial/plugin/jei/generator/MycelialGeneratorCategory.java',
-        'com/buuz135/industrial/plugin/CuriosPlugin.java',
-        'com/buuz135/industrial/plugin/FTBChunksPlugin.java',
-        'com/buuz135/industrial/plugin/PatchouliPlugin.java',
-        'com/buuz135/industrial/plugin/RecipeViewerHelper.java'
-)
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)

@@ -19,6 +19,9 @@
   "entrypoints": {
     "main": [
       "com.hrznstudio.titanium.TitaniumFabric"
+    ],
+    "jei_mod_plugin": [
+      "com.hrznstudio.titanium.jei.TitaniumJEIPlugin"
     ]
   },
   "depends": {

@@ -5,7 +5,7 @@ import com.buuz135.industrial.plugin.emi.widget.SmallTankEmiWidget;
 import com.buuz135.industrial.recipe.LaserDrillFluidRecipe;
 import com.buuz135.industrial.recipe.data.EntityIngredient;
 import com.mojang.blaze3d.systems.RenderSystem;
-import dev.emi.emi.api.neoforge.NeoForgeEmiStack;
+import com.buuz135.industrial.plugin.emi.EmiFluids;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.widget.WidgetHolder;
 import net.minecraft.ChatFormatting;
@@ -32,7 +32,7 @@ public class LaserDrillFluidEmiRecipe extends CustomEmiRecipe {
     public LaserDrillFluidEmiRecipe(RecipeHolder<LaserDrillFluidRecipe> recipe) {
         super(recipe.id(), IFEmiPlugin.LASER_DRILL_FLUID_EMI_CATEGORY,
                 List.of(),
-                Arrays.stream(recipe.value().output.getFluids()).map(NeoForgeEmiStack::of).toList());
+                Arrays.stream(recipe.value().output.getFluids()).map(EmiFluids::of).toList());
         this.recipe = recipe;
     }
 
@@ -131,7 +131,7 @@ public class LaserDrillFluidEmiRecipe extends CustomEmiRecipe {
             else {
                 for (TagKey<Biome> registryKey : recipe.rarity.get(recipe.pointer).biomeRarity().whitelist()) {
                     for (Holder<Biome> biomeHolder : Minecraft.getInstance().level.registryAccess().registryOrThrow(Registries.BIOME).getTagOrEmpty(registryKey)) {
-                        tooltip.add(Component.literal("- ").append(Component.translatable("biome." + biomeHolder.getKey().location().getNamespace() + "." + biomeHolder.getKey().location().getPath())));
+                        tooltip.add(Component.literal("- ").append(Component.translatable("biome." + biomeHolder.unwrapKey().orElseThrow().location().getNamespace() + "." + biomeHolder.unwrapKey().orElseThrow().location().getPath())));
                     }
                 }
             }
@@ -152,7 +152,7 @@ public class LaserDrillFluidEmiRecipe extends CustomEmiRecipe {
             else {
                 for (TagKey<Biome> registryKey : recipe.rarity.get(recipe.pointer).biomeRarity().blacklist()) {
                     for (Holder<Biome> biomeHolder : Minecraft.getInstance().level.registryAccess().registryOrThrow(Registries.BIOME).getTagOrEmpty(registryKey)) {
-                        tooltip.add(Component.literal("- ").append(Component.translatable("biome." + biomeHolder.getKey().location().getNamespace() + "." + biomeHolder.getKey().location().getPath())));
+                        tooltip.add(Component.literal("- ").append(Component.translatable("biome." + biomeHolder.unwrapKey().orElseThrow().location().getNamespace() + "." + biomeHolder.unwrapKey().orElseThrow().location().getPath())));
                     }
                 }
             }

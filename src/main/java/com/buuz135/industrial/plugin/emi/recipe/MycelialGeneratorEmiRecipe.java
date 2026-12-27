@@ -6,7 +6,7 @@ import com.buuz135.industrial.plugin.jei.generator.MycelialGeneratorRecipe;
 import com.buuz135.industrial.utils.Reference;
 import com.hrznstudio.titanium.client.screen.addon.SlotsScreenAddon;
 import com.hrznstudio.titanium.client.screen.asset.DefaultAssetProvider;
-import dev.emi.emi.api.neoforge.NeoForgeEmiStack;
+import com.buuz135.industrial.plugin.emi.EmiFluids;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
@@ -31,7 +31,7 @@ public class MycelialGeneratorEmiRecipe extends CustomEmiRecipe {
     private final IMycelialGeneratorType type;
 
     public MycelialGeneratorEmiRecipe(IMycelialGeneratorType type, MycelialGeneratorRecipe recipe, EmiRecipeCategory category) {
-        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "emi_" + type.getName().toLowerCase(Locale.ROOT) + "_" + UUID.randomUUID().toString()), category,
+        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi_" + type.getName().toLowerCase(Locale.ROOT) + "_" + UUID.randomUUID().toString()), category,
                 transformRecipe(recipe),
                 fromOutput(EmiStack.EMPTY));
         this.type = type;
@@ -56,7 +56,7 @@ public class MycelialGeneratorEmiRecipe extends CustomEmiRecipe {
         for (int i = 0; i < fluids.size(); i++) {
             var fluidStacks = fluids.get(i);
             if (!fluidStacks.isEmpty()) {
-                list.set(i, NeoForgeEmiStack.of(fluidStacks.get(0)));
+                list.set(i, EmiFluids.of(fluidStacks.get(0)));
             }
         }
 

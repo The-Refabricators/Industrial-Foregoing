@@ -114,7 +114,8 @@ public class BlockUtils {
     public static boolean canBlockBeBroken(Level world, BlockPos pos, String uuid) {
         BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(world, pos, world.getBlockState(pos), IndustrialForegoing.getFakePlayer(world, pos, uuid));
         NeoForge.EVENT_BUS.post(event);
-        return !event.isCanceled();
+        // On Fabric, claim mods don't observe NeoForge's BreakEvent, so the plugin hook is applied as well.
+        return !event.isCanceled() && canBlockBeBrokenPlugin(world, pos);
     }
 
     public static boolean canBlockBeBrokenPlugin(Level world, BlockPos pos) {

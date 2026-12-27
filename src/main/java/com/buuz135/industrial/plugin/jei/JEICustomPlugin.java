@@ -113,6 +113,7 @@ import static com.buuz135.industrial.plugin.RecipeViewerHelper.generateBioreacto
 public class JEICustomPlugin implements IModPlugin {
 
     private static IRecipesGui recipesGui;
+    private static IJeiRuntime runtime;
     private BioReactorRecipeCategory bioReactorRecipeCategory;
     private LaserDrillOreCategory laserRecipeOreCategory;
     private LaserDrillFluidCategory laserDrillFluidCategory;
@@ -340,8 +341,13 @@ public class JEICustomPlugin implements IModPlugin {
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
+        runtime = jeiRuntime;
         //recipesGui = jeiRuntime.getRecipesGui();
         //recipeRegistry = jeiRuntime.getRecipeRegistry();
+    }
+
+    public static IJeiRuntime getRuntime() {
+        return runtime;
     }
 
     @Override

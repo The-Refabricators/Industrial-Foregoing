@@ -22,6 +22,8 @@
 
 package com.buuz135.industrial.plugin.jei.category;
 
+import mezz.jei.api.fabric.constants.FabricTypes;
+import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.config.machine.agriculturehusbandry.SewageComposterConfig;
 import com.buuz135.industrial.module.ModuleAgricultureHusbandry;
 import com.buuz135.industrial.module.ModuleCore;
@@ -37,7 +39,6 @@ import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
@@ -86,7 +87,7 @@ public class SewageComposterCategory implements IRecipeCategory<SewageComposterC
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, Recipe recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 24 + 3, 3 + 3).setFluidRenderer(SewageComposterConfig.maxTankSize, false, 12, 50).setOverlay(bigTank, 0, 0).addIngredient(NeoForgeTypes.FLUID_STACK, new FluidStack(ModuleCore.SEWAGE.getSourceFluid(), 1000));
+        builder.addSlot(RecipeIngredientRole.INPUT, 24 + 3, 3 + 3).setFluidRenderer(JeiFluids.droplets(SewageComposterConfig.maxTankSize), false, 12, 50).setOverlay(bigTank, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(new FluidStack(ModuleCore.SEWAGE.getSourceFluid(), 1000)));
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, 80, 5).addIngredient(VanillaTypes.ITEM_STACK, ModuleCore.FERTILIZER.get().getDefaultInstance());
     }

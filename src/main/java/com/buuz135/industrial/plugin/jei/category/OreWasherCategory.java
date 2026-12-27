@@ -22,6 +22,8 @@
 
 package com.buuz135.industrial.plugin.jei.category;
 
+import mezz.jei.api.fabric.constants.FabricTypes;
+import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.api.recipe.ore.OreFluidEntryRaw;
 import com.buuz135.industrial.module.ModuleResourceProduction;
 import com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes;
@@ -32,7 +34,6 @@ import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
@@ -81,9 +82,9 @@ public class OreWasherCategory implements IRecipeCategory<OreFluidEntryRaw> {
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, OreFluidEntryRaw recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 1, 16).addIngredients(Ingredient.of(recipe.getOre()));
-        builder.addSlot(RecipeIngredientRole.INPUT, 47, 1).setFluidRenderer(1000, false, 12, 48).setOverlay(tankOverlay, 0, 0).addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getInput());
+        builder.addSlot(RecipeIngredientRole.INPUT, 47, 1).setFluidRenderer(JeiFluids.droplets(1000), false, 12, 48).setOverlay(tankOverlay, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.getInput()));
 
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 99, 1).setFluidRenderer(1000, false, 12, 48).setOverlay(tankOverlay, 0, 0).addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getOutput());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 99, 1).setFluidRenderer(JeiFluids.droplets(1000), false, 12, 48).setOverlay(tankOverlay, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.getOutput()));
     }
 
     @Override

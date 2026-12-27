@@ -15,7 +15,7 @@ public class FluidSieveEmiRecipe extends CustomEmiRecipe {
     private final OreFluidEntrySieve recipe;
 
     public FluidSieveEmiRecipe(OreFluidEntrySieve recipe) {
-        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "fluid_sieve_" + ResourceLocation.parse(OreTitaniumFluidType.getFluidTag(recipe.getInput())).getPath()), IFEmiPlugin.FLUID_SIEVE_EMI_CATEGORY,
+        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/fluid_sieve_" + ResourceLocation.parse(OreTitaniumFluidType.getFluidTag(recipe.getInput())).getPath()), IFEmiPlugin.FLUID_SIEVE_EMI_CATEGORY,
                 combineIng(fromInput(recipe.getInput()), fromInput(EmiIngredient.of(recipe.getSieveItem()))),
                 fromOutput(EmiStack.of(recipe.getOutput())));
         this.recipe = recipe;

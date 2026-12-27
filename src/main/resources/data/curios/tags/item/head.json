@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "industrialforegoing:meat_feeder",
-      "required": false
-    }
-  ]
-}

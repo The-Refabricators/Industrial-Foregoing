@@ -19,7 +19,7 @@ import java.util.List;
 
 public class SporesRecreatorEmiRecipe extends CustomEmiRecipe {
     public SporesRecreatorEmiRecipe(EmiStack input) {
-        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi/spores_recreator/" + input.getItemStack().getItem().builtInRegistryHolder().getKey().location().toString().replace(':', '/')), IFEmiPlugin.SPORES_RECREATOR_EMI_CATEGORY,
+        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi/spores_recreator/" + input.getItemStack().getItem().builtInRegistryHolder().key().location().toString().replace(':', '/')), IFEmiPlugin.SPORES_RECREATOR_EMI_CATEGORY,
                 List.of(input), List.of(input.copy().setAmount(2)));
     }
 

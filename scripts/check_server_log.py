@@ -44,7 +44,7 @@ def main():
     expected = {
         "blockstates": (count("src/generated/resources/assets/industrialforegoing/blockstates/**/*.json"), 69),
         "models": (count("src/main/resources/assets/industrialforegoing/models/**/*.json")
-                   + count("src/generated/resources/assets/industrialforegoing/models/**/*.json"), 409),
+                   + count("src/generated/resources/assets/industrialforegoing/models/**/*.json"), 419),
         "recipes": (count("src/main/resources/data/industrialforegoing/recipe/**/*.json")
                     + count("src/generated/resources/data/industrialforegoing/recipe/**/*.json"), 214),
         "advancements": (count("src/generated/resources/data/industrialforegoing/advancement/**/*.json")

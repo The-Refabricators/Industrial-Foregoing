@@ -26,7 +26,7 @@ public class SludgeRefinerEmiRecipe extends CustomEmiRecipe {
     private static List<EmiStack> POSSIBLE_OUTPUTS = null;
 
     public SludgeRefinerEmiRecipe(EmiStack output) {
-        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi/sludge_refiner/" + output.getItemStack().getItem().builtInRegistryHolder().getKey().location().toString().replace(':', '/')), IFEmiPlugin.SLUDGE_REFINER_EMI_CATEGORY,
+        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi/sludge_refiner/" + output.getItemStack().getItem().builtInRegistryHolder().key().location().toString().replace(':', '/')), IFEmiPlugin.SLUDGE_REFINER_EMI_CATEGORY,
                 List.of(SLUDGE), List.of(output));
     }
 

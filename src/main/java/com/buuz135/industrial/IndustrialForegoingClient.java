@@ -23,8 +23,17 @@ public class IndustrialForegoingClient implements ClientModInitializer {
     private static void registerSmokeGuiOpener() {
         int[] state = {0};
         int[] waitTicks = {0};
+        int[] optionalCheckTicks = {0};
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (state[0] == 2 || client.player == null || client.level == null) return;
+            if (state[0] == 3 || client.player == null || client.level == null) return;
+            if (state[0] == 2) {
+                // Give recipe viewers and Patchouli a moment to finish their reload after joining.
+                if (++optionalCheckTicks[0] >= 60) {
+                    com.buuz135.industrial.proxy.client.smoke.SmokeOptionalChecks.run();
+                    state[0] = 3;
+                }
+                return;
+            }
             if (state[0] == 1) {
                 waitTicks[0]++;
                 if (client.screen != null) {
