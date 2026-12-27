@@ -24,7 +24,7 @@ package com.buuz135.industrial.config;
 
 import com.hrznstudio.titanium.annotation.config.ConfigFile;
 import com.hrznstudio.titanium.annotation.config.ConfigVal;
-import com.acula.neoport.fml.config.ModConfig;
+import net.neoforged.fml.config.ModConfig;
 
 @ConfigFile(value = "client-config", type = ModConfig.Type.CLIENT)
 public class ClientConfig {

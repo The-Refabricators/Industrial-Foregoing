@@ -55,6 +55,7 @@ import com.hrznstudio.titanium.recipe.generator.TitaniumShapedRecipeBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -460,13 +461,13 @@ public class ItemInfinityBackpack extends ItemInfinity {
 
     @Override
     public boolean enoughFuel(ItemStack stack) {
-        int i = EnchantmentHelper.getItemEnchantmentLevel(IFAttachments.registryAccess().holderOrThrow(Enchantments.UNBREAKING), stack);
+        int i = EnchantmentHelper.getItemEnchantmentLevel(IFAttachments.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.UNBREAKING), stack);
         return getFuelFromStack(stack) >= FUEL_CONSUMPTION * (1 / (i + 1));
     }
 
     @Override
     public void consumeFuel(ItemStack stack) {
-        int level = EnchantmentHelper.getItemEnchantmentLevel(IFAttachments.registryAccess().holderOrThrow(Enchantments.UNBREAKING), stack);
+        int level = EnchantmentHelper.getItemEnchantmentLevel(IFAttachments.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.UNBREAKING), stack);
         if (getFuelFromStack(stack) >= FUEL_CONSUMPTION * (1 / (level + 1))) {
             var capability = stack.getCapability(Capabilities.FluidHandler.ITEM);
             if (capability != null) {
@@ -638,7 +639,7 @@ public class ItemInfinityBackpack extends ItemInfinity {
                         }
                     }
 
-                    SoundType soundtype = blockstate1.getSoundType(level, blockpos, context.getPlayer());
+                    SoundType soundtype = blockstate1.getSoundType();
                     level.playSound(player, blockpos, this.getPlaceSound(blockstate1, level, blockpos, context.getPlayer()), SoundSource.BLOCKS, (soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
                     level.gameEvent(GameEvent.BLOCK_PLACE, blockpos, GameEvent.Context.of(player, blockstate1));
                     itemstack.consume(1, player);
@@ -654,7 +655,7 @@ public class ItemInfinityBackpack extends ItemInfinity {
     }
 
     protected SoundEvent getPlaceSound(BlockState p_state, Level world, BlockPos pos, Player entity) {
-        return p_state.getSoundType(world, pos, entity).getPlaceSound();
+        return p_state.getSoundType().getPlaceSound();
     }
 
     @Nullable

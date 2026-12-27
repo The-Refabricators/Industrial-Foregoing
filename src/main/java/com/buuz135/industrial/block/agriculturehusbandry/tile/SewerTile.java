@@ -78,8 +78,8 @@ public class SewerTile extends IndustrialAreaWorkingTile<SewerTile> {
         }
         List<ExperienceOrb> orb = this.level.getEntitiesOfClass(ExperienceOrb.class, getWorkingArea().bounds());
         for (ExperienceOrb experienceOrbEntity : orb) {
-            if (experienceOrbEntity.isAlive() && essence.getFluidAmount() + experienceOrbEntity.value * 20 <= essence.getCapacity()) {
-                essence.fillForced(new FluidStack(ModuleCore.ESSENCE.getSourceFluid().get(), experienceOrbEntity.value * 20), IFluidHandler.FluidAction.EXECUTE);
+            if (experienceOrbEntity.isAlive() && essence.getFluidAmount() + experienceOrbEntity.getValue() * 20 <= essence.getCapacity()) {
+                essence.fillForced(new FluidStack(ModuleCore.ESSENCE.getSourceFluid().get(), experienceOrbEntity.getValue() * 20), IFluidHandler.FluidAction.EXECUTE);
                 experienceOrbEntity.remove(Entity.RemovalReason.KILLED);
             }
         }

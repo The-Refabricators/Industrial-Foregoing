@@ -42,8 +42,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import com.acula.neoport.neoforge.common.conditions.ICondition;
-import com.acula.neoport.neoforge.common.conditions.ItemExistsCondition;
 import com.acula.neoport.neoforge.fluids.FluidStack;
 import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
 import com.acula.neoport.neoforge.fluids.crafting.SizedFluidIngredient;
@@ -95,10 +93,7 @@ public class DissolutionChamberRecipe implements Recipe<CraftingInput> {
                 .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(rl))
                 .rewards(AdvancementRewards.Builder.recipe(rl))
                 .requirements(AdvancementRequirements.Strategy.OR).build(rl);
-        List<ICondition> conditions = new ArrayList<>();
-        if (recipe.output.isPresent())
-            conditions.add(new ItemExistsCondition(BuiltInRegistries.ITEM.getKey(recipe.output.get().getItem())));
-        recipeOutput.accept(rl, recipe, advancementHolder, conditions.toArray(new ICondition[conditions.size()]));
+        recipeOutput.accept(rl, recipe, advancementHolder);
     }
 
     public static ResourceLocation generateRL(String key) {

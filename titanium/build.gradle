@@ -4,7 +4,6 @@ base { archivesName = 'titanium-fabric' }
 dependencies {
     modCompileOnly "maven.modrinth:almostunified:${almostunified_version}"
     api project(path: ':neoport', configuration: 'namedElements')
-    include project(':neoport')
 
     modCompileOnly "mezz.jei:jei-1.21.1-fabric-api:${jei_version}"
 }

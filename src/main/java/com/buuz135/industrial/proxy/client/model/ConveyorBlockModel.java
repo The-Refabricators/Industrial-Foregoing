@@ -73,7 +73,7 @@ public class ConveyorBlockModel extends BakedModelWrapper<BakedModel> {
                 if (upgradeQuads == null) {
                     try {
                         BakedModel model = ModuleTransportStorage.CONVEYOR_UPGRADES_CACHE.get(upgrade.getFactory().getModel(upgrade.getSide(), state.getValue(ConveyorBlock.FACING)));
-                        upgradeQuads = model.getQuads(state, side, rand, extraData, renderType);
+                        upgradeQuads = model.getQuads(state, side, rand);
                     } catch (Exception e) {
                         e.printStackTrace();
                         continue;

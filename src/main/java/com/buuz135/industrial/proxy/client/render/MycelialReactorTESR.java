@@ -112,8 +112,7 @@ public class MycelialReactorTESR implements BlockEntityRenderer<MycelialReactorT
         stack.popPose();
     }
 
-    @Override
     public AABB getRenderBoundingBox(MycelialReactorTile blockEntity) {
-        return BlockEntityRenderer.super.getRenderBoundingBox(blockEntity).inflate(4);
+        return new net.minecraft.world.phys.AABB(blockEntity.getBlockPos()).inflate(4);
     }
 }

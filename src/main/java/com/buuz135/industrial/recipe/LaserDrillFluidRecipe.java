@@ -28,7 +28,6 @@ import com.buuz135.industrial.recipe.data.EntityIngredient;
 import com.buuz135.industrial.utils.Reference;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import me.desht.pneumaticcraft.common.registry.ModFluids;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
@@ -44,8 +43,6 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.material.Fluids;
-import com.acula.neoport.fml.ModList;
-import com.acula.neoport.neoforge.common.conditions.ModLoadedCondition;
 import com.acula.neoport.neoforge.fluids.crafting.FluidIngredient;
 import com.acula.neoport.neoforge.fluids.crafting.SizedFluidIngredient;
 
@@ -87,14 +84,6 @@ public class LaserDrillFluidRecipe extends DrillRecipe<SizedFluidIngredient> {
                         new LaserDrillRarity.BiomeRarity(new ArrayList<>(), new ArrayList<>()),
                         new LaserDrillRarity.DimensionRarity(new ArrayList<>(), new ArrayList<>()),
                         -64, 256, 8)));
-        if (ModList.get().isLoaded("pneumaticcraft")) {
-            createRecipe(output, "oil", "pneumaticcraft",
-                    new LaserDrillFluidRecipe(new SizedFluidIngredient(FluidIngredient.of(ModFluids.OIL.get()), 50), 15,
-                            new LaserDrillRarity(
-                                    new LaserDrillRarity.BiomeRarity(LaserDrillRarity.BiomeRarity.OIL, new ArrayList<>()),
-                                    new LaserDrillRarity.DimensionRarity(new ArrayList<>(), new ArrayList<>()),
-                                    20, 60, 8)));
-        }
     }
 
     public static void createRecipe(RecipeOutput recipeOutput, String name, String modIdCondition, LaserDrillFluidRecipe recipe) {
@@ -103,7 +92,7 @@ public class LaserDrillFluidRecipe extends DrillRecipe<SizedFluidIngredient> {
                 .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(rl))
                 .rewards(AdvancementRewards.Builder.recipe(rl))
                 .requirements(AdvancementRequirements.Strategy.OR).build(rl);
-        recipeOutput.accept(rl, recipe, advancementHolder, new ModLoadedCondition(modIdCondition));
+        recipeOutput.accept(rl, recipe, advancementHolder);
     }
 
     public static ResourceLocation generateRL(String key) {

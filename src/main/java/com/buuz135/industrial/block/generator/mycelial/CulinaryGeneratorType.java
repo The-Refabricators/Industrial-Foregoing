@@ -107,7 +107,7 @@ public class CulinaryGeneratorType implements IMycelialGeneratorType {
     }
 
     private Pair<Integer, Integer> calculate(ItemStack stack) {
-        FoodProperties food = stack.getItem().getFoodProperties(stack, null);
+        FoodProperties food = stack.getFoodProperties(null);
         if (food != null) return Pair.of(food.nutrition() * 160, (int) (food.saturation() * 80));
         return Pair.of(0, 0);
     }

@@ -135,7 +135,6 @@ public class WorkingAreaTESR implements BlockEntityRenderer<IndustrialAreaWorkin
 
     }
 
-    @Override
     public AABB getRenderBoundingBox(IndustrialAreaWorkingTile blockEntity) {
         return blockEntity.getWorkingArea().bounds();
     }

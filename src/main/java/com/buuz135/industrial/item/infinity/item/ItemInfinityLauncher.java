@@ -39,6 +39,7 @@ import com.hrznstudio.titanium.util.FacingUtil;
 import com.mojang.serialization.Codec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -157,7 +158,7 @@ public class ItemInfinityLauncher extends ItemInfinity {
                     if (velo == 1.0F) {
                         abstractarrowentity.setCritArrow(true);
                     }
-                    if (EnchantmentHelper.getItemEnchantmentLevel(worldIn.registryAccess().holderOrThrow(Enchantments.FLAME), stack) > 0) {
+                    if (EnchantmentHelper.getItemEnchantmentLevel(worldIn.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.FLAME), stack) > 0) {
                         abstractarrowentity.setSharedFlagOnFire(true);
                     }
                     consumeFuel(stack);

@@ -62,6 +62,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import com.acula.neoport.neoforge.event.tick.LevelTickEvent;
+import com.acula.neoport.neoforge.common.util.RecipeTypes;
 import com.acula.neoport.neoforge.fluids.FluidType;
 import com.acula.neoport.neoforge.registries.DeferredHolder;
 
@@ -126,10 +127,10 @@ public class ModuleCore implements IModule {
     @Override
     public void generateFeatures(DeferredRegistryHelper helper) {
 
-        PITY = helper.registerBlockWithItem("machine_frame_pity", () -> new MachineFrameBlock(CustomRarity.PITY.getValue(), TAB_CORE), (block) -> () -> new MachineFrameBlock.MachineFrameItem(block.get(), CustomRarity.PITY.getValue(), TAB_CORE), TAB_CORE);
-        SIMPLE = helper.registerBlockWithItem("machine_frame_simple", () -> new MachineFrameBlock(CustomRarity.SIMPLE.getValue(), TAB_CORE), (block) -> () -> new MachineFrameBlock.MachineFrameItem(block.get(), CustomRarity.SIMPLE.getValue(), TAB_CORE), TAB_CORE);
-        ADVANCED = helper.registerBlockWithItem("machine_frame_advanced", () -> new MachineFrameBlock(CustomRarity.ADVANCED.getValue(), TAB_CORE), (block) -> () -> new MachineFrameBlock.MachineFrameItem(block.get(), CustomRarity.ADVANCED.getValue(), TAB_CORE), TAB_CORE);
-        SUPREME = helper.registerBlockWithItem("machine_frame_supreme", () -> new MachineFrameBlock(CustomRarity.SUPREME.getValue(), TAB_CORE), (block) -> () -> new MachineFrameBlock.MachineFrameItem(block.get(), CustomRarity.SUPREME.getValue(), TAB_CORE), TAB_CORE);
+        PITY = helper.registerBlockWithItem("machine_frame_pity", () -> new MachineFrameBlock(CustomRarity.PITY, TAB_CORE), (block) -> () -> new MachineFrameBlock.MachineFrameItem(block.get(), CustomRarity.PITY, TAB_CORE), TAB_CORE);
+        SIMPLE = helper.registerBlockWithItem("machine_frame_simple", () -> new MachineFrameBlock(CustomRarity.SIMPLE, TAB_CORE), (block) -> () -> new MachineFrameBlock.MachineFrameItem(block.get(), CustomRarity.SIMPLE, TAB_CORE), TAB_CORE);
+        ADVANCED = helper.registerBlockWithItem("machine_frame_advanced", () -> new MachineFrameBlock(CustomRarity.ADVANCED, TAB_CORE), (block) -> () -> new MachineFrameBlock.MachineFrameItem(block.get(), CustomRarity.ADVANCED, TAB_CORE), TAB_CORE);
+        SUPREME = helper.registerBlockWithItem("machine_frame_supreme", () -> new MachineFrameBlock(CustomRarity.SUPREME, TAB_CORE), (block) -> () -> new MachineFrameBlock.MachineFrameItem(block.get(), CustomRarity.SUPREME, TAB_CORE), TAB_CORE);
         //DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> this::onClient);
         EventManager.forge(LevelTickEvent.Post.class).
                 filter(worldTickEvent -> !worldTickEvent.getLevel().isClientSide() && worldTickEvent.getLevel().getGameTime() % 40 == 0).
@@ -202,17 +203,17 @@ public class ModuleCore implements IModule {
                 .addPotion(MobEffects.MOVEMENT_SLOWDOWN, 1000, 2));
 
         DISSOLUTION_SERIALIZER = helper.registerGeneric(Registries.RECIPE_SERIALIZER, "dissolution_chamber", () -> new CodecRecipeSerializer<>(DissolutionChamberRecipe.class, DISSOLUTION_TYPE, DissolutionChamberRecipe.CODEC));
-        DISSOLUTION_TYPE = helper.registerGeneric(Registries.RECIPE_TYPE, "dissolution_chamber", () -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "dissolution_chamber")));
+        DISSOLUTION_TYPE = helper.registerGeneric(Registries.RECIPE_TYPE, "dissolution_chamber", () -> RecipeTypes.simple(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "dissolution_chamber")));
         FLUID_EXTRACTOR_SERIALIZER = helper.registerGeneric(Registries.RECIPE_SERIALIZER, "fluid_extractor", () -> new CodecRecipeSerializer<>(FluidExtractorRecipe.class, FLUID_EXTRACTOR_TYPE, FluidExtractorRecipe.CODEC));
-        FLUID_EXTRACTOR_TYPE = helper.registerGeneric(Registries.RECIPE_TYPE, "fluid_extractor", () -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "fluid_extractor")));
+        FLUID_EXTRACTOR_TYPE = helper.registerGeneric(Registries.RECIPE_TYPE, "fluid_extractor", () -> RecipeTypes.simple(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "fluid_extractor")));
         LASER_DRILL_SERIALIZER = helper.registerGeneric(Registries.RECIPE_SERIALIZER, "laser_drill_ore", () -> new CodecRecipeSerializer<>(LaserDrillOreRecipe.class, LASER_DRILL_TYPE, LaserDrillOreRecipe.CODEC));
-        LASER_DRILL_TYPE = helper.registerGeneric(Registries.RECIPE_TYPE, "laser_drill_ore", () -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "laser_drill_ore")));
+        LASER_DRILL_TYPE = helper.registerGeneric(Registries.RECIPE_TYPE, "laser_drill_ore", () -> RecipeTypes.simple(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "laser_drill_ore")));
         LASER_DRILL_FLUID_SERIALIZER = helper.registerGeneric(Registries.RECIPE_SERIALIZER, "laser_drill_fluid", () -> new CodecRecipeSerializer<>(LaserDrillFluidRecipe.class, LASER_DRILL_FLUID_TYPE, LaserDrillFluidRecipe.CODEC));
-        LASER_DRILL_FLUID_TYPE = helper.registerGeneric(Registries.RECIPE_TYPE, "laser_drill_fluid", () -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "laser_drill_fluid")));
+        LASER_DRILL_FLUID_TYPE = helper.registerGeneric(Registries.RECIPE_TYPE, "laser_drill_fluid", () -> RecipeTypes.simple(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "laser_drill_fluid")));
         STONEWORK_GENERATE_SERIALIZER = helper.registerGeneric(Registries.RECIPE_SERIALIZER, "stonework_generate", () -> new CodecRecipeSerializer<>(StoneWorkGenerateRecipe.class, STONEWORK_GENERATE_TYPE, StoneWorkGenerateRecipe.CODEC));
-        STONEWORK_GENERATE_TYPE = helper.registerGeneric(Registries.RECIPE_TYPE, "stonework_generate", () -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "stonework_generate")));
+        STONEWORK_GENERATE_TYPE = helper.registerGeneric(Registries.RECIPE_TYPE, "stonework_generate", () -> RecipeTypes.simple(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "stonework_generate")));
         CRUSHER_SERIALIZER = helper.registerGeneric(Registries.RECIPE_SERIALIZER, "crusher", () -> new CodecRecipeSerializer<>(CrusherRecipe.class, CRUSHER_TYPE, CrusherRecipe.CODEC));
-        CRUSHER_TYPE = helper.registerGeneric(Registries.RECIPE_TYPE, "crusher", () -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "crusher")));
+        CRUSHER_TYPE = helper.registerGeneric(Registries.RECIPE_TYPE, "crusher", () -> RecipeTypes.simple(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "crusher")));
 
         PINK_SLIME_BLOCK = helper.registerBlockWithItem("pink_slime_block", () -> new PinkSlimeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).friction(0.8F).sound(SoundType.SLIME_BLOCK).noOcclusion()), (block) -> () -> new BlockItem(block.get(), new Item.Properties()), ModuleCore.TAB_CORE);
     }

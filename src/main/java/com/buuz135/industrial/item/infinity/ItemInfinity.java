@@ -50,6 +50,7 @@ import com.hrznstudio.titanium.util.FacingUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.Direction;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.nbt.CompoundTag;
@@ -245,12 +246,12 @@ public class ItemInfinity extends IFCustomItem implements MenuProvider, IButtonH
     }
 
     public boolean enoughFuel(ItemStack stack) {
-        int level = EnchantmentHelper.getItemEnchantmentLevel(IFAttachments.registryAccess().holderOrThrow(Enchantments.UNBREAKING), stack);
+        int level = EnchantmentHelper.getItemEnchantmentLevel(IFAttachments.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.UNBREAKING), stack);
         return getFuelFromStack(stack) >= biofuelConsumption * (1D / (level + 1)) || getPowerFromStack(stack) >= powerConsumption * (1D / (level + 1));
     }
 
     public void consumeFuel(ItemStack stack) {
-        int level = EnchantmentHelper.getItemEnchantmentLevel(IFAttachments.registryAccess().holderOrThrow(Enchantments.UNBREAKING), stack);
+        int level = EnchantmentHelper.getItemEnchantmentLevel(IFAttachments.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.UNBREAKING), stack);
         if (getFuelFromStack(stack) >= biofuelConsumption * (1D / (level + 1))) {
             var capability = stack.getCapability(Capabilities.FluidHandler.ITEM);
             if (capability != null) {

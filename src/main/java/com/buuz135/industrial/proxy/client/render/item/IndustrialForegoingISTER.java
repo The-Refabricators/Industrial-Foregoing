@@ -91,13 +91,13 @@ public abstract class IndustrialForegoingISTER extends BlockEntityWithoutLevelRe
         BlockState defaultState = block.defaultBlockState();
 
         BakedModel mainModel = minecraft.getModelManager().getBlockModelShaper().getBlockModel(defaultState);
-        mainModel = mainModel.applyTransform(displayContext, matrix, isLeftHand(displayContext));
+        mainModel.getTransforms().getTransform(displayContext).apply(isLeftHand(displayContext), matrix);
         matrix.translate(-.5, -.5, -.5); // Replicate ItemRenderer's translation
         long seed = 42;
         RandomSource random = RandomSource.create();
         boolean glint = stack.hasFoil();
-        for (BakedModel model : mainModel.getRenderPasses(stack, fabulous)) {
-            for (RenderType renderType : model.getRenderTypes(stack, fabulous)) {
+        for (BakedModel model : java.util.List.of(mainModel)) {
+            for (RenderType renderType : java.util.List.of(net.minecraft.client.renderer.ItemBlockRenderTypes.getRenderType(stack, fabulous))) {
                 VertexConsumer consumer = null;
                 if (fabulous) {
                     consumer = getFoilBufferDirect(renderer, renderType, true, glint);
@@ -106,10 +106,10 @@ public abstract class IndustrialForegoingISTER extends BlockEntityWithoutLevelRe
                 }
                 for (Direction direction : Direction.values()) {
                     random.setSeed(seed);
-                    itemRenderer.renderQuadList(matrix, consumer, model.getQuads(defaultState, direction, random, modelData, null), stack, light, overlayLight);
+                    itemRenderer.renderQuadList(matrix, consumer, model.getQuads(defaultState, direction, random), stack, light, overlayLight);
                 }
                 random.setSeed(seed);
-                itemRenderer.renderQuadList(matrix, consumer, model.getQuads(defaultState, null, random, modelData, null), stack, light, overlayLight);
+                itemRenderer.renderQuadList(matrix, consumer, model.getQuads(defaultState, null, random), stack, light, overlayLight);
             }
         }
     }
@@ -119,7 +119,7 @@ public abstract class IndustrialForegoingISTER extends BlockEntityWithoutLevelRe
             poseStack.pushPose();
             boolean flag = displayContext == ItemDisplayContext.GUI || displayContext == ItemDisplayContext.GROUND || displayContext == ItemDisplayContext.FIXED;
 
-            p_model = com.acula.neoport.neoforge.client.ClientHooks.handleCameraTransforms(poseStack, p_model, displayContext, leftHand);
+            p_model.getTransforms().getTransform(displayContext).apply(leftHand, poseStack);
             poseStack.translate(-0.5F, -0.5F, -0.5F);
             if (flag || true) {
                 boolean flag1;
@@ -130,8 +130,8 @@ public abstract class IndustrialForegoingISTER extends BlockEntityWithoutLevelRe
                     flag1 = true;
                 }
 
-                for (var model : p_model.getRenderPasses(itemStack, flag1)) {
-                    for (var rendertype : model.getRenderTypes(itemStack, flag1)) {
+                for (var model : java.util.List.of(p_model)) {
+                    for (var rendertype : java.util.List.of(net.minecraft.client.renderer.ItemBlockRenderTypes.getRenderType(itemStack, flag1))) {
                         VertexConsumer vertexconsumer;
                         if (itemStack.hasFoil()) {
                             PoseStack.Pose posestack$pose = poseStack.last().copy();

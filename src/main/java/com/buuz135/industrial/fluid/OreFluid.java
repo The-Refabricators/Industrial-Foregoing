@@ -63,7 +63,6 @@ public class OreFluid extends FlowingFluid {
         return instance.getSourceFluid();
     }
 
-    @Override
     public boolean canConvertToSource(FluidState state, Level level, BlockPos pos) {
         return false;
     }

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "industrialforegoing",
+  "version": "${version}",
+  "name": "Industrial Foregoing Refabricated",
+  "description": "Automate Everything. Unofficial Fabric port of Industrial Foregoing.",
+  "authors": [
+    "Buuz135",
+    "Acula Corporation (Fabric port)"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.buuz135.industrial.IndustrialForegoingFabric"
+    ]
+  },
+  "mixins": [
+    "industrialforegoing.mixins.json"
+  ],
+  "accessWidener": "industrialforegoing.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "neoport": "*",
+    "titanium": "*"
+  },
+  "suggests": {
+    "jei": "*",
+    "emi": "*",
+    "patchouli": "*",
+    "trinkets": "*",
+    "ftbchunks": "*"
+  }
+}

@@ -74,7 +74,7 @@ public class TransporterBlockModel extends BakedModelWrapper<BakedModel> {
                 if (upgradeQuads == null) {
                     try {
                         BakedModel model = ModuleTransportStorage.TRANSPORTER_CACHE.get(upgrade.getFactory().getModel(upgrade.getSide(), upgrade.getAction()));
-                        upgradeQuads = model.getQuads(state, side, rand, extraData, renderType);
+                        upgradeQuads = model.getQuads(state, side, rand);
                     } catch (Exception e) {
                         e.printStackTrace();
                         continue;

@@ -120,7 +120,7 @@ public class DisenchantmentGeneratorType implements IMycelialGeneratorType {
     }
 
     private Pair<Integer, Integer> calculate(ItemStack stack) {
-        var enchantmentsDataComponentType = EnchantmentHelper.getComponentType(stack);
+        var enchantmentsDataComponentType = net.minecraft.core.component.DataComponents.ENCHANTMENTS;
         var data = stack.get(enchantmentsDataComponentType);
 
         int rarity = 0;

@@ -48,7 +48,9 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
@@ -64,9 +66,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import com.acula.neoport.api.distmarker.Dist;
 import com.acula.neoport.bus.api.SubscribeEvent;
-import com.acula.neoport.fml.common.EventBusSubscriber;
 import com.acula.neoport.neoforge.capabilities.Capabilities;
 import com.acula.neoport.neoforge.client.event.EntityRenderersEvent;
 import com.acula.neoport.neoforge.client.extensions.common.IClientItemExtensions;
@@ -76,7 +76,6 @@ import com.acula.neoport.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.Calendar;
 
-@EventBusSubscriber(value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public class ClientProxy extends CommonProxy {
 
     public static ResourceLocation GUI = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/machines.png");
@@ -119,17 +118,6 @@ public class ClientProxy extends CommonProxy {
     }
 
     @SubscribeEvent
-    public static void addLayers(EntityRenderersEvent.AddLayers event) {
-        for (PlayerSkin.Model skin : event.getSkins()) {
-            var renderer = event.getSkin(skin);
-            if (renderer instanceof PlayerRenderer playerRenderer) {
-                playerRenderer.addLayer(new ContributorsCatEarsRender(playerRenderer));
-                playerRenderer.addLayer(new InfinityLauncherProjectileArmorLayer(playerRenderer));
-            }
-        }
-    }
-
-    @SubscribeEvent
     public static void layerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(InfinityTridentRenderer.TRIDENT_LAYER, InfinityTridentModel::createBodyLayer);
         event.registerLayerDefinition(InfinityNukeRenderer.NUKE_LAYER, InfinityNukeModel::createBodyLayer);
@@ -152,14 +140,20 @@ public class ClientProxy extends CommonProxy {
     public void run() {
 
         NeoForge.EVENT_BUS.register(new IFClientEvents());
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
+            if (entityRenderer instanceof PlayerRenderer playerRenderer) {
+                registrationHelper.register(new ContributorsCatEarsRender(playerRenderer));
+                registrationHelper.register(new InfinityLauncherProjectileArmorLayer(playerRenderer));
+            }
+        });
 
         //((IReloadableResourceManager) Minecraft.getInstance().getResourceManager()).addReloadListener(resourceManager -> FluidUtils.colorCache.clear());
 
-        ItemBlockRenderTypes.setRenderLayer(ModuleTransportStorage.CONVEYOR.getBlock(), RenderType.cutout());
-        ItemBlockRenderTypes.setRenderLayer(ModuleTool.INFINITY_BACKPACK_BLOCK.getBlock(), RenderType.cutoutMipped());
-        ItemBlockRenderTypes.setRenderLayer(ModuleCore.PINK_SLIME_BLOCK.get(), RenderType.translucent());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModuleTransportStorage.CONVEYOR.getBlock(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModuleTool.INFINITY_BACKPACK_BLOCK.getBlock(), RenderType.cutoutMipped());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModuleCore.PINK_SLIME_BLOCK.get(), RenderType.translucent());
 
-        Minecraft.getInstance().getBlockColors().register((state, worldIn, pos, tintIndex) -> {
+        ColorProviderRegistry.BLOCK.register((state, worldIn, pos, tintIndex) -> {
             if (tintIndex == 0 && worldIn != null && pos != null) {
                 BlockEntity entity = worldIn.getBlockEntity(pos);
                 if (entity instanceof ConveyorTile) {
@@ -168,7 +162,7 @@ public class ClientProxy extends CommonProxy {
             }
             return 0xFFFFFFFF;
         }, ModuleTransportStorage.CONVEYOR.getBlock());
-        Minecraft.getInstance().getItemColors().register((stack, tintIndex) -> {
+        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
             if (tintIndex == 1 || tintIndex == 2 || tintIndex == 3) {
                 SpawnEggItem info = null;
                 var blacklisted = false;
@@ -183,13 +177,13 @@ public class ClientProxy extends CommonProxy {
             }
             return 0xFFFFFFFF;
         }, ModuleTool.MOB_IMPRISONMENT_TOOL.get());
-        Minecraft.getInstance().getItemColors().register((stack, tintIndex) -> {
+        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
             if (tintIndex == 0) {
                 return FastColor.ARGB32.opaque(InfinityTier.getTierBraquet(ItemInfinity.getPowerFromStack(stack)).getLeft().getTextureColor());
             }
             return 0xFFFFFFFF;
         }, ModuleTool.INFINITY_BACKPACK.get(), ModuleTool.INFINITY_LAUNCHER.get(), ModuleTool.INFINITY_NUKE.get(), ModuleTool.INFINITY_TRIDENT.get(), ModuleTool.INFINITY_HAMMER.get(), ModuleTool.INFINITY_SAW.get(), ModuleTool.INFINITY_DRILL.get());
-        Minecraft.getInstance().getItemColors().register((stack, tintIndex) -> {
+        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
             var fluidHandlerItem = stack.getCapability(Capabilities.FluidHandler.ITEM);
             if (tintIndex == 1 && fluidHandlerItem != null) {
                 if (fluidHandlerItem.getFluidInTank(0).getAmount() > 0) {

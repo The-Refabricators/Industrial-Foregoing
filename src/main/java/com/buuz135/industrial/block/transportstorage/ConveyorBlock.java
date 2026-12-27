@@ -127,7 +127,6 @@ public class ConveyorBlock extends BasicTileBlock<ConveyorTile> implements Simpl
         return super.getCloneItemStack(state, target, world, pos, player);
     }
 
-    @Override
     public BlockState getStateAtViewpoint(BlockState state, BlockGetter world, BlockPos pos, Vec3 viewpoint) {
         BlockEntity tileEntity = world.getBlockEntity(pos);
         if (tileEntity instanceof ConveyorTile) {

@@ -44,6 +44,7 @@ import com.hrznstudio.titanium.item.AugmentWrapper;
 import com.hrznstudio.titanium.util.LangUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -157,7 +158,7 @@ public class MobCrusherTile extends IndustrialAreaWorkingTile<MobCrusherTile> {
             looting = this.level.random.nextInt(4);
             ItemStack sword = new ItemStack(Items.DIAMOND_SWORD);
             var enchants = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-            enchants.set(this.level.registryAccess().holderOrThrow(Enchantments.LOOTING), looting);
+            enchants.set(this.level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.LOOTING), looting);
             EnchantmentHelper.setEnchantments(sword, enchants.toImmutable());
             player.setItemInHand(InteractionHand.MAIN_HAND, sword);
         }
@@ -172,17 +173,13 @@ public class MobCrusherTile extends IndustrialAreaWorkingTile<MobCrusherTile> {
                 .withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player)
                 .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, player);
         table.getRandomItems(context.create(LootContextParamSets.ENTITY)).forEach(stack -> ItemHandlerHelper.insertItem(this.output, stack, false));
-        List<ItemEntity> extra = new ArrayList<>();
-        //Drop special items
-        try {
-            if (entity.captureDrops() == null) entity.captureDrops(new ArrayList<>());
-            DROP_CUSTOM_DEATH_LOOT.invoke(entity, (ServerLevel) this.level, source, true);
-            if (entity.captureDrops() != null) {
-                extra.addAll(entity.captureDrops());
+        List<ItemEntity> extra = com.acula.neoport.neoforge.common.util.DropCapture.capture(() -> {
+            try {
+                DROP_CUSTOM_DEATH_LOOT.invoke(entity, (ServerLevel) this.level, source, true);
+            } catch (IllegalAccessException | InvocationTargetException e) {
+                e.printStackTrace();
             }
-        } catch (IllegalAccessException | InvocationTargetException e) {
-            e.printStackTrace();
-        }
+        });
         CommonHooks.onLivingDrops(entity, source, extra, true);
         extra.forEach(itemEntity -> {
             ItemHandlerHelper.insertItem(this.output, itemEntity.getItem(), false);

@@ -47,8 +47,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
-import com.acula.neoport.neoforge.common.conditions.NotCondition;
-import com.acula.neoport.neoforge.common.conditions.TagEmptyCondition;
 import com.acula.neoport.neoforge.common.crafting.SizedIngredient;
 
 import java.util.List;
@@ -229,7 +227,7 @@ public class LaserDrillOreRecipe extends DrillRecipe<SizedIngredient> {
                 .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(rl))
                 .rewards(AdvancementRewards.Builder.recipe(rl))
                 .requirements(AdvancementRequirements.Strategy.OR).build(rl);
-        recipeOutput.accept(rl, recipe, advancementHolder, new NotCondition(new TagEmptyCondition(tag)));
+        recipeOutput.accept(rl, recipe, advancementHolder);
     }
 
     public static ResourceLocation generateRL(String key) {

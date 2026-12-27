@@ -54,19 +54,20 @@ import com.acula.neoport.api.distmarker.Dist;
 import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.bus.api.IEventBus;
 import com.acula.neoport.fml.ModContainer;
-import com.acula.neoport.fml.ModList;
-import com.acula.neoport.fml.common.Mod;
 import com.acula.neoport.fml.event.lifecycle.FMLClientSetupEvent;
 import com.acula.neoport.fml.event.lifecycle.FMLCommonSetupEvent;
 import com.acula.neoport.neoforge.client.event.ClientTickEvent;
 import com.acula.neoport.neoforge.client.event.ModelEvent;
 import com.acula.neoport.neoforge.client.event.RegisterKeyMappingsEvent;
 import com.acula.neoport.neoforge.client.event.RegisterMenuScreensEvent;
+import com.acula.neoport.neoforge.common.NeoForge;
 import com.acula.neoport.neoforge.common.NeoForgeMod;
 import com.acula.neoport.neoforge.common.util.FakePlayer;
 import com.acula.neoport.neoforge.event.server.ServerStartingEvent;
 import com.acula.neoport.neoforge.registries.NewRegistryEvent;
-import com.acula.neoport.neoforgespi.language.IModInfo;
+import com.buuz135.industrial.item.infinity.OneThreeFiveHandler;
+import com.buuz135.industrial.proxy.client.ClientProxy;
+import net.fabricmc.loader.api.FabricLoader;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -74,7 +75,6 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.*;
 
-@Mod(Reference.MOD_ID)
 public class IndustrialForegoing extends ModuleController {
 
     private static CommonProxy proxy;
@@ -98,6 +98,7 @@ public class IndustrialForegoing extends ModuleController {
         NETWORK.registerMessage("plunger_player_hit", PlungerPlayerHitMessage.class);
         proxy = new CommonProxy();
         if (dist.isClient()) {
+            modBus.register(ClientProxy.class);
             EventManager.mod(FMLClientSetupEvent.class).process(fmlClientSetupEvent -> fmlClientSetupEvent.enqueueWork(() -> new ClientProxy().run())).subscribe();
             EventManager.mod(ModelEvent.RegisterAdditional.class).process(modelRegistryEvent -> {
                 modelRegistryEvent.register(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/catears"), "standalone"));
@@ -127,10 +128,11 @@ public class IndustrialForegoing extends ModuleController {
         NeoForgeMod.enableMilkFluid();
 
         IFAttachments.DR.register(modBus);
+        NeoForge.EVENT_BUS.register(OneThreeFiveHandler.class);
 
-        OWN_MODS_LOADED = ModList.get().getMods().stream()
-                .filter(iModInfo -> iModInfo.getConfig().getConfigElement("authors").orElse("").toString().contains("Buuz135"))
-                .map(IModInfo::getDisplayName).toList();
+        OWN_MODS_LOADED = FabricLoader.getInstance().getAllMods().stream()
+                .filter(mod -> mod.getMetadata().getAuthors().stream().anyMatch(person -> person.getName().contains("Buuz135")))
+                .map(mod -> mod.getMetadata().getName()).toList();
 
     }
 

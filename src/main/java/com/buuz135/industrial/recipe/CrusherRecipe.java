@@ -36,9 +36,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
-import com.acula.neoport.neoforge.common.conditions.ICondition;
-import com.acula.neoport.neoforge.common.conditions.NotCondition;
-import com.acula.neoport.neoforge.common.conditions.TagEmptyCondition;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -80,11 +77,7 @@ public class CrusherRecipe implements Recipe<CraftingInput> {
                 .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(rl))
                 .rewards(AdvancementRewards.Builder.recipe(rl))
                 .requirements(AdvancementRequirements.Strategy.OR).build(rl);
-        List<ICondition> conditions = new ArrayList<>();
-        if (recipe.isTag != null) {
-            conditions.add(new NotCondition(new TagEmptyCondition(recipe.isTag)));
-        }
-        recipeOutput.accept(rl, recipe, advancementHolder, conditions.toArray(new ICondition[conditions.size()]));
+        recipeOutput.accept(rl, recipe, advancementHolder);
     }
 
     public static ResourceLocation generateRL(String key) {

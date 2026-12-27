@@ -29,6 +29,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 import com.acula.neoport.neoforge.common.Tags;
 import com.acula.neoport.neoforge.fluids.FluidStack;
@@ -53,7 +54,7 @@ public class LaserLensItem extends IFCustomItem {
                 Ingredient.of(Tags.Items.GLASS_PANES),
                 Ingredient.of(Tags.Items.GLASS_PANES),
                 Ingredient.of(Tags.Items.GLASS_PANES),
-                Ingredient.of(color.getTag())
+                Ingredient.of(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "dyes/" + color.getName())))
         ), new FluidStack(ModuleCore.LATEX.getSourceFluid().get(), 250), 100, Optional.of(new ItemStack(this)), Optional.empty()));
 
     }

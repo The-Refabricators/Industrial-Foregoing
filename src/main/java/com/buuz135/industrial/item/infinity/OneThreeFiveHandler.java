@@ -36,7 +36,6 @@ import net.minecraft.world.phys.AABB;
 import com.acula.neoport.api.distmarker.Dist;
 import com.acula.neoport.api.distmarker.OnlyIn;
 import com.acula.neoport.bus.api.SubscribeEvent;
-import com.acula.neoport.fml.common.EventBusSubscriber;
 import com.acula.neoport.neoforge.client.event.ClientTickEvent;
 import com.acula.neoport.neoforge.common.util.FakePlayer;
 import com.acula.neoport.neoforge.event.entity.living.LivingDeathEvent;
@@ -47,7 +46,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
-@EventBusSubscriber(modid = Reference.MOD_ID)
 public class OneThreeFiveHandler {
 
     private static final String SPECIAL = "135135";
