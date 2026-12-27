@@ -1,26 +1,8 @@
-# eclipse
-bin
-*.launch
-.settings
-.metadata
-.classpath
-.project
-
-# idea
-out
-*.ipr
-*.iws
+.gradle/
+build/
+run*/
+.idea/
 *.iml
-.idea
-
-# gradle
-logs
-build
-.gradle
-.cache
-
-# other
-eclipse
-run
-classes
-
+out/
+.superpowers/
+run*/
