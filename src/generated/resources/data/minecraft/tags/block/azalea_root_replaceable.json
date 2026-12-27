@@ -1,5 +1,5 @@
 {
-  "remove": [
+  "fabric:remove": [
     "industrialforegoing:hydroponic_bed"
   ],
   "values": []

@@ -25,6 +25,9 @@
     ],
     "emi": [
       "com.buuz135.industrial.plugin.emi.IFEmiPlugin"
+    ],
+    "fabric-datagen": [
+      "com.buuz135.industrial.datagen.IndustrialDataGenerator"
     ]
   },
   "mixins": [

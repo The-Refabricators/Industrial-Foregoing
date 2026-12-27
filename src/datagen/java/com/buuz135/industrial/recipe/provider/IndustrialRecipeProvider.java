@@ -32,8 +32,9 @@ import com.hrznstudio.titanium.api.IRecipeProvider;
 import com.hrznstudio.titanium.block.BasicBlock;
 import com.hrznstudio.titanium.recipe.generator.TitaniumShapedRecipeBuilder;
 import com.hrznstudio.titanium.recipe.generator.TitaniumShapelessRecipeBuilder;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -55,12 +56,12 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
-public class IndustrialRecipeProvider extends RecipeProvider {
+public class IndustrialRecipeProvider extends FabricRecipeProvider {
 
     private final Lazy<List<Block>> blocks;
 
-    public IndustrialRecipeProvider(DataGenerator generator, Lazy<List<Block>> blocksToProcess, CompletableFuture<HolderLookup.Provider> prov) {
-        super(generator.getPackOutput(), prov);
+    public IndustrialRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> prov, Lazy<List<Block>> blocksToProcess) {
+        super(output, prov);
         this.blocks = blocksToProcess;
     }
 
@@ -125,7 +126,7 @@ public class IndustrialRecipeProvider extends RecipeProvider {
         for (DyeColor value : DyeColor.values()) {
             TitaniumShapelessRecipeBuilder.shapelessRecipe(ModuleCore.LASER_LENS[value.getId()].get())
                     .requires(Ingredient.of(Arrays.stream(ModuleCore.LASER_LENS).map(itemRegistryObject -> new ItemStack(itemRegistryObject.get())).collect(Collectors.toList()).stream()))
-                    .requires(value.getTag())
+                    .requires(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "dyes/" + value.getSerializedName())))
                     .save(consumer, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "laser_lens_" + value.getSerializedName() + "_recolor"));
         }
         IndustrialSerializableProvider.init(consumer);

@@ -23,15 +23,20 @@ package com.buuz135.industrial.recipe;
 
 import com.buuz135.industrial.module.ModuleCore;
 import com.buuz135.industrial.utils.Reference;
+import com.hrznstudio.titanium.recipe.condition.RecipeConditions;
 import com.hrznstudio.titanium.util.TagUtil;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
@@ -77,7 +82,11 @@ public class CrusherRecipe implements Recipe<CraftingInput> {
                 .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(rl))
                 .rewards(AdvancementRewards.Builder.recipe(rl))
                 .requirements(AdvancementRequirements.Strategy.OR).build(rl);
-        recipeOutput.accept(rl, recipe, advancementHolder);
+        List<ResourceCondition> conditions = new ArrayList<>();
+        if (recipe.isTag != null) {
+            conditions.add(ResourceConditions.tagsPopulated(Registries.ITEM, TagKey.create(Registries.ITEM, recipe.isTag)));
+        }
+        RecipeConditions.accept(recipeOutput, rl, recipe, advancementHolder, conditions.toArray(ResourceCondition[]::new));
     }
 
     public static ResourceLocation generateRL(String key) {

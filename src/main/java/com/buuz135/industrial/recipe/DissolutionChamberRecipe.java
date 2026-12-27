@@ -46,6 +46,10 @@ import com.acula.neoport.neoforge.fluids.FluidStack;
 import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
 import com.acula.neoport.neoforge.fluids.crafting.SizedFluidIngredient;
 import com.acula.neoport.neoforge.items.IItemHandler;
+import com.hrznstudio.titanium.recipe.condition.RecipeConditions;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import net.minecraft.core.registries.Registries;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -93,7 +97,11 @@ public class DissolutionChamberRecipe implements Recipe<CraftingInput> {
                 .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(rl))
                 .rewards(AdvancementRewards.Builder.recipe(rl))
                 .requirements(AdvancementRequirements.Strategy.OR).build(rl);
-        recipeOutput.accept(rl, recipe, advancementHolder);
+        List<ResourceCondition> conditions = new ArrayList<>();
+        if (recipe.output.isPresent()) {
+            conditions.add(ResourceConditions.registryContains(Registries.ITEM, BuiltInRegistries.ITEM.getKey(recipe.output.get().getItem())));
+        }
+        RecipeConditions.accept(recipeOutput, rl, recipe, advancementHolder, conditions.toArray(ResourceCondition[]::new));
     }
 
     public static ResourceLocation generateRL(String key) {

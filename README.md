@@ -55,9 +55,38 @@ Other useful Gradle tasks:
 
 ```bash
 ./gradlew :neoport:build :titanium:build   # build the vendored library modules on their own
+./gradlew runDatagen                       # regenerate recipes, tags, loot tables, blockstates and missing item models
 ./gradlew runClient                        # dev client
 ./gradlew runServer                        # dev dedicated server
 ```
+
+### Data generation
+
+The mod uses Fabric's data generation API (`fabric-data-generation-api-v1`). The entrypoint is
+`com.buuz135.industrial.datagen.IndustrialDataGenerator` (registered under `fabric-datagen` in
+`fabric.mod.json`) and lives in the `datagen` source set (`src/datagen/java`).
+
+```bash
+./gradlew runDatagen
+```
+
+`runDatagen` writes the Fabric-format data pack/resource pack output into `src/generated/resources`,
+which is also on the main resource path:
+
+- recipes and recipe advancements (`data/industrialforegoing/recipe`, `data/industrialforegoing/advancement`)
+- item and block tags (`data/c/tags`, `data/minecraft/tags`, `data/industrialforegoing/tags`)
+- block loot tables (`data/industrialforegoing/loot_table`)
+- blockstates (`assets/industrialforegoing/blockstates`)
+- simple block-item models only for blocks that do not already have an item model in
+  `src/main/resources` (existing hand-tuned item models, such as custom display transforms and the
+  Transporter item model, are preserved)
+
+Fabric resource conditions (`fabric:load_conditions`: `registry_contains`, `tags_populated`,
+`all_mods_loaded`) are emitted directly during generation. `scripts/translate_conditions.py` remains
+available for converting any legacy `neoforge:conditions` JSON and its unit tests remain part of the
+verification suite. The generator cache (`src/generated/resources/.cache/`) is ignored by Git. Running
+datagen can rewrite all generated JSON files with Fabric's canonical key ordering and formatting; the
+result should be semantically identical. `runDatagen` works headlessly (no display required).
 
 The dev run directory is `run/`. By default the dev runtime includes Trinkets, Patchouli, FTB Chunks
 and EMI. Additional Gradle properties choose the optional mod set for a dev run:

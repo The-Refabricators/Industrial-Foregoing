@@ -1,4 +1,12 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "minecraft"
+      ]
+    }
+  ],
   "type": "industrialforegoing:laser_drill_fluid",
   "catalyst": {
     "item": "industrialforegoing:orange_laser_lens"
@@ -22,14 +30,6 @@
         ]
       },
       "weight": 8
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "minecraft"
-      ]
     }
   ]
 }

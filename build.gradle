@@ -92,6 +92,16 @@ loom {
 
 sourceSets.main.resources.srcDir 'src/generated/resources'
 
+fabricApi {
+    configureDataGeneration {
+        modId = 'industrialforegoing'
+        outputDirectory.set(file('src/generated/resources'))
+        createSourceSet = true
+        addToResources = false
+        client = true
+    }
+}
+
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
 }

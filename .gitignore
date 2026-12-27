@@ -6,3 +6,5 @@ run*/
 out/
 .superpowers/
 run*/
+
+src/generated/resources/.cache/

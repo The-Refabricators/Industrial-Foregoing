@@ -26,14 +26,17 @@ import com.buuz135.industrial.module.ModuleCore;
 import com.buuz135.industrial.recipe.data.EntityData;
 import com.buuz135.industrial.recipe.data.EntityIngredient;
 import com.buuz135.industrial.utils.Reference;
+import com.hrznstudio.titanium.recipe.condition.RecipeConditions;
 import com.hrznstudio.titanium.util.TagUtil;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -227,7 +230,7 @@ public class LaserDrillOreRecipe extends DrillRecipe<SizedIngredient> {
                 .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(rl))
                 .rewards(AdvancementRewards.Builder.recipe(rl))
                 .requirements(AdvancementRequirements.Strategy.OR).build(rl);
-        recipeOutput.accept(rl, recipe, advancementHolder);
+        RecipeConditions.accept(recipeOutput, rl, recipe, advancementHolder, ResourceConditions.tagsPopulated(Registries.ITEM, tag));
     }
 
     public static ResourceLocation generateRL(String key) {

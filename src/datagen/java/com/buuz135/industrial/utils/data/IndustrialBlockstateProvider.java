@@ -1,56 +1,35 @@
-/*
- * This file is part of Industrial Foregoing.
- *
- * Copyright 2021, Buuz135
- *
- * Permission is hereby granted, free of charge, to any person obtaining a copy of
- * this software and associated documentation files (the "Software"), to deal in the
- * Software without restriction, including without limitation the rights to use, copy,
- * modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
- * and to permit persons to whom the Software is furnished to do so, subject to the
- * following conditions:
- *
- * The above copyright notice and this permission notice shall be included in all copies
- * or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
- * PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
- * FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
- * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
- */
-
 package com.buuz135.industrial.utils.data;
 
 import com.buuz135.industrial.block.IndustrialBlock;
-import com.buuz135.industrial.module.ModuleAgricultureHusbandry;
 import com.buuz135.industrial.module.ModuleCore;
 import com.buuz135.industrial.module.ModuleTool;
 import com.buuz135.industrial.module.ModuleTransportStorage;
+import com.buuz135.industrial.utils.Reference;
 import com.hrznstudio.titanium.block.RotatableBlock;
+import com.acula.neoport.neoforge.common.util.Lazy;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.DataGenerator;
+import net.minecraft.data.models.BlockModelGenerators;
+import net.minecraft.data.models.ItemModelGenerators;
+import net.minecraft.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.data.models.blockstates.PropertyDispatch;
+import net.minecraft.data.models.blockstates.Variant;
+import net.minecraft.data.models.blockstates.VariantProperties;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import com.acula.neoport.neoforge.client.model.generators.BlockStateProvider;
-import com.acula.neoport.neoforge.client.model.generators.ConfiguredModel;
-import com.acula.neoport.neoforge.client.model.generators.ModelFile;
-import com.acula.neoport.neoforge.client.model.generators.VariantBlockStateBuilder;
-import com.acula.neoport.neoforge.common.data.ExistingFileHelper;
-import com.acula.neoport.neoforge.common.util.Lazy;
 
 import java.util.List;
 
-public class IndustrialBlockstateProvider extends BlockStateProvider {
+public class IndustrialBlockstateProvider extends FabricModelProvider {
 
-    private ExistingFileHelper helper;
     private final Lazy<List<Block>> blocks;
 
-    public IndustrialBlockstateProvider(DataGenerator gen, ExistingFileHelper exFileHelper, Lazy<List<Block>> blocks) {
-        super(gen.getPackOutput(), "industrialforegoing", exFileHelper);
-        this.helper = exFileHelper;
+    public IndustrialBlockstateProvider(FabricDataOutput output, Lazy<List<Block>> blocks) {
+        super(output);
         this.blocks = blocks;
     }
 
@@ -59,39 +38,71 @@ public class IndustrialBlockstateProvider extends BlockStateProvider {
     }
 
     @Override
-    protected void registerStatesAndModels() {
+    public void generateBlockStateModels(BlockModelGenerators generator) {
         blocks.get().stream().filter(blockBase -> blockBase instanceof IndustrialBlock)
-                .map(blockBase -> (IndustrialBlock) blockBase)
-                .filter(industrialBlock -> !(industrialBlock.equals(ModuleAgricultureHusbandry.PLANT_SOWER)))
-                .forEach(this::generateForBlock);
-        simpleBlock(ModuleTransportStorage.TRANSPORTER.getBlock(), new ModelFile.UncheckedModelFile(modLoc("block/" + BuiltInRegistries.BLOCK.getKey(ModuleTransportStorage.TRANSPORTER.getBlock()).getPath())));
+                .map(blockBase -> (IndustrialBlock<?>) blockBase)
+                .forEach(industrialBlock -> generateForBlock(industrialBlock, generator));
+        generateSimpleBlock(generator, ModuleTransportStorage.TRANSPORTER.getBlock());
+        generateSimpleBlock(generator, ModuleCore.PITY.get());
+        generateSimpleBlock(generator, ModuleCore.SIMPLE.get());
+        generateSimpleBlock(generator, ModuleCore.ADVANCED.get());
+        generateSimpleBlock(generator, ModuleCore.SUPREME.get());
+        generateForBlock((RotatableBlock<?>) ModuleTool.INFINITY_BACKPACK_BLOCK.getBlock(), generator);
 
-        simpleBlock(ModuleCore.PITY.get(), new ModelFile.UncheckedModelFile(modLoc("block/" + BuiltInRegistries.BLOCK.getKey(ModuleCore.PITY.get()).getPath())));
-        simpleBlock(ModuleCore.SIMPLE.get(), new ModelFile.UncheckedModelFile(modLoc("block/" + BuiltInRegistries.BLOCK.getKey(ModuleCore.SIMPLE.get()).getPath())));
-        simpleBlock(ModuleCore.ADVANCED.get(), new ModelFile.UncheckedModelFile(modLoc("block/" + BuiltInRegistries.BLOCK.getKey(ModuleCore.ADVANCED.get()).getPath())));
-        simpleBlock(ModuleCore.SUPREME.get(), new ModelFile.UncheckedModelFile(modLoc("block/" + BuiltInRegistries.BLOCK.getKey(ModuleCore.SUPREME.get()).getPath())));
-
-        generateForBlock((RotatableBlock<?>) ModuleTool.INFINITY_BACKPACK_BLOCK.getBlock());
-        //VariantBlockStateBuilder conveyor = getVariantBuilder(ModuleTransport.CONVEYOR);
-        //for (ConveyorBlock.EnumType type : ConveyorBlock.TYPE.getAllowedValues()) {
-        //    for (Direction direction : ConveyorBlock.FACING.getAllowedValues()) {
-        //        conveyor.partialState().with(ConveyorBlock.TYPE, type).with(ConveyorBlock.FACING, direction)
-        //                .addModels(new ConfiguredModel(new BlockModelBuilder(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/conveyor_" + type.getName().toLowerCase(Locale.ROOT) + "_" + direction.getName().toLowerCase(Locale.ROOT)), helper).parent(new ModelFile.UncheckedModelFile(type.getModel())).texture("2", type.getTexture()), 0, (int) direction.getOpposite().getHorizontalAngle(), false));
-        //    }
-        //}
+        // Existing item models in src/main/resources are hand-tuned (for example custom display transforms);
+        // only let vanilla generate simple block-item models for blocks that do not have one yet.
+        for (Block block : blocks.get()) {
+            if (block.asItem() != Items.AIR && modelExists(block)) {
+                generator.skipAutoItemBlock(block);
+            }
+        }
     }
 
-    public void generateForBlock(RotatableBlock<?> rotatableBlock) {
-        VariantBlockStateBuilder builder = getVariantBuilder(rotatableBlock);
-        if (rotatableBlock.getRotationType().getProperties().length > 0) {
-            for (DirectionProperty property : rotatableBlock.getRotationType().getProperties()) {
-                for (Direction allowedValue : property.getPossibleValues()) {
-                    builder.partialState().with(property, allowedValue)
-                            .addModels(new ConfiguredModel(new ModelFile.UncheckedModelFile(getModel(rotatableBlock)), allowedValue.get2DDataValue() == -1 ? allowedValue.getOpposite().getAxisDirection().getStep() * 90 : 0, (int) allowedValue.getOpposite().toYRot(), false));
-                }
-            }
-        } else {
-            builder.partialState().addModels(new ConfiguredModel(new ModelFile.UncheckedModelFile(getModel(rotatableBlock))));
+    private static boolean modelExists(Block block) {
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
+        String relative = "assets/" + Reference.MOD_ID + "/models/item/" + id.getPath() + ".json";
+        if (IndustrialBlockstateProvider.class.getResource("/" + relative) != null) return true;
+        return net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer(Reference.MOD_ID)
+                .map(container -> container.getRootPaths().stream().anyMatch(root -> java.nio.file.Files.exists(root.resolve(relative))))
+                .orElse(false);
+    }
+
+    @Override
+    public void generateItemModels(ItemModelGenerators itemModelGenerator) {
+    }
+
+    private void generateSimpleBlock(BlockModelGenerators generator, Block block) {
+        generator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block,
+                Variant.variant().with(VariantProperties.MODEL, getModel(block))));
+    }
+
+    private void generateForBlock(RotatableBlock<?> block, BlockModelGenerators generator) {
+        DirectionProperty[] properties = block.getRotationType().getProperties();
+        if (properties.length == 0) {
+            generateSimpleBlock(generator, block);
+            return;
         }
+        DirectionProperty property = properties[0];
+        MultiVariantGenerator state = MultiVariantGenerator.multiVariant(block);
+        PropertyDispatch.C1<Direction> dispatch = PropertyDispatch.property(property);
+        for (Direction allowedValue : property.getPossibleValues()) {
+            Variant variant = Variant.variant().with(VariantProperties.MODEL, getModel(block));
+            int xRotation = allowedValue.get2DDataValue() == -1 ? allowedValue.getOpposite().getAxisDirection().getStep() * 90 : 0;
+            int yRotation = (int) allowedValue.getOpposite().toYRot();
+            if (xRotation != 0) variant = variant.with(VariantProperties.X_ROT, rotation(xRotation));
+            if (yRotation != 0) variant = variant.with(VariantProperties.Y_ROT, rotation(yRotation));
+            dispatch = dispatch.select(allowedValue, variant);
+        }
+        generator.blockStateOutput.accept(state.with(dispatch));
+    }
+
+    private static VariantProperties.Rotation rotation(int degrees) {
+        return switch (Math.floorMod(degrees, 360)) {
+            case 0 -> VariantProperties.Rotation.R0;
+            case 90 -> VariantProperties.Rotation.R90;
+            case 180 -> VariantProperties.Rotation.R180;
+            case 270 -> VariantProperties.Rotation.R270;
+            default -> throw new IllegalArgumentException("Unsupported blockstate rotation: " + degrees);
+        };
     }
 }

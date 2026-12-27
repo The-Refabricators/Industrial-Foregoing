@@ -1,4 +1,13 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:item",
+      "values": [
+        "c:raw_materials/cobalt"
+      ]
+    }
+  ],
   "type": "industrialforegoing:laser_drill_ore",
   "catalyst": {
     "item": "industrialforegoing:blue_laser_lens"
@@ -22,21 +31,6 @@
         ]
       },
       "weight": 8
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:not",
-      "value": {
-        "condition": "fabric:not",
-        "value": {
-          "condition": "fabric:tags_populated",
-          "registry": "minecraft:item",
-          "values": [
-            "c:raw_materials/cobalt"
-          ]
-        }
-      }
     }
   ]
 }

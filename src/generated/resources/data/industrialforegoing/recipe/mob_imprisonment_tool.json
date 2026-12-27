@@ -1,4 +1,13 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "industrialforegoing:mob_imprisonment_tool"
+      ]
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
@@ -17,14 +26,5 @@
   "result": {
     "count": 1,
     "id": "industrialforegoing:mob_imprisonment_tool"
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "industrialforegoing:mob_imprisonment_tool"
-      ]
-    }
-  ]
+  }
 }

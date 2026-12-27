@@ -1,4 +1,13 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:item",
+      "values": [
+        "c:ores/fluorite"
+      ]
+    }
+  ],
   "type": "industrialforegoing:laser_drill_ore",
   "catalyst": {
     "item": "industrialforegoing:light_gray_laser_lens"
@@ -37,21 +46,6 @@
         "whitelist": []
       },
       "weight": 1
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:not",
-      "value": {
-        "condition": "fabric:not",
-        "value": {
-          "condition": "fabric:tags_populated",
-          "registry": "minecraft:item",
-          "values": [
-            "c:ores/fluorite"
-          ]
-        }
-      }
     }
   ]
 }

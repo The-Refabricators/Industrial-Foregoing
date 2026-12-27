@@ -14,6 +14,8 @@ import net.minecraft.world.level.Level;
 import com.buuz135.industrial.module.ModuleCore;
 import com.buuz135.industrial.recipe.data.EntityData;
 import com.buuz135.industrial.utils.Reference;
+import com.hrznstudio.titanium.recipe.condition.RecipeConditions;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 
 import java.util.*;
 
@@ -50,7 +52,7 @@ public abstract class DrillRecipe<I> implements Recipe<CraftingInput> {
                 .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(rl))
                 .rewards(AdvancementRewards.Builder.recipe(rl))
                 .requirements(AdvancementRequirements.Strategy.OR).build(rl);
-        recipeOutput.accept(rl, recipe, advancementHolder);
+        RecipeConditions.accept(recipeOutput, rl, recipe, advancementHolder, ResourceConditions.allModsLoaded(modIdCondition));
     }
 
     public static ResourceLocation generateRL(String key) {
