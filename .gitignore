@@ -1,10 +1,50 @@
+# local design, plans and generated docs — never commit
+
+docs/
+.superpowers/
+
+# gradle
+
 .gradle/
 build/
-run*/
+**/build/
+out/
+classes/
+
+# idea
+
 .idea/
 *.iml
-out/
-.superpowers/
+*.ipr
+*.iws
+
+# vscode
+
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+
+# macos
+
+*.DS_Store
+
+# fabric / minecraft
+
 run*/
+run/
+
+# java
+
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# fabric datagen cache
 
 src/generated/resources/.cache/
+
+# minecraft logs accidentally written outside run/
+logs/
