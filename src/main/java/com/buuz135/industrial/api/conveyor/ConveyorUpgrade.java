@@ -35,7 +35,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import com.acula.neoport.neoforge.common.util.INBTSerializable;
+import dev.xhyrom.neoport.neoforge.common.util.INBTSerializable;
 
 import java.util.Collection;
 import java.util.Collections;

@@ -32,8 +32,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.neoforge.fluids.FluidStack;
-import com.acula.neoport.neoforge.fluids.FluidType;
+import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.neoport.neoforge.fluids.FluidType;
 
 import java.util.HashMap;
 import java.util.List;

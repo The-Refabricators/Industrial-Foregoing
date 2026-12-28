@@ -11,9 +11,9 @@ import com.hrznstudio.titanium.api.client.IScreenAddonProvider;
 import com.hrznstudio.titanium.component.fluid.FluidTankComponent;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.neoforge.fluids.FluidStack;
-import com.acula.neoport.neoforge.fluids.capability.IFluidHandlerItem;
-import com.acula.neoport.neoforge.fluids.capability.templates.FluidTank;
+import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandlerItem;
+import dev.xhyrom.neoport.neoforge.fluids.capability.templates.FluidTank;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;

@@ -50,7 +50,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
-import com.acula.neoport.neoforge.common.crafting.SizedIngredient;
+import dev.xhyrom.neoport.neoforge.common.crafting.SizedIngredient;
 
 import java.util.List;
 import java.util.Optional;

@@ -30,8 +30,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.saveddata.SavedData;
-import com.acula.neoport.neoforge.common.util.INBTSerializable;
-import com.acula.neoport.neoforge.items.IItemHandler;
+import dev.xhyrom.neoport.neoforge.common.util.INBTSerializable;
+import dev.xhyrom.neoport.neoforge.items.IItemHandler;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

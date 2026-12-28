@@ -44,7 +44,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import com.acula.neoport.neoforge.items.ItemHandlerHelper;
+import dev.xhyrom.neoport.neoforge.items.ItemHandlerHelper;
 
 import javax.annotation.Nonnull;
 

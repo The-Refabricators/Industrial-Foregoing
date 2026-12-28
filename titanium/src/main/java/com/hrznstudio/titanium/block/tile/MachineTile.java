@@ -29,7 +29,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.api.distmarker.Dist;
+import dev.xhyrom.neoport.api.distmarker.Dist;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
 

@@ -23,8 +23,8 @@
 package com.buuz135.industrial.proxy.event;
 
 import com.buuz135.industrial.utils.IFFakePlayer;
-import com.acula.neoport.bus.api.SubscribeEvent;
-import com.acula.neoport.neoforge.event.entity.EntityMountEvent;
+import dev.xhyrom.neoport.bus.api.SubscribeEvent;
+import dev.xhyrom.neoport.neoforge.event.entity.EntityMountEvent;
 
 
 public class FakePlayerRideEntityHandler {

@@ -10,7 +10,7 @@ package com.hrznstudio.titanium.item;
 import com.hrznstudio.titanium.api.augment.IAugmentType;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.neoforge.registries.DeferredHolder;
+import dev.xhyrom.neoport.neoforge.registries.DeferredHolder;
 
 import java.util.HashMap;
 import java.util.Map;

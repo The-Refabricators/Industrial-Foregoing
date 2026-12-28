@@ -18,10 +18,10 @@ import com.hrznstudio.titanium.container.addon.IContainerAddonProvider;
 import com.hrznstudio.titanium.container.addon.SlotContainerAddon;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.api.distmarker.Dist;
+import dev.xhyrom.neoport.api.distmarker.Dist;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
-import com.acula.neoport.neoforge.items.ItemStackHandler;
+import dev.xhyrom.neoport.neoforge.items.ItemStackHandler;
 import org.apache.commons.lang3.tuple.Pair;
 
 import javax.annotation.Nonnull;

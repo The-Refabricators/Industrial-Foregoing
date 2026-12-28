@@ -10,7 +10,7 @@ package com.hrznstudio.titanium.api.filter;
 import com.hrznstudio.titanium.api.client.IScreenAddonProvider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.neoforge.common.util.INBTSerializable;
+import dev.xhyrom.neoport.neoforge.common.util.INBTSerializable;
 
 import java.util.function.Predicate;
 

@@ -73,11 +73,11 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import com.acula.neoport.neoforge.common.CommonHooks;
-import com.acula.neoport.neoforge.common.util.FakePlayer;
-import com.acula.neoport.neoforge.fluids.FluidStack;
-import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
-import com.acula.neoport.neoforge.items.ItemHandlerHelper;
+import dev.xhyrom.neoport.neoforge.common.CommonHooks;
+import dev.xhyrom.neoport.neoforge.common.util.FakePlayer;
+import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
+import dev.xhyrom.neoport.neoforge.items.ItemHandlerHelper;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -168,7 +168,7 @@ public class MobCrusherTile extends IndustrialAreaWorkingTile<MobCrusherTile> {
                 .withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player)
                 .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, player);
         table.getRandomItems(context.create(LootContextParamSets.ENTITY)).forEach(stack -> ItemHandlerHelper.insertItem(this.output, stack, false));
-        List<ItemEntity> extra = com.acula.neoport.neoforge.common.util.DropCapture.capture(() ->
+        List<ItemEntity> extra = dev.xhyrom.neoport.neoforge.common.util.DropCapture.capture(() ->
                 entity.dropCustomDeathLoot((ServerLevel) this.level, source, true));
         CommonHooks.onLivingDrops(entity, source, extra, true);
         extra.forEach(itemEntity -> {

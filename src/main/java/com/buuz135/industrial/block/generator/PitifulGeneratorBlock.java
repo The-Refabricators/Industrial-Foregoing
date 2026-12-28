@@ -30,7 +30,7 @@ import com.hrznstudio.titanium.recipe.generator.TitaniumShapedRecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import com.acula.neoport.neoforge.common.Tags;
+import dev.xhyrom.neoport.neoforge.common.Tags;
 
 import javax.annotation.Nonnull;
 

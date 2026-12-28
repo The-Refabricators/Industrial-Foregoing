@@ -27,8 +27,8 @@ import com.buuz135.industrial.proxy.event.InfinityDrillEventHandler;
 import com.buuz135.industrial.proxy.event.MobImprisonmentTamableEntitiesHandler;
 import com.buuz135.industrial.utils.explosion.ExplosionTickHandler;
 import com.hrznstudio.titanium.event.handler.EventManager;
-import com.acula.neoport.neoforge.common.NeoForge;
-import com.acula.neoport.neoforge.event.tick.ServerTickEvent;
+import dev.xhyrom.neoport.neoforge.common.NeoForge;
+import dev.xhyrom.neoport.neoforge.event.tick.ServerTickEvent;
 
 public class CommonProxy {
 

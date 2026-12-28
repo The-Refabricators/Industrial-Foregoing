@@ -35,7 +35,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.neoforge.network.handling.IPayloadContext;
+import dev.xhyrom.neoport.neoforge.network.handling.IPayloadContext;
 
 import java.util.UUID;
 

@@ -3,8 +3,8 @@ package com.buuz135.industrial.proxy.client.event;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
 
-import com.acula.neoport.bus.api.SubscribeEvent;
-import com.acula.neoport.neoforge.client.event.ClientTickEvent;
+import dev.xhyrom.neoport.bus.api.SubscribeEvent;
+import dev.xhyrom.neoport.neoforge.client.event.ClientTickEvent;
 import com.buuz135.industrial.item.infinity.OneThreeFiveHandler;
 import com.buuz135.industrial.proxy.client.particle.ParticleVex;
 import net.minecraft.client.Minecraft;

@@ -8,7 +8,7 @@
 package com.hrznstudio.titanium.fluid;
 
 import net.minecraft.resources.ResourceLocation;
-import com.acula.neoport.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import dev.xhyrom.neoport.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 
 public class ClientFluidTypeExtensions implements IClientFluidTypeExtensions {
 

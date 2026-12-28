@@ -47,8 +47,8 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.neoforge.common.Tags;
-import com.acula.neoport.neoforge.items.ItemHandlerHelper;
+import dev.xhyrom.neoport.neoforge.common.Tags;
+import dev.xhyrom.neoport.neoforge.items.ItemHandlerHelper;
 
 import javax.annotation.Nonnull;
 import java.text.NumberFormat;

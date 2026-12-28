@@ -12,7 +12,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.util.ExtraCodecs;
-import com.acula.neoport.neoforge.registries.DeferredHolder;
+import dev.xhyrom.neoport.neoforge.registries.DeferredHolder;
 
 public record StoredEnergyAttachment(int stored, int capacity, int in, int out) {
     public StoredEnergyAttachment(EnergyItem energyItem) {

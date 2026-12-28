@@ -31,10 +31,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
-import com.acula.neoport.bus.api.SubscribeEvent;
-import com.acula.neoport.neoforge.common.util.FakePlayer;
-import com.acula.neoport.neoforge.event.entity.living.LivingDeathEvent;
-import com.acula.neoport.neoforge.event.tick.PlayerTickEvent;
+import dev.xhyrom.neoport.bus.api.SubscribeEvent;
+import dev.xhyrom.neoport.neoforge.common.util.FakePlayer;
+import dev.xhyrom.neoport.neoforge.event.entity.living.LivingDeathEvent;
+import dev.xhyrom.neoport.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.ArrayList;
 import java.util.HashMap;

@@ -7,12 +7,12 @@
 
 package com.hrznstudio.titanium.event.handler;
 
-import com.acula.neoport.bus.api.Event;
-import com.acula.neoport.bus.api.EventPriority;
-import com.acula.neoport.bus.api.ICancellableEvent;
-import com.acula.neoport.bus.api.IEventBus;
-import com.acula.neoport.fml.ModLoadingContext;
-import com.acula.neoport.neoforge.common.NeoForge;
+import dev.xhyrom.neoport.bus.api.Event;
+import dev.xhyrom.neoport.bus.api.EventPriority;
+import dev.xhyrom.neoport.bus.api.ICancellableEvent;
+import dev.xhyrom.neoport.bus.api.IEventBus;
+import dev.xhyrom.neoport.fml.ModLoadingContext;
+import dev.xhyrom.neoport.neoforge.common.NeoForge;
 
 import java.util.function.Consumer;
 import java.util.function.Predicate;

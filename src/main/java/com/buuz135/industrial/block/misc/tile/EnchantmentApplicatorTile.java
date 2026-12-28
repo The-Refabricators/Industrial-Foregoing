@@ -51,8 +51,8 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.neoforge.capabilities.Capabilities;
-import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
+import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
+import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.ArrayList;

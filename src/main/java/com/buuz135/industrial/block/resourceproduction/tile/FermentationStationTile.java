@@ -48,8 +48,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.neoforge.fluids.FluidStack;
-import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
+import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.Nonnull;
 import java.util.ArrayList;

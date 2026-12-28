@@ -17,10 +17,10 @@ import com.hrznstudio.titanium.container.addon.IContainerAddon;
 import com.hrznstudio.titanium.container.addon.IContainerAddonProvider;
 import com.hrznstudio.titanium.container.addon.IntReferenceHolderAddon;
 import com.hrznstudio.titanium.container.referenceholder.FunctionReferenceHolder;
-import com.acula.neoport.api.distmarker.Dist;
+import dev.xhyrom.neoport.api.distmarker.Dist;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
-import com.acula.neoport.neoforge.energy.EnergyStorage;
+import dev.xhyrom.neoport.neoforge.energy.EnergyStorage;
 
 import javax.annotation.Nonnull;
 import java.util.List;

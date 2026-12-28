@@ -34,7 +34,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.dimension.DimensionType;
-import com.acula.neoport.neoforge.common.Tags;
+import dev.xhyrom.neoport.neoforge.common.Tags;
 
 import javax.annotation.Nullable;
 import java.util.List;

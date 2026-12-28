@@ -24,11 +24,11 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import com.acula.neoport.api.distmarker.Dist;
+import dev.xhyrom.neoport.api.distmarker.Dist;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
-import com.acula.neoport.neoforge.capabilities.Capabilities;
-import com.acula.neoport.neoforge.items.IItemHandler;
+import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
+import dev.xhyrom.neoport.neoforge.items.IItemHandler;
 
 import java.awt.*;
 import java.util.HashMap;

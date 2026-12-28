@@ -44,9 +44,9 @@ import com.hrznstudio.titanium.tab.TitaniumTab;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.fml.loading.FMLEnvironment;
-import com.acula.neoport.neoforge.common.extensions.IMenuTypeExtension;
+import dev.xhyrom.neoport.api.distmarker.Dist;
+import dev.xhyrom.neoport.fml.loading.FMLEnvironment;
+import dev.xhyrom.neoport.neoforge.common.extensions.IMenuTypeExtension;
 
 import java.util.HashMap;
 

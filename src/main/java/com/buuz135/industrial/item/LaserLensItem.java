@@ -31,8 +31,8 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
-import com.acula.neoport.neoforge.common.Tags;
-import com.acula.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.neoport.neoforge.common.Tags;
+import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
 import org.spongepowered.asm.mixin.Mutable;
 
 import java.util.List;

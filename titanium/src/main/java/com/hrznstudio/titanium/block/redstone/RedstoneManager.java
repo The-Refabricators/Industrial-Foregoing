@@ -11,7 +11,7 @@ import com.hrznstudio.titanium.api.IEnumValues;
 import com.hrznstudio.titanium.api.redstone.IRedstoneAction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import com.acula.neoport.neoforge.common.util.INBTSerializable;
+import dev.xhyrom.neoport.neoforge.common.util.INBTSerializable;
 
 public class RedstoneManager<T extends IEnumValues<T> & IRedstoneAction> implements INBTSerializable<CompoundTag> {
 

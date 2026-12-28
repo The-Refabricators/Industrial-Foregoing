@@ -7,8 +7,8 @@
 
 package com.hrznstudio.titanium.util;
 
-import com.acula.neoport.api.distmarker.Dist;
-import com.acula.neoport.fml.loading.FMLEnvironment;
+import dev.xhyrom.neoport.api.distmarker.Dist;
+import dev.xhyrom.neoport.fml.loading.FMLEnvironment;
 
 import java.util.function.Supplier;
 

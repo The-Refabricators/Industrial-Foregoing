@@ -8,9 +8,9 @@
 package com.hrznstudio.titanium.util;
 
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.neoforge.fluids.FluidActionResult;
-import com.acula.neoport.neoforge.fluids.FluidUtil;
-import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
+import dev.xhyrom.neoport.neoforge.fluids.FluidActionResult;
+import dev.xhyrom.neoport.neoforge.fluids.FluidUtil;
+import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.Nonnull;
 

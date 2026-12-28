@@ -38,10 +38,10 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import com.acula.neoport.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import com.acula.neoport.neoforge.common.Tags;
-import com.acula.neoport.neoforge.fluids.FluidStack;
-import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
+import dev.xhyrom.neoport.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import dev.xhyrom.neoport.neoforge.common.Tags;
+import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
 
 import java.awt.*;
 import java.text.DecimalFormat;

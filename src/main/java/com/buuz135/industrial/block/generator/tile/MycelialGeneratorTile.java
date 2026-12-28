@@ -46,7 +46,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.neoforge.common.util.INBTSerializable;
+import dev.xhyrom.neoport.neoforge.common.util.INBTSerializable;
 import org.apache.commons.lang3.tuple.Pair;
 
 import javax.annotation.Nonnull;

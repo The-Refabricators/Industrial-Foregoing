@@ -28,7 +28,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import com.acula.neoport.neoforge.network.handling.IPayloadContext;
+import dev.xhyrom.neoport.neoforge.network.handling.IPayloadContext;
 
 public class ConveyorButtonInteractMessage extends Message {
 

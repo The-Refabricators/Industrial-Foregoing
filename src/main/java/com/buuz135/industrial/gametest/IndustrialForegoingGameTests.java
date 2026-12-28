@@ -1,10 +1,10 @@
 package com.buuz135.industrial.gametest;
 
-import com.acula.neoport.neoforge.capabilities.Capabilities;
-import com.acula.neoport.neoforge.energy.IEnergyStorage;
-import com.acula.neoport.neoforge.fluids.FluidStack;
-import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
-import com.acula.neoport.neoforge.items.IItemHandler;
+import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
+import dev.xhyrom.neoport.neoforge.energy.IEnergyStorage;
+import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
+import dev.xhyrom.neoport.neoforge.items.IItemHandler;
 import com.buuz135.industrial.block.core.tile.DissolutionChamberTile;
 import com.buuz135.industrial.module.ModuleAgricultureHusbandry;
 import com.buuz135.industrial.module.ModuleCore;
@@ -197,7 +197,7 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
 
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
     public void reflectionHelperResolvesMappedMethods(GameTestHelper ctx) throws NoSuchMethodException {
-        var method = com.acula.neoport.fml.util.ObfuscationReflectionHelper.findMethodWithReturnType(
+        var method = dev.xhyrom.neoport.fml.util.ObfuscationReflectionHelper.findMethodWithReturnType(
                 net.minecraft.world.entity.Mob.class, "dropCustomDeathLoot", void.class,
                 ServerLevel.class, net.minecraft.world.damagesource.DamageSource.class, boolean.class);
         ctx.assertTrue(method != null, "ObfuscationReflectionHelper did not resolve dropCustomDeathLoot");

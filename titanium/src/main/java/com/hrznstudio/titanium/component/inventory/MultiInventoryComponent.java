@@ -7,7 +7,7 @@
 
 package com.hrznstudio.titanium.component.inventory;
 
-import com.acula.neoport.transfer.SlotMapped;
+import dev.xhyrom.neoport.transfer.SlotMapped;
 import com.hrznstudio.titanium.api.IFactory;
 import com.hrznstudio.titanium.api.client.IScreenAddon;
 import com.hrznstudio.titanium.api.client.IScreenAddonProvider;
@@ -19,10 +19,10 @@ import com.hrznstudio.titanium.container.addon.IContainerAddon;
 import com.hrznstudio.titanium.container.addon.IContainerAddonProvider;
 import com.hrznstudio.titanium.util.FacingUtil;
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.api.distmarker.Dist;
+import dev.xhyrom.neoport.api.distmarker.Dist;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
-import com.acula.neoport.neoforge.items.ItemStackHandler;
+import dev.xhyrom.neoport.neoforge.items.ItemStackHandler;
 
 import javax.annotation.Nonnull;
 import java.util.*;

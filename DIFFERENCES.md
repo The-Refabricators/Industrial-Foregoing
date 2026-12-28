@@ -8,9 +8,8 @@ the supported use case.
 
 - **Loader and API:** NeoForge 21.1.240 is replaced by Fabric Loader 0.17.x and Fabric API. The
   NeoForge API surface used by Industrial Foregoing and Titanium 4.0.57 is provided by the vendored
-  **NeoPort** shim (`neoport/`), and Titanium itself is the vendored Fabric port (`titanium/`) from
-  `Acula-Corporation/titanium-neoport-fabric`. Both are LGPL and are bundled as Jar-in-Jar mods with
-  their license files preserved.
+  **NeoPort** shim (`neoport/`), and Titanium itself is the vendored Fabric port (`titanium/`). Both
+  are LGPL and are bundled as Jar-in-Jar mods with their license files preserved.
 - **Mod metadata:** The mod is named *Industrial Foregoing Refabricated* and is built as
   `industrialforegoing-fabric-1.21.1-3.6.40+mc1.21.1.jar`. The mod id `industrialforegoing`, all
   block/item/fluid/entity/recipe ids, config names and translation keys are unchanged. `fabric.mod.json`

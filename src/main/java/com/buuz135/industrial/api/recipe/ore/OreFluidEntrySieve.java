@@ -25,7 +25,7 @@ package com.buuz135.industrial.api.recipe.ore;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
 
 public class OreFluidEntrySieve {
 

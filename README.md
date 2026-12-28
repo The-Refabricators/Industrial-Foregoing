@@ -196,20 +196,19 @@ license notices are preserved:
 | Component | License | License file |
 |---|---|---|
 | Industrial Foregoing (upstream) / this port | MIT | [LICENSE](LICENSE) |
-| Titanium (Fabric port, from `Acula-Corporation/titanium-neoport-fabric`) | LGPL-3.0-only | [titanium/LICENSE.md](titanium/LICENSE.md) |
-| NeoPort (from `Acula-Corporation/titanium-neoport-fabric`, derived in part from NeoForge) | LGPL-2.1-only | [neoport/LICENSE](neoport/LICENSE) |
+| Titanium (Fabric port) | LGPL-3.0-only | [titanium/LICENSE.md](titanium/LICENSE.md) |
+| NeoPort (Fabric compatibility shim, derived in part from NeoForge) | LGPL-2.1-only | [neoport/LICENSE](neoport/LICENSE) |
 | Forge Config API Port (from Fuzs, embedded in NeoPort) | MPL-2.0 | embedded in the NeoPort jar (`LICENSE.md` and third-party notices inside) |
 | Energy API (`team.reborn.energy`) | MIT | embedded in the NeoPort jar |
 
-Titanium and NeoPort are credited to The CodedOne, Buuz135, Acula Corporation and the NeoForge contributors as
-noted in their sources and license files.
+Titanium and NeoPort are credited to The CodedOne, Buuz135 and the NeoForge contributors as noted in their
+sources and license files.
 
 - [Industrial Foregoing](https://github.com/InnovativeOnlineIndustries/Industrial-Foregoing) by Buuz135 and
   contributors — the original mod, content, textures, recipes and API.
-- [Titanium](https://github.com/Acula-Corporation/titanium-neoport-fabric) Fabric port by Acula Corporation —
-  the machine framework, screens and components.
-- [NeoPort](https://github.com/Acula-Corporation/titanium-neoport-fabric) by Acula Corporation — the Fabric
-  shim for the NeoForge API surface used by Industrial Foregoing and Titanium.
+- [Titanium](https://github.com/InnovativeOnlineIndustries/Titanium) by TheCodedOne and Buuz135 — the machine
+  framework, screens and components.
+- NeoPort — the Fabric shim for the NeoForge API surface used by Industrial Foregoing and Titanium.
 
 Refabricated is an unofficial port and is not affiliated with or endorsed by the Industrial Foregoing or
 NeoForge maintainers.

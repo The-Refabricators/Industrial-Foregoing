@@ -95,9 +95,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.material.Fluids;
-import com.acula.neoport.neoforge.common.NeoForgeMod;
-import com.acula.neoport.neoforge.common.Tags;
-import com.acula.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.neoport.neoforge.common.NeoForgeMod;
+import dev.xhyrom.neoport.neoforge.common.Tags;
+import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.Arrays;

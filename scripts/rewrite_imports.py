@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Rewrite net.neoforged.* imports/references to NeoPort's com.acula.neoport.* package."""
+"""Rewrite net.neoforged.* imports/references to NeoPort's dev.xhyrom.neoport.* package."""
 import os
 import sys
 
 OLD_PREFIX = "net.neoforged."
-NEW_PREFIX = "com.acula.neoport."
+NEW_PREFIX = "dev.xhyrom.neoport."
 
 
 def rewrite_text(text):

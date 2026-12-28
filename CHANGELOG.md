@@ -12,4 +12,5 @@
 - Fixed the Mob Crusher placement crash on production (intermediary-mapped) clients by calling `Mob.dropCustomDeathLoot` directly and making `ObfuscationReflectionHelper` mapping-aware
 - Completed EMI support with Machine Outputs recipes, brewing/anvil/laser drill catalysts, mycelial generator workstations, ghost-slot drag and drop for conveyors/transporters, and component-aware tool/addon comparisons
 - Removed the donation button from machine GUIs
+- Moved the bundled NeoPort compatibility shim to the `dev.xhyrom.neoport` package
 - Documented port differences and known limitations in `DIFFERENCES.md`

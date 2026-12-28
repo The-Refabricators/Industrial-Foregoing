@@ -6,8 +6,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.npc.Villager;
-import com.acula.neoport.bus.api.SubscribeEvent;
-import com.acula.neoport.neoforge.event.entity.player.PlayerInteractEvent;
+import dev.xhyrom.neoport.bus.api.SubscribeEvent;
+import dev.xhyrom.neoport.neoforge.event.entity.player.PlayerInteractEvent;
 
 public class MobImprisonmentTamableEntitiesHandler {
     /**

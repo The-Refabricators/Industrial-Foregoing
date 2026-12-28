@@ -24,7 +24,7 @@ package com.buuz135.industrial.proxy.network;
 
 import com.buuz135.industrial.item.infinity.OneThreeFiveHandler;
 import com.hrznstudio.titanium.network.Message;
-import com.acula.neoport.neoforge.network.handling.IPayloadContext;
+import dev.xhyrom.neoport.neoforge.network.handling.IPayloadContext;
 
 import java.util.UUID;
 

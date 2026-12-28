@@ -10,7 +10,7 @@ package com.hrznstudio.titanium.energy;
 import com.hrznstudio.titanium.attachment.StoredEnergyAttachment;
 import com.hrznstudio.titanium.item.EnergyItem;
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.neoforge.energy.IEnergyStorage;
+import dev.xhyrom.neoport.neoforge.energy.IEnergyStorage;
 
 public class EnergyStorageItemStack implements IEnergyStorage {
     private final ItemStack stack;

@@ -47,10 +47,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import com.acula.neoport.neoforge.capabilities.Capabilities;
-import com.acula.neoport.neoforge.common.Tags;
-import com.acula.neoport.neoforge.items.IItemHandler;
-import com.acula.neoport.neoforge.items.ItemHandlerHelper;
+import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
+import dev.xhyrom.neoport.neoforge.common.Tags;
+import dev.xhyrom.neoport.neoforge.items.IItemHandler;
+import dev.xhyrom.neoport.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 

@@ -55,7 +55,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.dimension.DimensionType;
-import com.acula.neoport.neoforge.common.util.TriPredicate;
+import dev.xhyrom.neoport.neoforge.common.util.TriPredicate;
 import org.apache.commons.lang3.text.WordUtils;
 
 import java.util.Arrays;

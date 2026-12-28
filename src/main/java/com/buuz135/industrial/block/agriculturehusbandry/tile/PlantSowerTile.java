@@ -44,7 +44,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.neoforge.common.SpecialPlantable;
+import dev.xhyrom.neoport.neoforge.common.SpecialPlantable;
 
 import javax.annotation.Nonnull;
 

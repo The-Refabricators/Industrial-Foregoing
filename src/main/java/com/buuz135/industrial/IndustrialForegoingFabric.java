@@ -1,7 +1,7 @@
 package com.buuz135.industrial;
 
-import com.acula.neoport.fml.FabricModLoading;
-import com.acula.neoport.fml.loading.FMLEnvironment;
+import dev.xhyrom.neoport.fml.FabricModLoading;
+import dev.xhyrom.neoport.fml.loading.FMLEnvironment;
 import com.buuz135.industrial.utils.Reference;
 import net.fabricmc.api.ModInitializer;
 

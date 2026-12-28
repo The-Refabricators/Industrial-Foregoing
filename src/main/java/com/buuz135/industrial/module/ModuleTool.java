@@ -58,12 +58,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import com.acula.neoport.neoforge.capabilities.Capabilities;
-import com.acula.neoport.neoforge.capabilities.RegisterCapabilitiesEvent;
-import com.acula.neoport.neoforge.event.level.BlockEvent;
-import com.acula.neoport.neoforge.fluids.FluidStack;
-import com.acula.neoport.neoforge.registries.DeferredHolder;
-import com.acula.neoport.neoforge.server.ServerLifecycleHooks;
+import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
+import dev.xhyrom.neoport.neoforge.capabilities.RegisterCapabilitiesEvent;
+import dev.xhyrom.neoport.neoforge.event.level.BlockEvent;
+import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.neoport.neoforge.registries.DeferredHolder;
+import dev.xhyrom.neoport.neoforge.server.ServerLifecycleHooks;
 
 
 public class ModuleTool implements IModule {

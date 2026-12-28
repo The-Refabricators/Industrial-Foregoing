@@ -33,8 +33,8 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import com.acula.neoport.neoforge.client.model.BakedModelWrapper;
-import com.acula.neoport.neoforge.client.model.data.ModelData;
+import dev.xhyrom.neoport.neoforge.client.model.BakedModelWrapper;
+import dev.xhyrom.neoport.neoforge.client.model.data.ModelData;
 import org.apache.commons.lang3.tuple.Pair;
 
 import javax.annotation.Nonnull;

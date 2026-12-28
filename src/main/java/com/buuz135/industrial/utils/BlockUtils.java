@@ -38,8 +38,8 @@ import net.minecraft.world.level.block.MangrovePropaguleBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import com.acula.neoport.neoforge.common.NeoForge;
-import com.acula.neoport.neoforge.event.level.BlockEvent;
+import dev.xhyrom.neoport.neoforge.common.NeoForge;
+import dev.xhyrom.neoport.neoforge.event.level.BlockEvent;
 
 import java.util.ArrayList;
 import java.util.List;

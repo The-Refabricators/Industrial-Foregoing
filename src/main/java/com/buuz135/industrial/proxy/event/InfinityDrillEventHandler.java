@@ -27,10 +27,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerPlayerGameMode;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.bus.api.EventPriority;
-import com.acula.neoport.bus.api.SubscribeEvent;
-import com.acula.neoport.neoforge.event.level.BlockEvent;
-import com.acula.neoport.neoforge.event.tick.ServerTickEvent;
+import dev.xhyrom.neoport.bus.api.EventPriority;
+import dev.xhyrom.neoport.bus.api.SubscribeEvent;
+import dev.xhyrom.neoport.neoforge.event.level.BlockEvent;
+import dev.xhyrom.neoport.neoforge.event.tick.ServerTickEvent;
 
 import java.util.IdentityHashMap;
 import java.util.Map;

@@ -38,7 +38,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
-import com.acula.neoport.neoforge.common.util.TriState;
+import dev.xhyrom.neoport.neoforge.common.util.TriState;
 
 import java.util.function.BiConsumer;
 

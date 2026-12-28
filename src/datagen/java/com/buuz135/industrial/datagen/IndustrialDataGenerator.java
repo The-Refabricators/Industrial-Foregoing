@@ -5,7 +5,7 @@ import com.buuz135.industrial.recipe.provider.IndustrialTagsProvider;
 import com.buuz135.industrial.utils.Reference;
 import com.buuz135.industrial.utils.data.IndustrialBlockstateProvider;
 import com.hrznstudio.titanium.datagenerator.loot.TitaniumLootTableProvider;
-import com.acula.neoport.neoforge.common.util.Lazy;
+import dev.xhyrom.neoport.neoforge.common.util.Lazy;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.minecraft.core.registries.BuiltInRegistries;

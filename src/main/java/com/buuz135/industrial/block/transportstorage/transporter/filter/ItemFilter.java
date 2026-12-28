@@ -3,7 +3,7 @@ package com.buuz135.industrial.block.transportstorage.transporter.filter;
 import com.buuz135.industrial.proxy.block.filter.IFilter;
 import com.buuz135.industrial.proxy.block.filter.RegulatorFilter;
 import net.minecraft.world.item.ItemStack;
-import com.acula.neoport.neoforge.items.IItemHandler;
+import dev.xhyrom.neoport.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 
 public class ItemFilter extends RegulatorFilter<ItemStack, IItemHandler> {
