@@ -37,6 +37,67 @@ public final class SmokeOptionalChecks {
         }
         runLocalizationCheck();
         runToolPoseCheck();
+        runTransportVisualCheck();
+    }
+
+    private static void runTransportVisualCheck() {
+        try {
+            var mc = net.minecraft.client.Minecraft.getInstance();
+            var missing = mc.getModelManager().getMissingModel();
+            var random = net.minecraft.util.RandomSource.create(42);
+            var upgradeItemsOk = new boolean[]{true};
+            var checkItem = (java.util.function.Predicate<net.minecraft.world.level.ItemLike>) itemLike -> {
+                var model = mc.getItemRenderer().getModel(new ItemStack(itemLike.asItem()), null, null, 0);
+                boolean ok = model != missing && hasQuads(model, random);
+                upgradeItemsOk[0] &= ok;
+                return ok;
+            };
+            for (var factory : com.buuz135.industrial.api.conveyor.ConveyorUpgradeFactory.FACTORIES) {
+                checkItem.test(factory.getUpgradeItem());
+            }
+            for (var factory : com.buuz135.industrial.api.transporter.TransporterTypeFactory.FACTORIES) {
+                checkItem.test(factory.getUpgradeItem());
+            }
+            boolean conveyorItem = checkItem.test(com.buuz135.industrial.module.ModuleTransportStorage.CONVEYOR);
+            boolean transporterItem = checkItem.test(com.buuz135.industrial.module.ModuleTransportStorage.TRANSPORTER);
+            var conveyorIds = new java.util.HashSet<net.minecraft.resources.ResourceLocation>();
+            for (var factory : com.buuz135.industrial.api.conveyor.ConveyorUpgradeFactory.FACTORIES) {
+                for (var upgradeFacing : factory.getValidFacings()) {
+                    for (var conveyorFacing : com.buuz135.industrial.block.transportstorage.ConveyorBlock.FACING.getPossibleValues()) {
+                        conveyorIds.add(factory.getModel(upgradeFacing, conveyorFacing));
+                    }
+                }
+            }
+            int conveyorFound = 0;
+            for (var id : conveyorIds) {
+                var model = com.buuz135.industrial.proxy.client.model.TransportStorageModels.CONVEYOR_UPGRADES_CACHE.get(id);
+                if (model != null && model != missing && hasQuads(model, random)) conveyorFound++;
+            }
+            var transporterIds = new java.util.HashSet<net.minecraft.resources.ResourceLocation>();
+            for (var factory : com.buuz135.industrial.api.transporter.TransporterTypeFactory.FACTORIES) {
+                for (var upgradeFacing : factory.getValidFacings()) {
+                    for (var action : com.buuz135.industrial.api.transporter.TransporterTypeFactory.TransporterAction.values()) {
+                        transporterIds.add(factory.getModel(upgradeFacing, action));
+                    }
+                }
+            }
+            int transporterFound = 0;
+            for (var id : transporterIds) {
+                var model = com.buuz135.industrial.proxy.client.model.TransportStorageModels.TRANSPORTER_CACHE.get(id);
+                if (model != null && model != missing && hasQuads(model, random)) transporterFound++;
+            }
+            IndustrialForegoing.LOGGER.info("Smoke transport visual check: upgradeItems={} conveyorItem={} transporterItem={} conveyorModels={} transporterModels={}",
+                    upgradeItemsOk[0], conveyorItem, transporterItem, conveyorFound + "/" + conveyorIds.size(), transporterFound + "/" + transporterIds.size());
+        } catch (Throwable t) {
+            IndustrialForegoing.LOGGER.info("Smoke transport visual check failed: {}", t.toString());
+        }
+    }
+
+    private static boolean hasQuads(net.minecraft.client.resources.model.BakedModel model, net.minecraft.util.RandomSource random) {
+        for (var side : net.minecraft.core.Direction.values()) {
+            if (!model.getQuads(null, side, random).isEmpty()) return true;
+        }
+        return !model.getQuads(null, null, random).isEmpty();
     }
 
     private static void runToolPoseCheck() {
