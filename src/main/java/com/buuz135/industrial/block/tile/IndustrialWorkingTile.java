@@ -27,11 +27,11 @@ import net.fabricmc.api.EnvType;
 
 import com.buuz135.industrial.item.addon.ProcessingAddonItem;
 import com.buuz135.industrial.proxy.client.IndustrialAssetProvider;
+import com.buuz135.industrial.proxy.client.RecipeProgressBar;
 import com.hrznstudio.titanium.annotation.Save;
 import com.hrznstudio.titanium.api.IFactory;
 import com.hrznstudio.titanium.api.augment.AugmentTypes;
 import com.hrznstudio.titanium.api.client.IScreenAddon;
-import com.hrznstudio.titanium.client.screen.addon.ProgressBarScreenAddon;
 import com.hrznstudio.titanium.client.screen.asset.IAssetProvider;
 import com.hrznstudio.titanium.component.progress.ProgressBarComponent;
 import com.hrznstudio.titanium.item.AugmentWrapper;
@@ -63,9 +63,9 @@ public abstract class IndustrialWorkingTile<T extends IndustrialWorkingTile<T>> 
             @Override
             @Environment(EnvType.CLIENT)
             public List<IFactory<? extends IScreenAddon>> getScreenAddons() {
-                return Collections.singletonList(() -> new ProgressBarScreenAddon(30, 20, workingBar) {
+                return Collections.singletonList(() -> new RecipeProgressBar<T>(30, 20, workingBar, basicTileBlock.getBlock()) {
                     @Override
-                    public List<Component> getTooltipLines() {
+                    protected List<Component> getProgressLines() {
                         List<Component> tooltip = new ArrayList<>();
                         tooltip.add(Component.literal(ChatFormatting.GOLD + Component.translatable("tooltip.titanium.progressbar.progress").getString() + ChatFormatting.WHITE + new DecimalFormat().format(workingBar.getProgress()) + ChatFormatting.GOLD + "/" + ChatFormatting.WHITE + new DecimalFormat().format(workingBar.getMaxProgress())));
                         int progress = (workingBar.getMaxProgress() - workingBar.getProgress());

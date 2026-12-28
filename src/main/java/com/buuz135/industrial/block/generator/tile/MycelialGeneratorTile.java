@@ -29,10 +29,10 @@ import com.buuz135.industrial.block.generator.mycelial.IMycelialGeneratorType;
 import com.buuz135.industrial.block.tile.IndustrialGeneratorTile;
 import com.buuz135.industrial.gui.component.GeneratorBackgroundScreenAddon;
 import com.buuz135.industrial.worlddata.MycelialDataManager;
+import com.buuz135.industrial.proxy.client.RecipeProgressBar;
 import com.hrznstudio.titanium.annotation.Save;
 import com.hrznstudio.titanium.api.IFactory;
 import com.hrznstudio.titanium.api.client.IScreenAddon;
-import com.hrznstudio.titanium.client.screen.addon.ProgressBarScreenAddon;
 import com.hrznstudio.titanium.component.fluid.FluidTankComponent;
 import com.hrznstudio.titanium.component.fluid.SidedFluidTankComponent;
 import com.hrznstudio.titanium.component.inventory.SidedInventoryComponent;
@@ -119,10 +119,10 @@ public class MycelialGeneratorTile extends IndustrialGeneratorTile<MycelialGener
             @Override
             @Environment(EnvType.CLIENT)
             public List<IFactory<? extends IScreenAddon>> getScreenAddons() {
-                return Collections.singletonList(() -> new ProgressBarScreenAddon(30, 20, bar) {
+                return Collections.singletonList(() -> new RecipeProgressBar<MycelialGeneratorTile>(30, 20, bar, getBasicTileBlock()) {
                     @Override
                     @Environment(EnvType.CLIENT)
-                    public List<Component> getTooltipLines() {
+                    protected List<Component> getProgressLines() {
                         List<Component> tooltip = new ArrayList<>();
                         tooltip.add(Component.literal(ChatFormatting.GOLD + Component.translatable("tooltip.titanium.progressbar.progress").getString() + ChatFormatting.WHITE + new DecimalFormat().format(bar.getProgress()) + ChatFormatting.GOLD + "/" + ChatFormatting.WHITE + new DecimalFormat().format(bar.getMaxProgress())));
                         int progress = (bar.getMaxProgress() - bar.getProgress());

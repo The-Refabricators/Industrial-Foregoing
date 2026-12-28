@@ -72,8 +72,10 @@ import com.hrznstudio.titanium.util.TagUtil;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
 import mezz.jei.api.ingredients.ITypedIngredient;
+import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IModIngredientRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
@@ -99,6 +101,7 @@ import dev.xhyrom.graft.registry.NeoForgeMod;
 import dev.xhyrom.graft.tag.Tags;
 import dev.xhyrom.graft.fluid.FluidStack;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -344,6 +347,28 @@ public class JEICustomPlugin implements IModPlugin {
         runtime = jeiRuntime;
         //recipesGui = jeiRuntime.getRecipesGui();
         //recipeRegistry = jeiRuntime.getRecipeRegistry();
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        runtime = null;
+    }
+
+    @Nullable
+    public static Runnable findMachineRecipes(ItemStack machine) {
+        if (runtime == null) return null;
+        var manager = runtime.getRecipeManager();
+        var gui = runtime.getRecipesGui();
+        var focus = runtime.getJeiHelpers().getFocusFactory().createFocus(RecipeIngredientRole.CATALYST, VanillaTypes.ITEM_STACK, machine);
+        if (manager.createRecipeCategoryLookup().limitFocus(List.of(focus)).get().findAny().isPresent()) {
+            return () -> gui.show(focus);
+        }
+        // Machine Outputs has no catalysts because each recipe belongs to one machine.
+        var produced = manager.createRecipeLookup(IndustrialRecipeTypes.MACHINE_PRODUCE).get()
+                .filter(recipe -> machine.is(recipe.getBlock().asItem())).toList();
+        if (produced.isEmpty()) return null;
+        var category = manager.getRecipeCategory(IndustrialRecipeTypes.MACHINE_PRODUCE);
+        return () -> gui.showRecipes(category, produced, List.of());
     }
 
     public static IJeiRuntime getRuntime() {

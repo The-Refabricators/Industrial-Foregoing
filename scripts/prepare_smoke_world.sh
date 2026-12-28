@@ -69,4 +69,11 @@ COMMANDS
 exec 3>&-
 wait "$SERVER_PID" || true
 
-cp -a "run/$SMOKE_WORLD" "run/saves/smokeworld"
+rm -rf "run/saves/smokeworld"
+cp -aT "run/$SMOKE_WORLD" "run/saves/smokeworld"
+
+# The ore washing chain only has recipes when something fills an ore dust tag.
+DUST_PACK=run/saves/smokeworld/datapacks/smoke_dusts
+mkdir -p "$DUST_PACK/data/c/tags/item/dusts"
+printf '{"pack":{"pack_format":48,"description":"Smoke test ore dust"}}\n' > "$DUST_PACK/pack.mcmeta"
+printf '{"values":["minecraft:iron_nugget"]}\n' > "$DUST_PACK/data/c/tags/item/dusts/iron.json"

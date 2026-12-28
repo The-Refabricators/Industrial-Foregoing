@@ -63,6 +63,7 @@ import com.hrznstudio.titanium.util.TagUtil;
 import com.buuz135.industrial.gui.conveyor.GuiConveyor;
 import com.buuz135.industrial.gui.transporter.GuiTransporter;
 import com.buuz135.industrial.proxy.block.filter.IFilter;
+import dev.emi.emi.api.EmiApi;
 import dev.emi.emi.api.EmiDragDropHandler;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiInitRegistry;
@@ -91,6 +92,7 @@ import dev.xhyrom.graft.registry.NeoForgeMod;
 import dev.xhyrom.graft.tag.Tags;
 import dev.xhyrom.graft.fluid.FluidStack;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -261,11 +263,30 @@ public class IFEmiPlugin implements EmiPlugin {
         registry.addCategory(MACHINE_PRODUCE_EMI_CATEGORY);
         for (MachineProduceWrapper wrapper : machineProduceRecipes()) {
             registry.addRecipe(new MachineProduceEmiRecipe(wrapper));
-            registry.addWorkstation(MACHINE_PRODUCE_EMI_CATEGORY, EmiIngredient.of(Ingredient.of(wrapper.getBlock())));
         }
 
         registerDragDropHandlers(registry);
         registerSubtypeComparisons(registry);
+    }
+
+    @Nullable
+    public static Runnable findMachineRecipes(ItemStack machine) {
+        var manager = EmiApi.getRecipeManager();
+        if (manager == null) return null;
+        EmiStack stack = EmiStack.of(machine);
+        // Machine Outputs recipes take the machine itself as their input rather than registering all producers as workstations.
+        var produced = manager.getRecipes(MACHINE_PRODUCE_EMI_CATEGORY).stream().filter(recipe -> contains(recipe.getInputs(), stack)).toList();
+        if (produced.size() == 1) return () -> EmiApi.displayRecipe(produced.getFirst());
+        if (!produced.isEmpty()) return () -> EmiApi.displayUses(stack);
+        var categories = manager.getCategories().stream()
+                .filter(category -> contains(manager.getWorkstations(category), stack) && !manager.getRecipes(category).isEmpty())
+                .toList();
+        if (categories.size() == 1) return () -> EmiApi.displayRecipeCategory(categories.getFirst());
+        return categories.isEmpty() ? null : () -> EmiApi.displayUses(stack);
+    }
+
+    private static boolean contains(List<EmiIngredient> ingredients, EmiStack stack) {
+        return ingredients.stream().anyMatch(ingredient -> ingredient.getEmiStacks().stream().anyMatch(stack::isEqual));
     }
 
     private static List<MachineProduceWrapper> machineProduceRecipes() {

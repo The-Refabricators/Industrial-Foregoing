@@ -7,9 +7,12 @@ import com.buuz135.industrial.proxy.client.render.InfinityToolPose;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+
+import java.util.List;
 
 /**
  * Development smoke-test hook: logs whether optional integrations are active in the running client.
@@ -36,6 +39,7 @@ public final class SmokeOptionalChecks {
             IndustrialForegoing.LOGGER.info("Smoke client check failed: {}", t.toString());
         }
         runLocalizationCheck();
+        SmokeRecipeChecks.run();
         runToolPoseCheck();
         runTransportVisualCheck();
     }
@@ -226,6 +230,10 @@ public final class SmokeOptionalChecks {
                 }
                 IndustrialForegoing.LOGGER.info("Smoke optional check: EMI industrialforegoing recipes={} fluidUnitsOk={} tankUnitsOk={} fluidStacks={} categories={} machineOutputs={}",
                         recipes, fluidUnitsOk, tankUnitsOk, fluidStacks, categories, machineOutputs);
+                var uses = dev.emi.emi.api.EmiApi.getRecipeManager().getRecipesByInput(dev.emi.emi.api.stack.EmiStack.of(SmokeRecipeChecks.lens(DyeColor.ORANGE)));
+                IndustrialForegoing.LOGGER.info("Smoke EMI lens uses: copper={} lava={}",
+                        uses.stream().anyMatch(recipe -> recipe.getOutputs().stream().anyMatch(stack -> stack.getKey() == Items.RAW_COPPER)),
+                        uses.stream().anyMatch(recipe -> recipe.getOutputs().stream().anyMatch(stack -> stack.getKey() == net.minecraft.world.level.material.Fluids.LAVA)));
             } catch (Throwable t) {
                 IndustrialForegoing.LOGGER.info("Smoke optional check: EMI check failed: {}", t.toString());
             }
@@ -247,6 +255,15 @@ public final class SmokeOptionalChecks {
                 var runtime = com.buuz135.industrial.plugin.jei.JEICustomPlugin.getRuntime();
                 long count = -1;
                 if (runtime != null) {
+                    var focus = runtime.getJeiHelpers().getFocusFactory().createFocus(mezz.jei.api.recipe.RecipeIngredientRole.INPUT,
+                            mezz.jei.api.constants.VanillaTypes.ITEM_STACK, SmokeRecipeChecks.lens(DyeColor.ORANGE));
+                    var manager = runtime.getRecipeManager();
+                    IndustrialForegoing.LOGGER.info("Smoke JEI lens uses: copper={} lava={}",
+                            manager.createRecipeLookup(com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.LASER_ORE)
+                                    .limitFocus(List.of(focus)).get().anyMatch(recipe -> recipe.output.ingredient().test(new ItemStack(Items.RAW_COPPER))),
+                            manager.createRecipeLookup(com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.LASER_FLUID)
+                                    .limitFocus(List.of(focus)).get().anyMatch(recipe -> java.util.Arrays.stream(recipe.output.getFluids())
+                                            .anyMatch(stack -> stack.getFluid() == net.minecraft.world.level.material.Fluids.LAVA)));
                     count = runtime.getRecipeManager()
                             .createRecipeLookup(com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.DISSOLUTION)
                             .includeHidden()

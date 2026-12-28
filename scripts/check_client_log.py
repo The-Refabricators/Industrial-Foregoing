@@ -31,9 +31,14 @@ def main():
         errors.append("machine GUI screen failed to open")
     if not headless and (not os.path.exists(shot) or os.path.getsize(shot) < 1000):
         errors.append(f"missing/empty screenshot: {shot}")
+    loaded_mods = set(re.findall(r"^\s+- (\w+) ", log, re.M))
+    emi_and_jei = "emi" in loaded_mods and "jei" in loaded_mods
     for line in log.splitlines():
         low = line.lower()
         if "error" in low or "exception" in low or "mixin apply failed" in low:
+            # EMI's JEMI bridge assigns the same synthetic id to JEI's Block Tags and Item Tags recipes.
+            if emi_and_jei and "[EMI] 2 recipes loaded with the same id: jei:/" in line:
+                continue
             # Ignore unrelated vanilla/Fabric noise that is not from our mods.
             if any(tag in line for tag in ("industrialforegoing", "graft", "titanium")) and "WARN" not in line:
                 errors.append(f"error log line: {line.strip()}")
@@ -41,7 +46,6 @@ def main():
             if "industrialforegoing" in line or "graft" in line:
                 errors.append(f"model error: {line.strip()}")
     # Optional integration smoke checks: required only for mods that are actually loaded.
-    loaded_mods = set(re.findall(r"^\s+- (\w+) ", log, re.M))
 
     def check_pattern(mod, pattern, description):
         if mod not in loaded_mods:
@@ -54,6 +58,22 @@ def main():
         errors.append("base client model check missing/failed (standalone models or upgrade models not baked)")
     if not re.search(r"Smoke base localization check: fluidNamesOk=true entityNameOk=true latex=Latex", log):
         errors.append("fluid/entity translations missing (Jade fluid names would show raw translation keys)")
+    if "Smoke lens preview: ore=true fluid=true control=true" not in log:
+        errors.append("laser lens tooltip missing or showing incorrect outputs")
+    if "Smoke lens cases: empty=true duplicate=true capped=true preferred=true otherLens=true reload=true" not in log:
+        errors.append("laser lens tooltip mishandles empty, duplicate, long or reloaded recipes")
+    viewer = next((mod for mod in ("emi", "jei") if mod in loaded_mods), "none")
+    if viewer == "none":
+        machine_recipes = r"bar=true hint=false outside=true rightClick=true opened=none returned=true empty=all dyeBars=4 brewerBars=3 broken=\[\]"
+    else:
+        machine_recipes = rf"bar=true hint=true outside=true rightClick=true opened={viewer} returned=true empty=\[\] dyeBars=4 brewerBars=3 broken=\[\]"
+    if not re.search("Smoke machine recipes: " + machine_recipes, log):
+        errors.append(f"machine recipe shortcuts missing or broken (viewer: {viewer})")
+    # When EMI is also installed, EMI's PluginCallerMixin disables our JEI plugin in favor of IFEmiPlugin.
+    active_jei = "jei" in loaded_mods and "emi" not in loaded_mods
+    check_pattern("emi", "Smoke EMI lens uses: copper=true lava=true", "missing orange lens uses")
+    if active_jei:
+        check_pattern("jei", "Smoke JEI lens uses: copper=true lava=true", "missing orange lens uses")
     if not re.search(r"Smoke transport visual check: upgradeItems=true conveyorItem=true transporterItem=true conveyorModels=19/19 transporterModels=36/36", log):
         errors.append("transport upgrade models or item models missing/failed")
     if not re.search(r"Smoke tool math check: ok=true", log):
@@ -61,7 +81,8 @@ def main():
     if not headless and not re.search(r"Smoke tool render check: pose=true animation=true idleStable=true thirdPerson=true tools=drill=true,saw=true,hammer=true,launcher=true", log):
         errors.append("infinity tool third-person render check missing/failed")
     check_pattern("emi", r"Smoke optional check: EMI industrialforegoing recipes=[1-9]\d* fluidUnitsOk=true tankUnitsOk=true fluidStacks=[1-9]\d* categories=[1-9]\d* machineOutputs=7", "EMI recipes, fluid droplet units or machine output category missing")
-    check_pattern("jei", r"Smoke optional check: JEI industrialforegoing recipes=([1-9]\d*)", "no industrialforegoing JEI recipes")
+    if active_jei:
+        check_pattern("jei", r"Smoke optional check: JEI industrialforegoing recipes=([1-9]\d*)", "no industrialforegoing JEI recipes")
     check_pattern("patchouli", r"Smoke optional check: Patchouli page=true book=true ok=true", "dissolution page type or book failed to load")
     check_pattern("trinkets", r"Smoke optional check: Trinkets backpack renderer=true", "backpack renderer not registered")
     check_pattern("ftbchunks", r"Smoke optional check: FTBChunks managerLoaded=true", "chunk manager not loaded")

@@ -64,7 +64,15 @@ inside the mod jar. Fresh Fabric worlds and datapacks are supported (see [DIFFER
 | FTB Chunks (Fabric) | 2101.1.25 (+ FTB Library 2101.1.41, FTB Teams 2101.1.12, Architectury 13.0.11) | Claim protection for machines and explosions |
 
 JEI and EMI can be used together, but only one recipe viewer is needed. When both are installed in a dev run,
-EMI's JEI bridge can log duplicate synthetic recipe warnings for vanilla tag recipes.
+EMI's JEI bridge can log duplicate synthetic recipe warnings for shared block/item tag recipes.
+
+### Finding recipes in game
+
+- Hover a laser lens to see which ores it boosts and which fluids need it. This works without a recipe viewer.
+- With EMI or JEI, press the viewer's Uses key (`U` by default) on a lens to see depths, biomes, dimensions and
+  required mobs for each recipe.
+- Left-click the work progress bar in a machine's screen to open that machine's recipes. The bar's tooltip says so
+  when there are recipes to show. EMI is used when both viewers are installed.
 
 ## Configuration
 
@@ -157,7 +165,8 @@ python3 -m unittest scripts/test_translate_conditions.py   # data-condition tran
 count, the condition file count and resource parity counts. `scripts/run_client_smoke.sh` prepares a superflat
 smoke world on a dedicated server, launches the client into it, opens a machine GUI, takes a screenshot and
 validates the client log (`scripts/check_client_log.py`), including checks that the standalone Cat Ears and
-Hydroponic Simulation Processor models and the conveyor/transporter upgrade models baked correctly, plus checks
+Hydroponic Simulation Processor models and the conveyor/transporter upgrade models baked correctly, that laser
+lens previews and machine recipe shortcuts work, plus checks
 for each optional mod that is loaded (EMI/JEI recipe counts, EMI fluid droplet units, Patchouli page + book,
 Trinkets renderer, FTB Chunks manager). The GameTests cover machine capabilities and processing, NBT
 persistence, data conditions, item components, Trinkets and FTB Chunks when those mods are present.
@@ -169,6 +178,7 @@ GRADLE_EXTRA_ARGS=-PnoOptional ./scripts/run_server_smoke.sh
 GRADLE_EXTRA_ARGS=-PnoOptional ./scripts/run_gametests.sh
 GRADLE_EXTRA_ARGS=-PnoOptional ./scripts/run_client_smoke.sh
 GRADLE_EXTRA_ARGS=-Pjei ./scripts/run_client_smoke.sh
+GRADLE_EXTRA_ARGS="-Pjei -Pemi" ./scripts/run_client_smoke.sh
 ```
 
 `scripts/run_client_smoke.sh` only stops the client it started (matched through this checkout's

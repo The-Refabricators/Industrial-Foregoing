@@ -35,12 +35,11 @@ import com.buuz135.industrial.recipe.data.EntityData;
 import com.buuz135.industrial.utils.ItemStackUtils;
 import com.buuz135.industrial.utils.ItemStackWeightedItem;
 import com.hrznstudio.titanium.Titanium;
-import com.hrznstudio.titanium._impl.TagConfig;
+import com.buuz135.industrial.proxy.client.RecipeProgressBar;
 import com.hrznstudio.titanium.annotation.Save;
 import com.hrznstudio.titanium.api.IFactory;
 import com.hrznstudio.titanium.api.augment.AugmentTypes;
 import com.hrznstudio.titanium.api.client.IScreenAddon;
-import com.hrznstudio.titanium.client.screen.addon.ProgressBarScreenAddon;
 import com.hrznstudio.titanium.client.screen.addon.TextScreenAddon;
 import com.hrznstudio.titanium.client.screen.addon.WidgetScreenAddon;
 import com.hrznstudio.titanium.component.energy.EnergyStorageComponent;
@@ -55,7 +54,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
@@ -98,9 +96,9 @@ public class OreLaserBaseTile extends IndustrialMachineTile<OreLaserBaseTile> im
                     @Override
                     @Environment(EnvType.CLIENT)
                     public List<IFactory<? extends IScreenAddon>> getScreenAddons() {
-                        return Collections.singletonList(() -> new ProgressBarScreenAddon<OreLaserBaseTile>(work.getPosX(), work.getPosY(), this) {
+                        return Collections.singletonList(() -> new RecipeProgressBar<OreLaserBaseTile>(work.getPosX(), work.getPosY(), this, ModuleResourceProduction.ORE_LASER_BASE.getBlock()) {
                             @Override
-                            public List<Component> getTooltipLines() {
+                            protected List<Component> getProgressLines() {
                                 List<Component> tooltip = new ArrayList<>();
                                 tooltip.add(Component.literal(ChatFormatting.GOLD + Component.translatable("tooltip.titanium.progressbar.progress").getString() + ChatFormatting.WHITE + new DecimalFormat().format(work.getProgress()) + ChatFormatting.GOLD + "/" + ChatFormatting.WHITE + new DecimalFormat().format(work.getMaxProgress())));
                                 return tooltip;
@@ -201,17 +199,8 @@ public class OreLaserBaseTile extends IndustrialMachineTile<OreLaserBaseTile> im
             if (recipe.catalyst.test(lens.getStackInSlot(i)))
                 weight += OreLaserBaseConfig.catalystModifier;
         }
-        ItemStack stack = ItemStack.EMPTY;
-        for (String modid : TagConfig.ITEM_PREFERENCE) {
-            for (ItemStack matchingStack : recipe.output.getItems()) {
-                if (BuiltInRegistries.ITEM.getKey(matchingStack.getItem()).getNamespace().equals(modid)) {
-                    stack = matchingStack;
-                    break;
-                }
-            }
-            if (!stack.isEmpty()) break;
-        }
-        if (stack.isEmpty()) stack = recipe.output.getItems()[0];
+        ItemStack stack = recipe.getOutputStack();
+        if (stack.isEmpty()) return null;
         return new ItemStackWeightedItem(stack.copy(), weight);
     }
 

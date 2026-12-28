@@ -76,6 +76,12 @@ the supported use case.
   EMI tolerated the old ids without the leading slash.
 - **Crafting/stonework data:** both viewers read recipes through the Fabric-loaded recipe manager and
   the same generated data as upstream.
+- **Recipe shortcuts (not in upstream):** left-clicking a machine's work progress bar opens its recipes in
+  EMI or JEI, with EMI preferred when both are installed. The hint and the click only exist when the viewer
+  has recipes for that machine, so the ore washing machines have no shortcut until a mod adds ore dusts.
+- **Laser lens tooltips (not in upstream):** a lens lists up to three ores it boosts and up to three fluids
+  that require it, followed by a count of the rest. The list comes from the loaded recipes and does not need
+  a recipe viewer. It does not check whether the current depth, biome or dimension suits a recipe.
 
 ### Patchouli (Fabric)
 
@@ -156,6 +162,8 @@ never causes classloading errors:
   frame rarities are mapped to the closest vanilla `Rarity` values. This is cosmetic: item name
   colors/tooltip rarity colors can differ slightly from the NeoForge version; machine behavior is
   unchanged.
+- **Ore Laser Base with empty outputs:** a datapack laser recipe whose output tag has no items is skipped.
+  Upstream fails on it while choosing an output.
 - **Graft event shims:** Graft implements the subset of NeoForge hooks Industrial Foregoing and
   Titanium use. Where Fabric API has no equivalent event, the remaining hooks are intentional no-ops:
   - `EventHooks.onPotionAttemptBrew` / `onPotionBrewed` — Fabric API has no brew-attempt or brewed
@@ -201,7 +209,7 @@ never causes classloading errors:
   (when the mods are present) Trinkets slot/tick behavior and FTB Chunks claim protection. These are
   development tests, not extra gameplay content.
 - **Optional mod matrix:** dedicated server and client smoke runs pass with all optional mods present
-  (EMI default, and JEI via `-Pjei`) and with `-PnoOptional`; the optional plugins are isolated so their
+  (EMI default, JEI via `-Pjei`, and both via `-Pjei -Pemi`) and with `-PnoOptional`; the optional plugins are isolated so their
   classes never load when the corresponding mod is absent.
 - **No publishing:** this repository contains the Fabric port only; no CurseForge/Modrinth publishing
   or upstream push is performed.

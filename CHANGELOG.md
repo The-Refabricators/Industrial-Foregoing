@@ -16,4 +16,6 @@
 - Added a third-person/F5 hold pose and drilling animation for the Infinity Drill, with client/server drilling state sync for other players
 - Added third-person poses and action animations for the Infinity Saw, Hammer and Launcher through the shared tool pose system
 - Added a fourth version component reserved for Fabric port revisions (`1.21.1-3.6.40.0+mc1.21.1`)
+- Added laser lens tooltips that list the ores a lens boosts and the fluids that require it, read from the loaded recipes
+- Added a recipe shortcut to machine screens: left-click the work progress bar to open the machine's recipes in EMI or JEI
 - Documented port differences and known limitations in `DIFFERENCES.md`

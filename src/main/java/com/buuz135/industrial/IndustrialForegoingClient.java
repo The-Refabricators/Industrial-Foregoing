@@ -4,6 +4,7 @@ import com.buuz135.industrial.item.infinity.InfinityToolAction;
 import com.buuz135.industrial.module.ModuleTool;
 import com.buuz135.industrial.proxy.client.InfinityToolClientState;
 import com.buuz135.industrial.proxy.client.IndustrialForegoingModels;
+import com.buuz135.industrial.proxy.client.LaserLensTooltip;
 import com.buuz135.industrial.proxy.client.render.InfinityToolPose;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -36,6 +37,7 @@ public class IndustrialForegoingClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ModelLoadingPlugin.register(new IndustrialForegoingModels());
+        LaserLensTooltip.register();
         if (Boolean.getBoolean("industrialforegoing.smoke.openGui")) {
             registerSmokeGuiOpener();
         } else if (System.getProperty("industrialforegoing.smoke.toolHold") != null) {
@@ -125,8 +127,25 @@ public class IndustrialForegoingClient implements ClientModInitializer {
                 if (++optionalCheckTicks[0] >= 60) {
                     com.buuz135.industrial.proxy.client.smoke.SmokeOptionalChecks.runBase();
                     com.buuz135.industrial.proxy.client.smoke.SmokeOptionalChecks.run();
-                    state[0] = 3;
+                    if (toolPoseSmoke) {
+                        com.buuz135.industrial.proxy.client.smoke.SmokeRecipeChecks.hoverWorkBar();
+                        phaseStart[0] = client.player.tickCount;
+                        state[0] = 4;
+                    } else {
+                        state[0] = 3;
+                    }
                 }
+                return;
+            }
+            if (state[0] == 4 || state[0] == 5) {
+                // Wait for the tooltip to render before each screenshot.
+                if (client.player.tickCount - phaseStart[0] < 10) return;
+                boolean lens = state[0] == 5;
+                net.minecraft.client.Screenshot.grab(client.gameDirectory, lens ? "client-smoke-lens.png" : "client-smoke.png", client.getMainRenderTarget(),
+                        message -> IndustrialForegoing.LOGGER.info("Smoke {}screenshot: {}", lens ? "lens " : "", message.getString()));
+                if (!lens) com.buuz135.industrial.proxy.client.smoke.SmokeRecipeChecks.hoverLens();
+                phaseStart[0] = client.player.tickCount;
+                state[0] = lens ? 3 : 5;
                 return;
             }
             if (state[0] == 1) {

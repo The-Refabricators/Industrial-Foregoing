@@ -27,6 +27,7 @@ import com.buuz135.industrial.recipe.data.EntityData;
 import com.buuz135.industrial.recipe.data.EntityIngredient;
 import com.buuz135.industrial.utils.Reference;
 import com.hrznstudio.titanium.recipe.condition.RecipeConditions;
+import com.hrznstudio.titanium._impl.TagConfig;
 import com.hrznstudio.titanium.util.TagUtil;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -235,6 +236,19 @@ public class LaserDrillOreRecipe extends DrillRecipe<SizedIngredient> {
 
     public static ResourceLocation generateRL(String key) {
         return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "laser_drill_ore/" + key);
+    }
+
+    /**
+     * @return the stack the Ore Laser Base produces for this recipe, or an empty stack when no item matches the output
+     */
+    public ItemStack getOutputStack() {
+        ItemStack[] items = this.output.getItems();
+        for (String modid : TagConfig.ITEM_PREFERENCE) {
+            for (ItemStack item : items) {
+                if (BuiltInRegistries.ITEM.getKey(item.getItem()).getNamespace().equals(modid)) return item;
+            }
+        }
+        return items.length == 0 ? ItemStack.EMPTY : items[0];
     }
 
     @Override

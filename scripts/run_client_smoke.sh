@@ -34,7 +34,7 @@ PY
 
 # 3. Launch the client with quick play into the smoke world and capture a screenshot.
 CLIENT_LOG="$ROOT/build/client-smoke.log"
-rm -f "$CLIENT_LOG" build/client-smoke.png run/logs/latest.log
+rm -f "$CLIENT_LOG" build/client-smoke.png run/logs/latest.log run/screenshots/client-smoke.png build/client-smoke-lens.png run/screenshots/client-smoke-lens.png
 DISPLAY=:0 ./gradlew :runClient -PquickPlay=smokeworld -PsmokeGui -PsmokeToolPose ${GRADLE_EXTRA_ARGS:-} --console=plain > "$CLIENT_LOG" 2>&1 &
 CLIENT_PID=$!
 DEADLINE=$((SECONDS + 180))
@@ -55,17 +55,30 @@ if [ "$IN_WORLD" != "1" ]; then
   kill "$CLIENT_PID" 2>/dev/null || true
   exit 1
 fi
-sleep 8
-mkdir -p run/screenshots
-rm -f run/screenshots/*.png
-DISPLAY=:0 /usr/lib/jvm/default-jdk/bin/java scripts/KeyHelper.java f2
-sleep 2
-SHOT=$(ls -t run/screenshots/*.png 2>/dev/null | head -1)
-if [ -n "$SHOT" ]; then
-  cp "$SHOT" build/client-smoke.png
+DEADLINE=$((SECONDS + 45))
+while [ $SECONDS -lt $DEADLINE ] && kill -0 "$CLIENT_PID" 2>/dev/null; do
+  if grep -q 'Smoke lens screenshot:' run/logs/latest.log; then
+    break
+  fi
+  sleep 1
+done
+if [ -s run/screenshots/client-smoke.png ]; then
+  cp run/screenshots/client-smoke.png build/client-smoke.png
+fi
+if [ -s run/screenshots/client-smoke-lens.png ]; then
+  cp run/screenshots/client-smoke-lens.png build/client-smoke-lens.png
 fi
 kill "$CLIENT_PID" 2>/dev/null || true
-pkill -f "fabric.dli.config=$ROOT/.gradle/loom-cache/launch.cfg" 2>/dev/null || true
-sleep 2
+DLI_MATCH="fabric.dli.config=$ROOT/.gradle/loom-cache/launch.cfg"
+pkill -f "$DLI_MATCH" 2>/dev/null || true
+STOP_DEADLINE=$((SECONDS + 15))
+while [ $SECONDS -lt $STOP_DEADLINE ]; do
+  if ! kill -0 "$CLIENT_PID" 2>/dev/null && ! pgrep -f "$DLI_MATCH" >/dev/null 2>&1; then
+    break
+  fi
+  sleep 1
+done
+pkill -9 -f "$DLI_MATCH" 2>/dev/null || true
+wait "$CLIENT_PID" 2>/dev/null || true
 
 python3 scripts/check_client_log.py run/logs/latest.log build/client-smoke.png

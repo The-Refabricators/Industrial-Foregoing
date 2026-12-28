@@ -32,11 +32,11 @@ import com.buuz135.industrial.module.ModuleResourceProduction;
 import com.buuz135.industrial.recipe.LaserDrillFluidRecipe;
 import com.buuz135.industrial.recipe.LaserDrillRarity;
 import com.hrznstudio.titanium.Titanium;
+import com.buuz135.industrial.proxy.client.RecipeProgressBar;
 import com.hrznstudio.titanium.annotation.Save;
 import com.hrznstudio.titanium.api.IFactory;
 import com.hrznstudio.titanium.api.augment.AugmentTypes;
 import com.hrznstudio.titanium.api.client.IScreenAddon;
-import com.hrznstudio.titanium.client.screen.addon.ProgressBarScreenAddon;
 import com.hrznstudio.titanium.client.screen.addon.TextScreenAddon;
 import com.hrznstudio.titanium.client.screen.addon.WidgetScreenAddon;
 import com.hrznstudio.titanium.component.energy.EnergyStorageComponent;
@@ -95,9 +95,9 @@ public class FluidLaserBaseTile extends IndustrialMachineTile<FluidLaserBaseTile
                     @Override
                     @Environment(EnvType.CLIENT)
                     public List<IFactory<? extends IScreenAddon>> getScreenAddons() {
-                        return Collections.singletonList(() -> new ProgressBarScreenAddon<FluidLaserBaseTile>(work.getPosX(), work.getPosY(), this) {
+                        return Collections.singletonList(() -> new RecipeProgressBar<FluidLaserBaseTile>(work.getPosX(), work.getPosY(), this, ModuleResourceProduction.FLUID_LASER_BASE.getBlock()) {
                             @Override
-                            public List<Component> getTooltipLines() {
+                            protected List<Component> getProgressLines() {
                                 List<Component> tooltip = new ArrayList<>();
                                 tooltip.add(Component.literal(ChatFormatting.GOLD + Component.translatable("tooltip.titanium.progressbar.progress").getString() + ChatFormatting.WHITE + new DecimalFormat().format(work.getProgress()) + ChatFormatting.GOLD + "/" + ChatFormatting.WHITE + new DecimalFormat().format(work.getMaxProgress())));
                                 return tooltip;
