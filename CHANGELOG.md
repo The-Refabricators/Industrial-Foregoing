@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.21.1-3.6.40
+## 1.21.1-3.6.40.0
 
 - Ported Industrial Foregoing 3.6.40 from NeoForge to Fabric 1.21.1 with all blocks, items, fluids, machines, generators, conveyors, transporters, addons, Infinity tools, recipes, advancements, loot tables and textures preserved
 - Bundled Fabric ports of Titanium 4.0.57 and Graft 1.0.0 (started from NeoPort, with Forge Config API Port and the Energy API) as Jar-in-Jar libraries
@@ -15,4 +15,5 @@
 - Rewrote the bundled NeoPort compatibility shim as Graft (`graft/`, `dev.xhyrom.graft`, mod id `graft`), with shared weak wrapper caches and transactions for the transfer bridges, a rewritten event bus, trimmed tags, reusable soil mixin checks, direct unit tests and lookup benchmarks; credited Acula Corporation (original NeoPort) and NeoForge in the metadata and `graft/NOTICE`
 - Added a third-person/F5 hold pose and drilling animation for the Infinity Drill, with client/server drilling state sync for other players
 - Added third-person poses and action animations for the Infinity Saw, Hammer and Launcher through the shared tool pose system
+- Added a fourth version component reserved for Fabric port revisions (`1.21.1-3.6.40.0+mc1.21.1`)
 - Documented port differences and known limitations in `DIFFERENCES.md`

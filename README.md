@@ -33,7 +33,7 @@ loot tables — and runs it on Fabric API through the bundled Fabric ports of Ti
 ## How do I use it?
 
 1. Install **Minecraft 1.21.1**, **Fabric Loader 0.16.10+**, **Java 21** and **Fabric API**.
-2. Drop `industrialforegoing-fabric-1.21.1-3.6.40+mc1.21.1.jar` into your `mods` folder. Titanium, Graft,
+2. Drop `industrialforegoing-fabric-1.21.1-3.6.40.0+mc1.21.1.jar` into your `mods` folder. Titanium, Graft,
    Forge Config API Port and the Energy API are bundled inside the jar.
 3. Optionally add any of the integrations below — the mod works without them.
 4. Machine and item configs are generated in `config/industrialforegoing/` on first launch. The Infinity
@@ -88,7 +88,7 @@ Requires JDK 21. The Gradle wrapper is included.
 ./gradlew build
 ```
 
-The mod jar is written to `build/libs/industrialforegoing-fabric-1.21.1-3.6.40+mc1.21.1.jar`. Titanium and
+The mod jar is written to `build/libs/industrialforegoing-fabric-1.21.1-3.6.40.0+mc1.21.1.jar`. Titanium and
 Graft are embedded in `META-INF/jars/`; Forge Config API Port and the Energy API are embedded inside the
 Graft jar, so Fabric API is the only external mod dependency.
 

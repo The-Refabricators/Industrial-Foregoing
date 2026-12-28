@@ -11,7 +11,8 @@ the supported use case.
   **Graft** shim (`graft/`, started from NeoPort by Acula Corporation), and Titanium itself is the vendored Fabric port (`titanium/`). Both
   are LGPL and are bundled as Jar-in-Jar mods with their license files preserved.
 - **Mod metadata:** The mod is named *Industrial Foregoing Refabricated* and is built as
-  `industrialforegoing-fabric-1.21.1-3.6.40+mc1.21.1.jar`. The mod id `industrialforegoing`, all
+  `industrialforegoing-fabric-1.21.1-3.6.40.0+mc1.21.1.jar`, where the trailing `.0` is the Fabric port
+  revision. The mod id `industrialforegoing`, all
   block/item/fluid/entity/recipe ids, config names and translation keys are unchanged. `fabric.mod.json`
   replaces `META-INF/neoforge.mods.toml`; Fabric entrypoints, mixins and access wideners are used.
 - **Dependencies:** Fabric API is the only external mod dependency. Titanium and Graft are embedded
