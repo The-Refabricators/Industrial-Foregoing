@@ -58,7 +58,7 @@ public class GraftClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> NeoForge.EVENT_BUS.post(new ClientTickEvent.Post()));
         ClientTickEvents.END_WORLD_TICK.register(level -> NeoForge.EVENT_BUS.post(new LevelTickEvent.Post(level)));
 
-        ClientBlockEntityEvents.BLOCK_ENTITY_LOAD.register((blockEntity, level) -> LOADED_BLOCK_ENTITIES.add(blockEntity));
+        ClientBlockEntityEvents.BLOCK_ENTITY_LOAD.register((blockEntity, level) -> LOADED_BLOCK_ENTITIES.add(blockEntity, level));
         ClientTickEvents.START_WORLD_TICK.register(LOADED_BLOCK_ENTITIES::load);
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(LOADED_BLOCK_ENTITIES::clear));
 

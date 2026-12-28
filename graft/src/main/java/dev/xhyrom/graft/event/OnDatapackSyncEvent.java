@@ -1,6 +1,5 @@
 package dev.xhyrom.graft.event;
 
-import dev.xhyrom.graft.event.Event;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 

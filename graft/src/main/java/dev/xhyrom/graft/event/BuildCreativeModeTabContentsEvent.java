@@ -1,6 +1,5 @@
 package dev.xhyrom.graft.event;
 
-import dev.xhyrom.graft.event.Event;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;

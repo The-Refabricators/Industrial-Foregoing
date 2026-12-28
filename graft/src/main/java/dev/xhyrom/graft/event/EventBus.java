@@ -1,11 +1,5 @@
 package dev.xhyrom.graft.event;
 
-import dev.xhyrom.graft.event.Event;
-import dev.xhyrom.graft.event.EventPriority;
-import dev.xhyrom.graft.event.ICancellableEvent;
-import dev.xhyrom.graft.event.IEventBus;
-import dev.xhyrom.graft.event.SubscribeEvent;
-
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Method;
@@ -21,8 +15,12 @@ import java.util.function.Consumer;
 public class EventBus implements IEventBus {
     private record Listener(EventPriority priority, boolean receiveCanceled, Class<?> type, Consumer<Event> consumer) {}
 
+    private record Targets(Listener[] listeners, boolean cancellable) {
+        static final Targets NONE = new Targets(new Listener[0], false);
+    }
+
     private final List<Listener> listeners = new ArrayList<>();
-    private final Map<Class<?>, Listener[]> cache = new ConcurrentHashMap<>();
+    private final Map<Class<?>, Targets> cache = new ConcurrentHashMap<>();
 
     @Override
     @SuppressWarnings("unchecked")
@@ -43,7 +41,8 @@ public class EventBus implements IEventBus {
                 throw new IllegalArgumentException("Cannot access " + method, e);
             }
             MethodHandle bound = isStatic ? handle : handle.bindTo(target);
-            this.addListener(annotation.priority(), annotation.receiveCanceled(), (Class<Event>) method.getParameterTypes()[0], event -> {
+            Class<Event> eventType = (Class<Event>) method.getParameterTypes()[0];
+            this.addListener(annotation.priority(), annotation.receiveCanceled(), eventType, event -> {
                 try {
                     bound.invoke(event);
                 } catch (RuntimeException | Error e) {
@@ -62,21 +61,34 @@ public class EventBus implements IEventBus {
         this.cache.clear();
     }
 
-    private synchronized Listener[] collect(Class<?> type) {
-        Listener[] result = this.listeners.stream()
-                .filter(listener -> listener.type().isAssignableFrom(type))
-                .sorted(Comparator.comparing(Listener::priority))
-                .toArray(Listener[]::new);
-        this.cache.put(type, result);
-        return result;
+    private synchronized Targets collect(Class<?> type) {
+        Targets cached = this.cache.get(type);
+        if (cached != null) return cached;
+        List<Listener> matched = new ArrayList<>();
+        for (Listener listener : this.listeners) {
+            if (listener.type().isAssignableFrom(type)) matched.add(listener);
+        }
+        matched.sort(Comparator.comparing(Listener::priority));
+        Targets targets = matched.isEmpty()
+                ? new Targets(Targets.NONE.listeners(), ICancellableEvent.class.isAssignableFrom(type))
+                : new Targets(matched.toArray(new Listener[0]), ICancellableEvent.class.isAssignableFrom(type));
+        this.cache.put(type, targets);
+        return targets;
     }
 
     @Override
     public <T extends Event> T post(T event) {
-        Listener[] targets = this.cache.get(event.getClass());
+        Targets targets = this.cache.get(event.getClass());
         if (targets == null) targets = this.collect(event.getClass());
-        for (Listener listener : targets) {
-            if (!listener.receiveCanceled() && event instanceof ICancellableEvent cancellable && cancellable.isCanceled()) continue;
+        Listener[] listeners = targets.listeners();
+        if (listeners.length == 0) return event;
+        if (!targets.cancellable()) {
+            for (Listener listener : listeners) listener.consumer().accept(event);
+            return event;
+        }
+        ICancellableEvent cancellable = (ICancellableEvent) event;
+        for (Listener listener : listeners) {
+            if (!listener.receiveCanceled() && cancellable.isCanceled()) continue;
             listener.consumer().accept(event);
         }
         return event;

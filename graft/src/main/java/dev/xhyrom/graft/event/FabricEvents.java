@@ -1,9 +1,6 @@
 package dev.xhyrom.graft.event;
 
 import dev.xhyrom.graft.core.loader.FabricModLoading;
-import dev.xhyrom.graft.event.NeoForge;
-import dev.xhyrom.graft.event.BuildCreativeModeTabContentsEvent;
-import dev.xhyrom.graft.event.OnDatapackSyncEvent;
 import dev.xhyrom.graft.event.entity.player.PlayerEvent;
 import dev.xhyrom.graft.event.level.BreakEvents;
 import dev.xhyrom.graft.event.server.ServerStartingEvent;
@@ -52,7 +49,7 @@ public final class FabricEvents {
         ServerTickEvents.END_SERVER_TICK.register(server -> NeoForge.EVENT_BUS.post(new ServerTickEvent.Post(server)));
         ServerTickEvents.END_WORLD_TICK.register(level -> NeoForge.EVENT_BUS.post(new LevelTickEvent.Post(level)));
 
-        ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register((blockEntity, level) -> LOADED_BLOCK_ENTITIES.add(blockEntity));
+        ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register(LOADED_BLOCK_ENTITIES::add);
         ServerTickEvents.START_WORLD_TICK.register(LOADED_BLOCK_ENTITIES::load);
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->

@@ -5,14 +5,19 @@ import dev.xhyrom.graft.event.lifecycle.FMLCommonSetupEvent;
 import dev.xhyrom.graft.capability.RegisterCapabilitiesEvent;
 import dev.xhyrom.graft.fluid.FluidTypeAttributes;
 import dev.xhyrom.graft.registry.DeferredRegister;
+import dev.xhyrom.graft.registry.NeoForgeRegistries;
 import dev.xhyrom.graft.registry.NewRegistryEvent;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 
 /**
@@ -38,25 +43,25 @@ public final class FabricModLoading {
 
     /** Same order as on NeoForge: a few registries that others depend on, then the vanilla registries in the order they are created. */
     private static void registerContent(ModContainer container) {
-        List<DeferredRegister<?>> remaining = new ArrayList<>(container.getRegisters());
-        List<ResourceLocation> order = new ArrayList<>();
+        Map<ResourceLocation, List<DeferredRegister<?>>> registersByRegistry = new HashMap<>();
+        for (DeferredRegister<?> register : container.getRegisters()) {
+            registersByRegistry.computeIfAbsent(register.getRegistryKey().location(), unused -> new ArrayList<>()).add(register);
+        }
+        Set<ResourceLocation> order = new LinkedHashSet<>();
         order.add(Registries.ATTRIBUTE.location());
         order.add(Registries.DATA_COMPONENT_TYPE.location());
         order.add(Registries.ARMOR_MATERIAL.location());
-        order.add(dev.xhyrom.graft.registry.NeoForgeRegistries.Keys.FLUID_TYPES.location());
-        BuiltInRegistries.REGISTRY.forEach(registry -> {
-            ResourceLocation id = registry.key().location();
-            if (!order.contains(id)) order.add(id);
-        });
-        for (ResourceLocation id : order) {
-            remaining.removeIf(register -> {
-                if (!register.getRegistryKey().location().equals(id)) return false;
-                register.registerAll();
-                return true;
-            });
+        order.add(NeoForgeRegistries.Keys.FLUID_TYPES.location());
+        for (Registry<?> registry : BuiltInRegistries.REGISTRY) {
+            order.add(registry.key().location());
         }
-        if (!remaining.isEmpty()) {
-            throw new IllegalStateException("Unknown registries: " + remaining.stream().map(DeferredRegister::getRegistryKey).map(ResourceKey::location).toList());
+        for (ResourceLocation id : order) {
+            List<DeferredRegister<?>> registers = registersByRegistry.remove(id);
+            if (registers == null) continue;
+            for (DeferredRegister<?> register : registers) register.registerAll();
+        }
+        if (!registersByRegistry.isEmpty()) {
+            throw new IllegalStateException("Unknown registries: " + registersByRegistry.keySet());
         }
     }
 
@@ -70,7 +75,8 @@ public final class FabricModLoading {
     }
 
     public static <T extends Event> T postToMods(T event) {
-        for (ModContainer container : new ArrayList<>(ModList.get().getContainers())) {
+        ModContainer[] containers = ModList.get().getContainers().toArray(ModContainer[]::new);
+        for (ModContainer container : containers) {
             runAs(container, () -> container.getEventBus().post(event));
         }
         return event;
