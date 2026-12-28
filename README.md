@@ -44,13 +44,12 @@ the backpack can be worn in the `chest/back` slot and the Meat Feeder in `head/h
 
 ## Supported versions
 
-| Minecraft | Fabric | Quilt | NeoForge / Forge |
-| --- | :---: | :---: | :---: |
-| 1.21.1 | ✅ | not tested | not supported |
+| Minecraft | Fabric | Quilt |
+| --- | :---: | :---: |
+| 1.21.1 | ✅ | not tested |
 
 Required mods: [Fabric API](https://modrinth.com/mod/fabric-api). Everything else the mod needs is bundled
-inside the mod jar. Fresh Fabric worlds are supported; worlds and datapacks created on NeoForge are not
-migrated (see [DIFFERENCES.md](DIFFERENCES.md)).
+inside the mod jar. Fresh Fabric worlds and datapacks are supported (see [DIFFERENCES.md](DIFFERENCES.md)).
 
 ## Optional integrations
 
