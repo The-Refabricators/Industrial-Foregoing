@@ -2,6 +2,7 @@ package com.buuz135.industrial.gametest;
 
 import dev.xhyrom.graft.capability.Capabilities;
 import dev.xhyrom.graft.capability.transfer.SlotMapped;
+import dev.xhyrom.graft.event.EventHooks;
 import dev.xhyrom.graft.energy.IEnergyStorage;
 import dev.xhyrom.graft.fluid.FluidStack;
 import dev.xhyrom.graft.fluid.capability.IFluidHandler;
@@ -30,6 +31,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -108,6 +112,16 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
         ctx.assertTrue(bucketFluid != null, "Latex bucket has no fluid capability");
         ctx.assertTrue(bucketFluid.getFluidInTank(0).getFluid() == ModuleCore.LATEX.getSourceFluid().get(), "Latex bucket reports wrong fluid");
 
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void finalizeMobSpawnRunsVanillaFinalization(GameTestHelper ctx) {
+        Slime slime = EntityType.SLIME.create(ctx.getLevel());
+        ctx.assertTrue(slime != null, "slime was not created");
+        slime.setSize(0, true);
+        EventHooks.finalizeMobSpawn(slime, ctx.getLevel(), ctx.getLevel().getCurrentDifficultyAt(ctx.absolutePos(BlockPos.ZERO)), MobSpawnType.NATURAL, null);
+        ctx.assertTrue(slime.getSize() > 0, "finalizeSpawn did not set the slime size");
         ctx.succeed();
     }
 
