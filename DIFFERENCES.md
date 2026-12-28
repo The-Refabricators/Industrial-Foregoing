@@ -167,14 +167,17 @@ never causes classloading errors:
   branch and was removed during the port.
 - **Conveyor/transporter upgrade rendering:** upgrade quads are rendered by the existing block entity
   renderers from baked upgrade models cached through Fabric's model loading hooks, instead of
-  NeoForge's `ModelData` wrappers. The upgrade rendering path was adapted for Fabric; item-form upgrade
-  rendering and every attachment angle were not exhaustively verified visually, but the conveyor and
-  transporter gameplay logic is unchanged.
+  NeoForge's `ModelData` wrappers. Client smoke verifies every unique attachment model for all valid
+  facings/actions was baked with geometry (19 conveyor upgrade models, 36 transporter upgrade models),
+  and that all upgrade items plus the conveyor and transporter block items have non-missing item
+  models. Upgrade selection uses the same model IDs and facing/action mapping as upstream; conveyor
+  and transporter gameplay logic is unchanged.
 - **Custom OBJ/model loading:** Graft implements a minimal NeoForge model loader, including a small
   OBJ parser for the Catears cosmetic model and a `neoforge:fluid_container` bucket loader. The OBJ
   loader assumes the upstream coordinates are in 1/16-block units and renders without back-face
-  culling. The Catears cosmetic is a client-only reward visual and its exact placement was not
-  exhaustively compared against NeoForge.
+  culling. The Catears cosmetic now uses the same block-atlas cutout render path as upstream (so the
+  baked sprite UVs match the texture) and its placement was checked in third-person front and back
+  views in the client smoke world.
 - **Fluid visuals:** the 10 fluid block/item models that upstream generated through NeoForge model
   generators are shipped as generated JSON and loaded by Graft's fluid container model plugin; fluid
   textures, bucket colors and machine tank rendering are verified by the client smoke test.
