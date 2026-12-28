@@ -35,7 +35,7 @@ PY
 # 3. Launch the client with quick play into the smoke world and capture a screenshot.
 CLIENT_LOG="$ROOT/build/client-smoke.log"
 rm -f "$CLIENT_LOG" build/client-smoke.png run/logs/latest.log
-DISPLAY=:0 ./gradlew :runClient -PquickPlay=smokeworld -PsmokeGui ${GRADLE_EXTRA_ARGS:-} --console=plain > "$CLIENT_LOG" 2>&1 &
+DISPLAY=:0 ./gradlew :runClient -PquickPlay=smokeworld -PsmokeGui -PsmokeDrill ${GRADLE_EXTRA_ARGS:-} --console=plain > "$CLIENT_LOG" 2>&1 &
 CLIENT_PID=$!
 DEADLINE=$((SECONDS + 180))
 IN_WORLD=0

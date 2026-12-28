@@ -76,6 +76,12 @@ loom {
             if (project.hasProperty('smokeGui')) {
                 vmArg '-Dindustrialforegoing.smoke.openGui=true'
             }
+            if (project.hasProperty('smokeDrill')) {
+                vmArg '-Dindustrialforegoing.smoke.drill=true'
+            }
+            if (project.hasProperty('smokeDrillHold')) {
+                vmArg "-Dindustrialforegoing.smoke.drillHold=${project.property('smokeDrillHold')}"
+            }
         }
         server {
             server()
