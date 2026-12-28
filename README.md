@@ -14,8 +14,7 @@
 
 **Industrial Foregoing Refabricated** is an unofficial Fabric 1.21.1 port of
 [Industrial Foregoing](https://github.com/InnovativeOnlineIndustries/Industrial-Foregoing) 3.6.40, bringing its
-machines, generators, transport, storage and automation tools to Fabric with the `industrialforegoing` mod id
-and all namespaced content ids unchanged.
+machines, generators, transport, storage and automation tools to Fabric.
 
 ## What is Industrial Foregoing Refabricated?
 
@@ -140,13 +139,15 @@ headlessly (no display required).
 ## Testing and verification
 
 The repository includes the scripts used to verify the port during development. They expect a Linux environment
-with `python3` and, for the client smoke test, a display at `:0` (for example Xvfb).
+with `python3`; the dev client smoke test also needs a display at `:0` (for example Xvfb), while the HeadlessMC
+smoke test runs without a display.
 
 ```bash
 python3 -m unittest scripts/test_translate_conditions.py   # data-condition translation unit tests
 ./scripts/run_gametests.sh                                 # Fabric GameTests (headless dedicated server)
 ./scripts/run_server_smoke.sh                              # boot dedicated server, validate log + resources
 ./scripts/run_client_smoke.sh                              # boot client, open a machine screen, screenshot
+./scripts/run_headlessmc_client_smoke.sh                   # launch the built production jar with Fabric Loader via HeadlessMC
 ```
 
 `scripts/run_server_smoke.sh` checks the server log (`scripts/check_server_log.py`), the generated config
@@ -172,6 +173,12 @@ GRADLE_EXTRA_ARGS=-Pjei ./scripts/run_client_smoke.sh
 test uses two development-only switches: the `-PquickPlay=<world>` run property and the
 `-Dindustrialforegoing.smoke.openGui=true` JVM property. That property is only set by the smoke run configuration;
 it has no effect in normal launches.
+
+`scripts/run_headlessmc_client_smoke.sh` launches the built mod jar with Fabric 1.21.1 and Fabric API through
+[HeadlessMC](https://github.com/headlesshq/headlessmc) in headless mode, without a display or Xvfb. It uses an
+isolated HeadlessMC profile under `run/headlessmc/` and validates the production log (Fabric Loader, resource
+reload, machine GUI, model and localization checks). The first run downloads the Minecraft version, libraries
+and assets; later runs reuse the cache. Set `HEADLESSMC_BIN` to use an existing HeadlessMC executable.
 
 ## Differences from upstream
 

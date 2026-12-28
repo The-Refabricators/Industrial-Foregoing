@@ -7,14 +7,21 @@ import sys
 
 def main():
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-    log_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, "run", "logs", "latest.log")
-    shot = sys.argv[2] if len(sys.argv) > 2 else os.path.join(root, "build", "client-smoke.png")
+    headless = "--headless" in sys.argv[1:]
+    args = [arg for arg in sys.argv[1:] if arg != "--headless"]
+    log_path = args[0] if len(args) > 0 else os.path.join(root, "run", "logs", "latest.log")
+    shot = args[1] if len(args) > 1 else os.path.join(root, "build", "client-smoke.png")
     if not os.path.exists(log_path):
         print(f"FAIL: client log not found: {log_path}")
         return 1
     log = open(log_path, encoding="utf-8", errors="replace").read()
     errors = []
-    if "Sound engine started" not in log:
+    if headless:
+        if "Loading Minecraft 1.21.1 with Fabric Loader" not in log:
+            errors.append("production Fabric client did not start with Fabric Loader")
+        if "industrialforegoing" not in log:
+            errors.append("industrialforegoing was not loaded by Fabric")
+    elif "Sound engine started" not in log:
         errors.append("client did not finish resource loading")
     if "Time elapsed:" not in log:
         errors.append("client did not join the world")
@@ -22,7 +29,7 @@ def main():
         errors.append("machine GUI screen did not open")
     if "Smoke GUI screen did not open" in log:
         errors.append("machine GUI screen failed to open")
-    if not os.path.exists(shot) or os.path.getsize(shot) < 1000:
+    if not headless and (not os.path.exists(shot) or os.path.getsize(shot) < 1000):
         errors.append(f"missing/empty screenshot: {shot}")
     for line in log.splitlines():
         low = line.lower()
@@ -59,7 +66,10 @@ def main():
         return 1
     print("Client smoke check passed:")
     print(f"  log: {log_path}")
-    print(f"  screenshot: {shot} ({os.path.getsize(shot)} bytes)")
+    if headless:
+        print("  mode: production jar via HeadlessMC (headless)")
+    else:
+        print(f"  screenshot: {shot} ({os.path.getsize(shot)} bytes)")
     return 0
 
 
