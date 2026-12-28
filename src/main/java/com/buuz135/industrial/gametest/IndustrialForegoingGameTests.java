@@ -2,6 +2,7 @@ package com.buuz135.industrial.gametest;
 
 import dev.xhyrom.graft.capability.Capabilities;
 import dev.xhyrom.graft.capability.transfer.SlotMapped;
+import dev.xhyrom.graft.event.EventHooks;
 import dev.xhyrom.graft.energy.IEnergyStorage;
 import dev.xhyrom.graft.fluid.FluidStack;
 import dev.xhyrom.graft.fluid.capability.IFluidHandler;
@@ -9,8 +10,9 @@ import dev.xhyrom.graft.item.IItemHandler;
 import com.buuz135.industrial.block.core.tile.DissolutionChamberTile;
 import com.buuz135.industrial.module.ModuleAgricultureHusbandry;
 import com.buuz135.industrial.module.ModuleCore;
+import com.buuz135.industrial.item.infinity.InfinityToolAction;
 import com.buuz135.industrial.module.ModuleTool;
-import com.buuz135.industrial.proxy.event.InfinityDrillStateTracker;
+import com.buuz135.industrial.proxy.event.InfinityToolStateTracker;
 import com.buuz135.industrial.utils.IFAttachments;
 import dev.xhyrom.graft.item.ItemStackHandler;
 import dev.xhyrom.graft.item.ItemBridge;
@@ -30,6 +32,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -112,15 +117,28 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
     }
 
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
-    public void drillStateTrackerOnlyReportsChanges(GameTestHelper ctx) {
+    public void finalizeMobSpawnRunsVanillaFinalization(GameTestHelper ctx) {
+        Slime slime = EntityType.SLIME.create(ctx.getLevel());
+        ctx.assertTrue(slime != null, "slime was not created");
+        slime.setSize(0, true);
+        EventHooks.finalizeMobSpawn(slime, ctx.getLevel(), ctx.getLevel().getCurrentDifficultyAt(ctx.absolutePos(BlockPos.ZERO)), MobSpawnType.NATURAL, null);
+        ctx.assertTrue(slime.getSize() > 0, "finalizeSpawn did not set the slime size");
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void toolStateTrackerOnlyReportsChanges(GameTestHelper ctx) {
         UUID id = UUID.randomUUID();
-        ctx.assertFalse(InfinityDrillStateTracker.isActive(id), "new id should be inactive");
-        ctx.assertTrue(InfinityDrillStateTracker.setDrilling(id, true), "false -> true should change");
-        ctx.assertFalse(InfinityDrillStateTracker.setDrilling(id, true), "true -> true should not change");
-        ctx.assertTrue(InfinityDrillStateTracker.isActive(id), "id should be active");
-        ctx.assertTrue(InfinityDrillStateTracker.setDrilling(id, false), "true -> false should change");
-        ctx.assertFalse(InfinityDrillStateTracker.setDrilling(id, false), "false -> false should not change");
-        ctx.assertFalse(InfinityDrillStateTracker.isActive(id), "id should be inactive");
+        ctx.assertFalse(InfinityToolStateTracker.isActive(id), "new id should be inactive");
+        ctx.assertTrue(InfinityToolStateTracker.setAction(id, InfinityToolAction.DRILL), "none -> drill should change");
+        ctx.assertFalse(InfinityToolStateTracker.setAction(id, InfinityToolAction.DRILL), "drill -> drill should not change");
+        ctx.assertTrue(InfinityToolStateTracker.getAction(id) == InfinityToolAction.DRILL, "id should be drilling");
+        ctx.assertTrue(InfinityToolStateTracker.setAction(id, InfinityToolAction.SAW), "drill -> saw should change");
+        ctx.assertTrue(InfinityToolStateTracker.getAction(id) == InfinityToolAction.SAW, "id should be sawing");
+        ctx.assertTrue(InfinityToolStateTracker.setAction(id, InfinityToolAction.HAMMER), "saw -> hammer should change");
+        ctx.assertTrue(InfinityToolStateTracker.setAction(id, InfinityToolAction.NONE), "hammer -> none should change");
+        ctx.assertFalse(InfinityToolStateTracker.setAction(id, InfinityToolAction.NONE), "none -> none should not change");
+        ctx.assertFalse(InfinityToolStateTracker.isActive(id), "id should be inactive");
         ctx.succeed();
     }
 

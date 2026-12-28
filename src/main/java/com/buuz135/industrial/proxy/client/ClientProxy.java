@@ -147,8 +147,24 @@ public class ClientProxy extends CommonProxy {
 
         NeoForge.EVENT_BUS.register(new IFClientEvents());
         NeoForge.EVENT_BUS.register(com.buuz135.industrial.proxy.client.event.OneThreeFiveClientHandler.class);
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> InfinityDrillClientState.reset());
-        InfinityToolPose.register(ModuleTool.INFINITY_DRILL.get(), new InfinityToolPose.PoseConfig(15.0F, 0.03F, 6.0F, 8.0F));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> InfinityToolClientState.reset());
+        InfinityToolPose.register(ModuleTool.INFINITY_DRILL.get(), new InfinityToolPose.PoseConfig(
+                com.buuz135.industrial.item.infinity.InfinityToolAction.DRILL,
+                new InfinityToolPose.ArmPose(-net.minecraft.util.Mth.HALF_PI, -0.1F, 0.0F), null, false, false,
+                new InfinityToolPose.Motion(InfinityToolPose.LocalAxis.X, 15.0F, 6.0F, InfinityToolPose.LocalAxis.X, 0.03F, 8.0F, 0.0F, -0.09375F, -0.0625F)));
+        InfinityToolPose.register(ModuleTool.INFINITY_SAW.get(), new InfinityToolPose.PoseConfig(
+                com.buuz135.industrial.item.infinity.InfinityToolAction.SAW,
+                new InfinityToolPose.ArmPose(-0.85F, -0.18F, 0.08F), null, false, false,
+                new InfinityToolPose.Motion(InfinityToolPose.LocalAxis.Y, 6.0F, 4.0F, InfinityToolPose.LocalAxis.X, 0.05F, 9.0F, 0.0F, 0.0F, 0.0F)));
+        InfinityToolPose.register(ModuleTool.INFINITY_HAMMER.get(), new InfinityToolPose.PoseConfig(
+                com.buuz135.industrial.item.infinity.InfinityToolAction.HAMMER,
+                new InfinityToolPose.ArmPose(-0.7F, 0.25F, -0.05F), null, false, true,
+                new InfinityToolPose.Motion(InfinityToolPose.LocalAxis.X, 10.0F, 5.0F, InfinityToolPose.LocalAxis.Y, 0.04F, 5.0F, 0.0F, 0.0F, 0.0F)));
+        InfinityToolPose.register(ModuleTool.INFINITY_LAUNCHER.get(), new InfinityToolPose.PoseConfig(
+                com.buuz135.industrial.item.infinity.InfinityToolAction.NONE,
+                new InfinityToolPose.ArmPose(-net.minecraft.util.Mth.HALF_PI, -0.05F, 0.0F),
+                new InfinityToolPose.ArmPose(-1.4F, -0.35F, 0.0F), true, false,
+                new InfinityToolPose.Motion(InfinityToolPose.LocalAxis.X, 0.0F, 0.0F, InfinityToolPose.LocalAxis.X, 0.008F, 4.0F, 0.07F, 0.0F, 0.0F)));
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
             if (entityRenderer instanceof PlayerRenderer playerRenderer) {
                 registrationHelper.register(new ContributorsCatEarsRender(playerRenderer));

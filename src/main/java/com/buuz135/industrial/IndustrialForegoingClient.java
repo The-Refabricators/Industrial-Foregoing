@@ -1,7 +1,8 @@
 package com.buuz135.industrial;
 
+import com.buuz135.industrial.item.infinity.InfinityToolAction;
 import com.buuz135.industrial.module.ModuleTool;
-import com.buuz135.industrial.proxy.client.InfinityDrillClientState;
+import com.buuz135.industrial.proxy.client.InfinityToolClientState;
 import com.buuz135.industrial.proxy.client.IndustrialForegoingModels;
 import com.buuz135.industrial.proxy.client.render.InfinityToolPose;
 import net.fabricmc.api.ClientModInitializer;
@@ -11,56 +12,109 @@ import net.minecraft.client.CameraType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class IndustrialForegoingClient implements ClientModInitializer {
+
+    private static final Item[] SMOKE_TOOLS = {
+            ModuleTool.INFINITY_DRILL.get(),
+            ModuleTool.INFINITY_SAW.get(),
+            ModuleTool.INFINITY_HAMMER.get(),
+            ModuleTool.INFINITY_LAUNCHER.get()
+    };
+    private static final String[] SMOKE_TOOL_NAMES = {"drill", "saw", "hammer", "launcher"};
+    private static final InfinityToolAction[] SMOKE_TOOL_ACTIONS = {
+            InfinityToolAction.DRILL,
+            InfinityToolAction.SAW,
+            InfinityToolAction.HAMMER,
+            InfinityToolAction.NONE
+    };
+
     @Override
     public void onInitializeClient() {
         ModelLoadingPlugin.register(new IndustrialForegoingModels());
         if (Boolean.getBoolean("industrialforegoing.smoke.openGui")) {
             registerSmokeGuiOpener();
-        } else if (System.getProperty("industrialforegoing.smoke.drillHold") != null) {
-            registerDrillHoldSmoke(System.getProperty("industrialforegoing.smoke.drillHold"));
+        } else if (System.getProperty("industrialforegoing.smoke.toolHold") != null) {
+            registerToolHoldSmoke(System.getProperty("industrialforegoing.smoke.toolHold"));
         }
     }
 
     /** Development smoke-test hook: opens the nearest machine menu once the player has joined a world. */
     private static void registerSmokeGuiOpener() {
-        boolean drillSmoke = Boolean.getBoolean("industrialforegoing.smoke.drill");
+        boolean toolPoseSmoke = Boolean.getBoolean("industrialforegoing.smoke.toolPose");
         int[] state = {0};
         int[] waitTicks = {0};
         int[] optionalCheckTicks = {0};
-        int[] drillPhaseStart = {0};
+        int[] phaseStart = {0};
+        int[] toolIndex = {0};
         long[] poseBase = {0};
         long[] animBase = {0};
-        boolean[] poseIdle = {false};
-        boolean[] idleStable = {false};
+        boolean[] idleResults = new boolean[SMOKE_TOOLS.length];
+        boolean[] activeResults = new boolean[SMOKE_TOOLS.length];
         ItemStack[] savedItem = {ItemStack.EMPTY};
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (state[0] == 3 || client.player == null || client.level == null) return;
             if (state[0] == 10) {
-                if (client.player.tickCount - drillPhaseStart[0] < 10) return;
+                if (client.player.tickCount - phaseStart[0] < 10) return;
                 long poses = InfinityToolPose.poseApplicationCount();
                 long animations = InfinityToolPose.itemAnimationCount();
-                poseIdle[0] = poses > poseBase[0];
-                idleStable[0] = animations == animBase[0];
+                int index = toolIndex[0];
+                boolean usingOnly = index == 3;
+                boolean idlePoseOk = usingOnly ? poses == poseBase[0] : poses > poseBase[0];
+                boolean idleStable = animations == animBase[0];
+                idleResults[index] = idlePoseOk && idleStable;
                 poseBase[0] = poses;
                 animBase[0] = animations;
-                InfinityDrillClientState.setSmokeForceDrilling(true);
-                drillPhaseStart[0] = client.player.tickCount;
+                if (usingOnly) {
+                    client.player.startUsingItem(InteractionHand.MAIN_HAND);
+                } else {
+                    InfinityToolClientState.setSmokeForceAction(SMOKE_TOOL_ACTIONS[index]);
+                }
+                phaseStart[0] = client.player.tickCount;
                 state[0] = 11;
                 return;
             }
             if (state[0] == 11) {
-                if (client.player.tickCount - drillPhaseStart[0] < 10) return;
+                if (client.player.tickCount - phaseStart[0] < 10) return;
+                int index = toolIndex[0];
                 boolean poseActive = InfinityToolPose.poseApplicationCount() > poseBase[0];
                 boolean animated = InfinityToolPose.itemAnimationCount() > animBase[0];
+                activeResults[index] = poseActive && animated;
+                if (index == 3) {
+                    client.player.stopUsingItem();
+                } else {
+                    InfinityToolClientState.setSmokeForceAction(InfinityToolAction.NONE);
+                }
+                if (index + 1 < SMOKE_TOOLS.length) {
+                    toolIndex[0] = index + 1;
+                    client.player.getInventory().setItem(client.player.getInventory().selected, new ItemStack(SMOKE_TOOLS[index + 1]));
+                    poseBase[0] = InfinityToolPose.poseApplicationCount();
+                    animBase[0] = InfinityToolPose.itemAnimationCount();
+                    phaseStart[0] = client.player.tickCount;
+                    state[0] = 10;
+                    return;
+                }
+                boolean idleStable = true;
+                boolean poseOk = true;
+                boolean animationOk = true;
+                for (int i = 0; i < SMOKE_TOOLS.length; i++) {
+                    idleStable &= idleResults[i];
+                    poseOk &= activeResults[i] && (i == 3 || idleResults[i]);
+                    animationOk &= activeResults[i];
+                }
                 boolean thirdPerson = client.options.getCameraType() == CameraType.THIRD_PERSON_BACK;
-                IndustrialForegoing.LOGGER.info("Smoke drill render check: pose={} animation={} idleStable={} thirdPerson={}",
-                        poseIdle[0] && poseActive, animated, idleStable[0], thirdPerson);
-                InfinityDrillClientState.setSmokeForceDrilling(false);
+                StringBuilder tools = new StringBuilder();
+                for (int i = 0; i < SMOKE_TOOLS.length; i++) {
+                    if (i > 0) tools.append(',');
+                    tools.append(SMOKE_TOOL_NAMES[i]).append('=').append(activeResults[i] && idleResults[i]);
+                }
+                IndustrialForegoing.LOGGER.info("Smoke tool render check: pose={} animation={} idleStable={} thirdPerson={} tools={}",
+                        poseOk, animationOk, idleStable, thirdPerson, tools);
+                InfinityToolClientState.setSmokeForceAction(InfinityToolAction.NONE);
                 client.options.setCameraType(CameraType.FIRST_PERSON);
                 client.player.getInventory().setItem(client.player.getInventory().selected, savedItem[0]);
                 state[0] = 12;
@@ -86,13 +140,14 @@ public class IndustrialForegoingClient implements ClientModInitializer {
                 }
                 return;
             }
-            if (state[0] == 0 && client.player.tickCount >= 40 && drillSmoke) {
+            if (state[0] == 0 && client.player.tickCount >= 40 && toolPoseSmoke) {
                 savedItem[0] = client.player.getMainHandItem().copy();
-                client.player.getInventory().setItem(client.player.getInventory().selected, new ItemStack(ModuleTool.INFINITY_DRILL.get()));
+                client.player.getInventory().setItem(client.player.getInventory().selected, new ItemStack(SMOKE_TOOLS[0]));
                 client.options.setCameraType(CameraType.THIRD_PERSON_BACK);
                 poseBase[0] = InfinityToolPose.poseApplicationCount();
                 animBase[0] = InfinityToolPose.itemAnimationCount();
-                drillPhaseStart[0] = client.player.tickCount;
+                phaseStart[0] = client.player.tickCount;
+                toolIndex[0] = 0;
                 state[0] = 10;
                 return;
             }
@@ -118,16 +173,36 @@ public class IndustrialForegoingClient implements ClientModInitializer {
         });
     }
 
-    private static void registerDrillHoldSmoke(String mode) {
-        boolean active = "active".equals(mode);
-        boolean[] started = {false};
+    private static void registerToolHoldSmoke(String spec) {
+        String[] parts = spec.split(":", 2);
+        String toolName = parts[0];
+        boolean active = parts.length > 1 && "active".equals(parts[1]);
+        int index = -1;
+        for (int i = 0; i < SMOKE_TOOL_NAMES.length; i++) {
+            if (SMOKE_TOOL_NAMES[i].equals(toolName)) index = i;
+        }
+        if (index < 0) return;
+        int selected = index;
+        int[] phase = {0};
+        int[] phaseStart = {0};
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (started[0] || client.player == null || client.level == null || client.player.tickCount < 40) return;
-            started[0] = true;
-            client.player.getInventory().setItem(client.player.getInventory().selected, new ItemStack(ModuleTool.INFINITY_DRILL.get()));
-            client.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-            InfinityDrillClientState.setSmokeForceDrilling(active);
+            if (client.player == null || client.level == null || client.player.tickCount < 40) return;
+            if (phase[0] == 0) {
+                phase[0] = 1;
+                phaseStart[0] = client.player.tickCount;
+                client.player.getInventory().setItem(client.player.getInventory().selected, new ItemStack(SMOKE_TOOLS[selected]));
+                client.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                return;
+            }
+            if (phase[0] == 1 && client.player.tickCount - phaseStart[0] >= 5) {
+                phase[0] = 2;
+                if (selected != 3) {
+                    InfinityToolClientState.setSmokeForceAction(active ? SMOKE_TOOL_ACTIONS[selected] : InfinityToolAction.NONE);
+                }
+            }
+            if (phase[0] == 2 && selected == 3 && active && !client.player.isUsingItem()) {
+                client.player.startUsingItem(InteractionHand.MAIN_HAND);
+            }
         });
     }
-
 }

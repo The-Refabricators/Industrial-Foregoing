@@ -21,5 +21,6 @@ public final class EventHooks {
     }
 
     public static void finalizeMobSpawn(Mob mob, ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
+        mob.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }
 }
