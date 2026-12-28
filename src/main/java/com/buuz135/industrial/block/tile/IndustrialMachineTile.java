@@ -26,8 +26,6 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
 
 import com.buuz135.industrial.api.IMachineSettings;
-import com.buuz135.industrial.config.ClientConfig;
-import com.buuz135.industrial.gui.component.DonationGuiAddon;
 import com.buuz135.industrial.item.addon.ProcessingAddonItem;
 import com.buuz135.industrial.item.addon.RangeAddonItem;
 import com.buuz135.industrial.proxy.client.IndustrialAssetProvider;
@@ -278,7 +276,6 @@ public abstract class IndustrialMachineTile<T extends IndustrialMachineTile<T>> 
     @Environment(EnvType.CLIENT)
     public static class ClientInit {
         public static void init(IndustrialMachineTile tile) {
-        if (ClientConfig.DONATION_LINK_ENABLED) tile.addGuiAddonFactory(() -> new DonationGuiAddon(-22, 4));
         }
     }
 }

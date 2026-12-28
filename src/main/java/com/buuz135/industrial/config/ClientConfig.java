@@ -29,6 +29,6 @@ import net.neoforged.fml.config.ModConfig;
 @ConfigFile(value = "client-config", type = ModConfig.Type.CLIENT)
 public class ClientConfig {
 
-    @ConfigVal(comment = "Enables a donation button in the machines")
-    public static boolean DONATION_LINK_ENABLED = true;
+    @ConfigVal(comment = "Deprecated: the machine GUI donation button was removed")
+    public static boolean DONATION_LINK_ENABLED = false;
 }

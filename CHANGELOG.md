@@ -11,4 +11,5 @@
 - Fixed fluid and entity localization across all bundled locales, and bridged NeoForge `FluidType` attributes to Fabric so Jade shows fluid names such as `Latex` instead of raw translation keys
 - Fixed the Mob Crusher placement crash on production (intermediary-mapped) clients by calling `Mob.dropCustomDeathLoot` directly and making `ObfuscationReflectionHelper` mapping-aware
 - Completed EMI support with Machine Outputs recipes, brewing/anvil/laser drill catalysts, mycelial generator workstations, ghost-slot drag and drop for conveyors/transporters, and component-aware tool/addon comparisons
+- Removed the donation button from machine GUIs
 - Documented port differences and known limitations in `DIFFERENCES.md`

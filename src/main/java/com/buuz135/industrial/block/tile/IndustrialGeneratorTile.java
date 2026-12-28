@@ -27,8 +27,6 @@ import net.fabricmc.api.EnvType;
 
 
 import com.buuz135.industrial.capability.tile.BigEnergyHandler;
-import com.buuz135.industrial.config.ClientConfig;
-import com.buuz135.industrial.gui.component.DonationGuiAddon;
 import com.hrznstudio.titanium.block.BasicTileBlock;
 import com.hrznstudio.titanium.block.tile.GeneratorTile;
 import com.hrznstudio.titanium.component.energy.EnergyStorageComponent;
@@ -79,7 +77,6 @@ public abstract class IndustrialGeneratorTile<T extends IndustrialGeneratorTile<
     @Environment(EnvType.CLIENT)
     public static class ClientInit {
         public static void init(IndustrialGeneratorTile tile) {
-        if (ClientConfig.DONATION_LINK_ENABLED) tile.addGuiAddonFactory(() -> new DonationGuiAddon(-22, 4));
         }
     }
 }

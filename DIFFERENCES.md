@@ -142,6 +142,8 @@ never causes classloading errors:
   category, brewing/anvil/laser drill catalysts, all mycelial generator workstations, ghost-slot drag
   and drop for conveyor/transporter filters, and component-aware comparisons for Infinity tools and
   addons.
+- **Machine GUIs** — the Patreon/GitHub Sponsors donation button that upstream adds to every machine
+  and generator GUI has been removed.
 - Upstream plugin classes that were already commented out (Astral Sorcery, Farmer's Delight,
   Immersive Engineering, the Industrial Foregoing resource plugin, etc.) remain disabled exactly as
   upstream.
