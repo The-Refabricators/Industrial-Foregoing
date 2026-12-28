@@ -31,15 +31,15 @@ public class LogicalSidedProvider<T> {
         LogicalSidedProvider.server = server;
     }
 
+    private final Function<Supplier<Minecraft>, T> clientSide;
+    private final Function<Supplier<MinecraftServer>, T> serverSide;
+
     private LogicalSidedProvider(Function<Supplier<Minecraft>, T> clientSide, Function<Supplier<MinecraftServer>, T> serverSide) {
         this.clientSide = clientSide;
         this.serverSide = serverSide;
     }
 
-    private final Function<Supplier<Minecraft>, T> clientSide;
-    private final Function<Supplier<MinecraftServer>, T> serverSide;
-
     public T get(final LogicalSide side) {
-        return side == LogicalSide.CLIENT ? clientSide.apply(client) : serverSide.apply(server);
+        return side == LogicalSide.CLIENT ? this.clientSide.apply(client) : this.serverSide.apply(server);
     }
 }

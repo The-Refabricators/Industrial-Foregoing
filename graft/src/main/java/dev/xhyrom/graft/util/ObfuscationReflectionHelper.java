@@ -4,6 +4,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.MappingResolver;
 
 import java.lang.reflect.Method;
+import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -69,11 +70,7 @@ public final class ObfuscationReflectionHelper {
     }
 
     private static boolean sameParameters(Class<?>[] first, Class<?>[] second) {
-        if (first.length != second.length) return false;
-        for (int i = 0; i < first.length; i++) {
-            if (first[i] != second[i]) return false;
-        }
-        return true;
+        return Arrays.equals(first, second);
     }
 
     private static RuntimeException failure(Class<?> clazz, String name) {

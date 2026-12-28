@@ -2,6 +2,7 @@ package dev.xhyrom.graft.registry;
 
 import dev.xhyrom.graft.fluid.BaseFlowingFluid;
 import dev.xhyrom.graft.fluid.FluidType;
+import dev.xhyrom.graft.fluid.SoundActions;
 import dev.xhyrom.graft.fluid.crafting.CompoundFluidIngredient;
 import dev.xhyrom.graft.fluid.crafting.DataComponentFluidIngredient;
 import dev.xhyrom.graft.fluid.crafting.DifferenceFluidIngredient;
@@ -11,8 +12,6 @@ import dev.xhyrom.graft.fluid.crafting.FluidIngredientType;
 import dev.xhyrom.graft.fluid.crafting.IntersectionFluidIngredient;
 import dev.xhyrom.graft.fluid.crafting.SingleFluidIngredient;
 import dev.xhyrom.graft.fluid.crafting.TagFluidIngredient;
-import dev.xhyrom.graft.registry.DeferredHolder;
-import dev.xhyrom.graft.registry.NeoForgeRegistries;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
@@ -26,7 +25,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
-import dev.xhyrom.graft.fluid.SoundActions;
 
 /** The content that NeoForge itself registers, as far as it is needed here. */
 public final class NeoForgeMod {

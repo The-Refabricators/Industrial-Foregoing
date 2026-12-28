@@ -31,7 +31,9 @@ public class DeferredRegister<T> {
     }
 
     public <I extends T> DeferredHolder<T, I> register(String name, Supplier<? extends I> supplier) {
-        if (this.registered) throw new IllegalStateException("Cannot register " + name + ", " + this.registryKey.location() + " of " + this.namespace + " is already done");
+        if (this.registered) {
+            throw new IllegalStateException("Cannot register " + name + ", " + this.registryKey.location() + " of " + this.namespace + " is already done");
+        }
         DeferredHolder<T, I> holder = DeferredHolder.create(this.registryKey, ResourceLocation.fromNamespaceAndPath(this.namespace, name));
         if (this.entries.putIfAbsent(holder, supplier) != null) {
             throw new IllegalArgumentException("Duplicate registration " + name);
@@ -40,8 +42,13 @@ public class DeferredRegister<T> {
     }
 
     public void register(IEventBus bus) {
-        ModContainer owner = ModList.get().getContainers().stream().filter(container -> container.getEventBus() == bus).findFirst().orElseThrow();
-        owner.addRegister(this);
+        for (ModContainer container : ModList.get().getContainers()) {
+            if (container.getEventBus() == bus) {
+                container.addRegister(this);
+                return;
+            }
+        }
+        throw new java.util.NoSuchElementException("No mod owns the given event bus");
     }
 
     public ResourceKey<? extends Registry<T>> getRegistryKey() {
@@ -56,6 +63,8 @@ public class DeferredRegister<T> {
     public void registerAll() {
         this.registered = true;
         Registry<T> registry = (Registry<T>) BuiltInRegistries.REGISTRY.get(this.registryKey.location());
-        this.entries.forEach((holder, supplier) -> Registry.register(registry, holder.getId(), supplier.get()));
+        for (Map.Entry<DeferredHolder<T, ? extends T>, Supplier<? extends T>> entry : this.entries.entrySet()) {
+            Registry.register(registry, entry.getKey().getId(), entry.getValue().get());
+        }
     }
 }

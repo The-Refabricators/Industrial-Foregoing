@@ -61,16 +61,12 @@ public class DataComponentUtil {
      * </pre>
      */
     public static void logDataComponentSaveError(DataComponentHolder componentHolder, Exception original, @Nullable Tag tag) {
-        StringBuilder cause = new StringBuilder("Error saving [" + componentHolder + "]. Original cause: " + original);
-
-        cause.append("\nWith components:\n{");
-        componentHolder.getComponents().forEach((component) -> {
-            cause.append("\n\t").append(component);
-        });
+        StringBuilder cause = new StringBuilder("Error saving [").append(componentHolder)
+                .append("]. Original cause: ").append(original)
+                .append("\nWith components:\n{");
+        componentHolder.getComponents().forEach(component -> cause.append("\n\t").append(component));
         cause.append("\n}");
-        if (tag != null) {
-            cause.append("\nWith tag: ").append(tag);
-        }
+        if (tag != null) cause.append("\nWith tag: ").append(tag);
         Util.logAndPauseIfInIde(cause.toString());
     }
 }
