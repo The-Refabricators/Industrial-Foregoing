@@ -148,6 +148,7 @@ public class ClientProxy extends CommonProxy {
         NeoForge.EVENT_BUS.register(new IFClientEvents());
         NeoForge.EVENT_BUS.register(com.buuz135.industrial.proxy.client.event.OneThreeFiveClientHandler.class);
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> InfinityDrillClientState.reset());
+        InfinityToolPose.register(ModuleTool.INFINITY_DRILL.get(), new InfinityToolPose.PoseConfig(15.0F, 0.03F, 6.0F, 8.0F));
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
             if (entityRenderer instanceof PlayerRenderer playerRenderer) {
                 registrationHelper.register(new ContributorsCatEarsRender(playerRenderer));

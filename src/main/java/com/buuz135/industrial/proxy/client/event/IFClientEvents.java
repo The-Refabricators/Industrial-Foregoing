@@ -29,12 +29,10 @@ import com.buuz135.industrial.proxy.client.InfinityDrillClientState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
-import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -44,7 +42,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import dev.xhyrom.graft.event.SubscribeEvent;
 import dev.xhyrom.graft.client.event.ClientTickEvent;
 import dev.xhyrom.graft.client.event.RenderHighlightEvent;
-import dev.xhyrom.graft.client.event.RenderPlayerEvent;
 import org.apache.commons.lang3.tuple.Pair;
 
 public class IFClientEvents {
@@ -83,16 +80,4 @@ public class IFClientEvents {
         InfinityDrillClientState.tick();
     }
 
-    @SubscribeEvent
-    public void onRenderPre(RenderPlayerEvent.Pre event) {
-        // todo: test if rewards are rendering.
-        //event.getRenderer().addLayer(new ContributorsCatEarsRender(event.getRenderer()));
-        if (Minecraft.getInstance().player == null) return;
-        if (event.getEntity().getUUID().equals(Minecraft.getInstance().player.getUUID()) && Minecraft.getInstance().options.getCameraType() == CameraType.FIRST_PERSON)
-            return;
-        if (event.getEntity().getItemInHand(InteractionHand.MAIN_HAND).getItem().equals(ModuleTool.INFINITY_DRILL))
-            event.getEntity().startUsingItem(InteractionHand.MAIN_HAND);
-        else if (event.getEntity().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(ModuleTool.INFINITY_DRILL))
-            event.getEntity().startUsingItem(InteractionHand.OFF_HAND);
-    }
 }

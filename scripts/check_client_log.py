@@ -54,6 +54,8 @@ def main():
         errors.append("base client model check missing/failed (standalone models or upgrade models not baked)")
     if not re.search(r"Smoke base localization check: fluidNamesOk=true entityNameOk=true latex=Latex", log):
         errors.append("fluid/entity translations missing (Jade fluid names would show raw translation keys)")
+    if not re.search(r"Smoke drill math check: ok=true", log):
+        errors.append("drill pose/animation math check missing/failed")
     check_pattern("emi", r"Smoke optional check: EMI industrialforegoing recipes=[1-9]\d* fluidUnitsOk=true tankUnitsOk=true fluidStacks=[1-9]\d* categories=[1-9]\d* machineOutputs=7", "EMI recipes, fluid droplet units or machine output category missing")
     check_pattern("jei", r"Smoke optional check: JEI industrialforegoing recipes=([1-9]\d*)", "no industrialforegoing JEI recipes")
     check_pattern("patchouli", r"Smoke optional check: Patchouli page=true book=true ok=true", "dissolution page type or book failed to load")

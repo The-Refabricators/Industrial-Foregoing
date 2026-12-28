@@ -1,7 +1,15 @@
 package com.buuz135.industrial.proxy.client.smoke;
 
 import com.buuz135.industrial.IndustrialForegoing;
+import com.buuz135.industrial.module.ModuleTool;
+import com.buuz135.industrial.proxy.client.InfinityDrillClientState;
+import com.buuz135.industrial.proxy.client.render.InfinityToolPose;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
  * Development smoke-test hook: logs whether optional integrations are active in the running client.
@@ -28,6 +36,33 @@ public final class SmokeOptionalChecks {
             IndustrialForegoing.LOGGER.info("Smoke client check failed: {}", t.toString());
         }
         runLocalizationCheck();
+        runDrillCheck();
+    }
+
+    private static void runDrillCheck() {
+        try {
+            boolean poseOk = Mth.abs(InfinityToolPose.posePitch(0.0F) - (-Mth.HALF_PI)) < 1.0E-4F
+                    && Mth.abs(InfinityToolPose.poseYaw(0.0F, HumanoidArm.RIGHT) - (-0.1F)) < 1.0E-4F
+                    && Mth.abs(InfinityToolPose.poseYaw(0.0F, HumanoidArm.LEFT) - 0.1F) < 1.0E-4F;
+            InfinityToolPose.PoseConfig cfg = new InfinityToolPose.PoseConfig(15.0F, 0.03F, 6.0F, 8.0F);
+            float spin = InfinityToolPose.spinDegrees(0.05F, cfg);
+            float vibration = InfinityToolPose.vibrationOffset(0.05F, cfg);
+            boolean animationOk = spin != 0.0F && Math.abs(spin) <= 15.0F && Math.abs(vibration) <= 0.03F;
+            boolean contextOk = !InfinityToolPose.isThirdPerson(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
+                    && !InfinityToolPose.isThirdPerson(ItemDisplayContext.GUI)
+                    && InfinityToolPose.isThirdPerson(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
+                    && InfinityToolPose.isThirdPerson(ItemDisplayContext.THIRD_PERSON_LEFT_HAND);
+            boolean toolOk = InfinityToolPose.isAnimatedTool(new ItemStack(ModuleTool.INFINITY_DRILL.get()))
+                    && !InfinityToolPose.isAnimatedTool(new ItemStack(Items.STONE));
+            boolean stateOk = InfinityDrillClientState.shouldDrill(true, true)
+                    && !InfinityDrillClientState.shouldDrill(true, false)
+                    && !InfinityDrillClientState.shouldDrill(false, true);
+            boolean ok = poseOk && animationOk && contextOk && toolOk && stateOk;
+            IndustrialForegoing.LOGGER.info("Smoke drill math check: ok={} poseOk={} animationOk={} contextOk={} toolOk={} stateOk={}",
+                    ok, poseOk, animationOk, contextOk, toolOk, stateOk);
+        } catch (Throwable t) {
+            IndustrialForegoing.LOGGER.info("Smoke drill math check failed: {}", t.toString());
+        }
     }
 
     private static void runLocalizationCheck() {

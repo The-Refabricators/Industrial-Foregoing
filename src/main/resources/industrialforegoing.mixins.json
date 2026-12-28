@@ -7,5 +7,9 @@
     "FungusBlockMixin",
     "HugeFungusFeatureMixin",
     "IBushBlockMixin"
+  ],
+  "client": [
+    "client.LivingEntityRendererMixin",
+    "client.ItemRendererMixin"
   ]
 }
