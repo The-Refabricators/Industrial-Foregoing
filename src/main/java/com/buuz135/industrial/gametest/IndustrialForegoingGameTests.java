@@ -10,12 +10,16 @@ import com.buuz135.industrial.module.ModuleAgricultureHusbandry;
 import com.buuz135.industrial.module.ModuleCore;
 import com.buuz135.industrial.module.ModuleTool;
 import com.buuz135.industrial.utils.IFAttachments;
+import dev.xhyrom.neoport.neoforge.items.ItemStackHandler;
+import dev.xhyrom.neoport.transfer.ItemBridge;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,6 +35,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
 import team.reborn.energy.api.EnergyStorage;
 
+import java.lang.management.ManagementFactory;
 import java.util.Optional;
 
 public class IndustrialForegoingGameTests implements FabricGameTest {
@@ -222,6 +227,186 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
         }
         FTBChunksGameTestHelper.run(ctx);
         ctx.succeed();
+    }
+
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void itemBridgeTransactions(GameTestHelper ctx) {
+        ItemStackHandler handler = new ItemStackHandler(2);
+        SlottedStorage<ItemVariant> storage = ItemBridge.toStorage(handler);
+        SingleSlotStorage<ItemVariant> slot = storage.getSlot(0);
+        ItemVariant stone = ItemVariant.of(Items.STONE);
+
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = slot.insert(stone, 10, tx);
+            ctx.assertTrue(moved == 10, "Simulated insert should accept 10, got " + moved);
+        }
+        ctx.assertTrue(handler.getStackInSlot(0).isEmpty(), "Aborted insert changed the handler");
+
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = slot.insert(stone, 30, tx);
+            ctx.assertTrue(moved == 30, "Committed insert should accept 30, got " + moved);
+            tx.commit();
+        }
+        ctx.assertTrue(handler.getStackInSlot(0).getCount() == 30, "Committed insert did not reach the handler");
+
+        try (Transaction outer = Transaction.openOuter()) {
+            try (Transaction nested = Transaction.openNested(outer)) {
+                long moved = slot.insert(stone, 50, nested);
+                ctx.assertTrue(moved == 34, "Nested insert should accept 34, got " + moved);
+                nested.commit();
+            }
+            ctx.assertTrue(slot.getAmount() == 64, "Pending nested insert not visible in outer transaction: " + slot.getAmount());
+        }
+        ctx.assertTrue(handler.getStackInSlot(0).getCount() == 30, "Aborted outer transaction kept the nested insert: " + handler.getStackInSlot(0).getCount());
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void itemBridgeSharedPendingAcrossWrappers(GameTestHelper ctx) {
+        ItemStackHandler handler = new ItemStackHandler(2);
+        SlottedStorage<ItemVariant> first = ItemBridge.toStorage(handler);
+        SlottedStorage<ItemVariant> second = ItemBridge.toStorage(handler);
+        ItemVariant stone = ItemVariant.of(Items.STONE);
+
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = first.getSlot(0).insert(stone, 10, tx);
+            ctx.assertTrue(moved == 10, "Insert should accept 10, got " + moved);
+            ctx.assertTrue(second.getSlot(0).getAmount() == 10, "Second wrapper did not see pending insert: " + second.getSlot(0).getAmount());
+        }
+        ctx.assertTrue(handler.getStackInSlot(0).isEmpty(), "Aborted shared insert changed the handler");
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void fluidBridgeTransactions(GameTestHelper ctx) {
+        ctx.setBlock(MACHINE_POS, ModuleCore.DISSOLUTION_CHAMBER.getBlock());
+        ServerLevel level = ctx.getLevel();
+        BlockPos abs = ctx.absolutePos(MACHINE_POS);
+        Direction side = findItemSide(level, abs);
+        ctx.assertTrue(side != null, "No side exposes capabilities");
+        IFluidHandler fluids = Capabilities.FluidHandler.BLOCK.getCapability(level, abs, side);
+        Storage<FluidVariant> storage = FluidStorage.SIDED.find(level, abs, side);
+        ctx.assertTrue(fluids != null && storage != null, "Fluid capability or storage missing");
+        Fluid pinkSlime = ModuleCore.PINK_SLIME.getSourceFluid().get();
+        FluidVariant variant = FluidVariant.of(pinkSlime);
+
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = storage.insert(variant, 300L * 81L, tx);
+            ctx.assertTrue(moved == 300L * 81L, "Aborted fluid insert should accept 300 mB, got " + moved);
+        }
+        ctx.assertTrue(fluidAmount(fluids, pinkSlime) == 0, "Aborted fluid insert changed the tank");
+
+        try (Transaction outer = Transaction.openOuter()) {
+            try (Transaction nested = Transaction.openNested(outer)) {
+                long moved = storage.insert(variant, 50L * 81L, nested);
+                ctx.assertTrue(moved == 50L * 81L, "Nested fluid insert should accept 50 mB, got " + moved);
+                nested.commit();
+            }
+        }
+        ctx.assertTrue(fluidAmount(fluids, pinkSlime) == 0, "Aborted outer transaction kept the nested fluid insert");
+
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = storage.insert(variant, 100L * 81L, tx);
+            ctx.assertTrue(moved == 100L * 81L, "Committed fluid insert should accept 100 mB, got " + moved);
+            tx.commit();
+        }
+        ctx.assertTrue(fluidAmount(fluids, pinkSlime) == 100, "Committed fluid insert missing: " + fluidAmount(fluids, pinkSlime));
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void fluidBridgePartialDroplets(GameTestHelper ctx) {
+        ctx.setBlock(MACHINE_POS, ModuleCore.DISSOLUTION_CHAMBER.getBlock());
+        ServerLevel level = ctx.getLevel();
+        BlockPos abs = ctx.absolutePos(MACHINE_POS);
+        Direction side = findItemSide(level, abs);
+        ctx.assertTrue(side != null, "No side exposes capabilities");
+        IFluidHandler fluids = Capabilities.FluidHandler.BLOCK.getCapability(level, abs, side);
+        Storage<FluidVariant> storage = FluidStorage.SIDED.find(level, abs, side);
+        ctx.assertTrue(fluids != null && storage != null, "Fluid capability or storage missing");
+        Fluid pinkSlime = ModuleCore.PINK_SLIME.getSourceFluid().get();
+        FluidVariant variant = FluidVariant.of(pinkSlime);
+
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = storage.insert(variant, 100L, tx);
+            ctx.assertTrue(moved == 81L, "Partial droplet insert should move 81 droplets (1 mB), got " + moved);
+            tx.commit();
+        }
+        ctx.assertTrue(fluidAmount(fluids, pinkSlime) == 1, "Partial droplet insert should leave 1 mB, got " + fluidAmount(fluids, pinkSlime));
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void energyBridgeTransactions(GameTestHelper ctx) {
+        ctx.setBlock(MACHINE_POS, ModuleCore.DISSOLUTION_CHAMBER.getBlock());
+        ServerLevel level = ctx.getLevel();
+        BlockPos abs = ctx.absolutePos(MACHINE_POS);
+        DissolutionChamberTile tile = ctx.getBlockEntity(MACHINE_POS);
+        ctx.assertTrue(tile != null, "Dissolution chamber tile missing");
+        Direction side = findItemSide(level, abs);
+        ctx.assertTrue(side != null, "No side exposes capabilities");
+        EnergyStorage energy = EnergyStorage.SIDED.find(level, abs, side);
+        ctx.assertTrue(energy != null, "Fabric energy storage missing");
+
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = energy.insert(500, tx);
+            ctx.assertTrue(moved == 500, "Aborted energy insert should accept 500, got " + moved);
+        }
+        ctx.assertTrue(tile.getEnergyStorage().getEnergyStored() == 0, "Aborted energy insert changed the tile");
+
+        try (Transaction outer = Transaction.openOuter()) {
+            try (Transaction nested = Transaction.openNested(outer)) {
+                long moved = energy.insert(200, nested);
+                ctx.assertTrue(moved == 200, "Nested energy insert should accept 200, got " + moved);
+                nested.commit();
+            }
+        }
+        ctx.assertTrue(tile.getEnergyStorage().getEnergyStored() == 0, "Aborted outer transaction kept the nested energy insert");
+
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = energy.insert(300, tx);
+            ctx.assertTrue(moved == 300, "Committed energy insert should accept 300, got " + moved);
+            tx.commit();
+        }
+        ctx.assertTrue(tile.getEnergyStorage().getEnergyStored() == 300, "Committed energy insert missing: " + tile.getEnergyStorage().getEnergyStored());
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 1200)
+    public void capabilityLookupBenchmark(GameTestHelper ctx) {
+        ctx.setBlock(MACHINE_POS, ModuleCore.DISSOLUTION_CHAMBER.getBlock());
+        ServerLevel level = ctx.getLevel();
+        BlockPos abs = ctx.absolutePos(MACHINE_POS);
+        Direction side = findItemSide(level, abs);
+        ctx.assertTrue(side != null, "No side exposes capabilities");
+
+        benchmarkLookup("item-capability", () -> Capabilities.ItemHandler.BLOCK.getCapability(level, abs, side));
+        benchmarkLookup("item-storage", () -> ItemStorage.SIDED.find(level, abs, side));
+        benchmarkLookup("fluid-capability", () -> Capabilities.FluidHandler.BLOCK.getCapability(level, abs, side));
+        benchmarkLookup("fluid-storage", () -> FluidStorage.SIDED.find(level, abs, side));
+        benchmarkLookup("energy-capability", () -> Capabilities.EnergyStorage.BLOCK.getCapability(level, abs, side));
+        benchmarkLookup("energy-storage", () -> EnergyStorage.SIDED.find(level, abs, side));
+        ctx.succeed();
+    }
+
+    private static void benchmarkLookup(String name, Runnable lookup) {
+        for (int i = 0; i < 2000; i++) lookup.run();
+        com.sun.management.ThreadMXBean threads = ManagementFactory.getThreadMXBean() instanceof com.sun.management.ThreadMXBean mx ? mx : null;
+        long threadId = Thread.currentThread().threadId();
+        long totalNanos = 0;
+        long totalAllocated = 0;
+        int rounds = 5;
+        int iterations = 100_000;
+        for (int round = 0; round < rounds; round++) {
+            long allocatedBefore = threads == null ? 0 : threads.getThreadAllocatedBytes(threadId);
+            long start = System.nanoTime();
+            for (int i = 0; i < iterations; i++) lookup.run();
+            totalNanos += System.nanoTime() - start;
+            if (threads != null) totalAllocated += threads.getThreadAllocatedBytes(threadId) - allocatedBefore;
+        }
+        double ops = (double) rounds * iterations;
+        System.out.printf("Graft benchmark: %s lookup=%.1fns/op alloc=%.1fB/op%n", name, totalNanos / ops, totalAllocated / ops);
     }
 
     private static Direction findItemSide(ServerLevel level, BlockPos pos) {
