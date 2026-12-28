@@ -13,4 +13,5 @@
 - Completed EMI support with Machine Outputs recipes, brewing/anvil/laser drill catalysts, mycelial generator workstations, ghost-slot drag and drop for conveyors/transporters, and component-aware tool/addon comparisons
 - Removed the donation button from machine GUIs
 - Rewrote the bundled NeoPort compatibility shim as Graft (`graft/`, `dev.xhyrom.graft`, mod id `graft`), with shared weak wrapper caches and transactions for the transfer bridges, a rewritten event bus, trimmed tags, reusable soil mixin checks, direct unit tests and lookup benchmarks; credited Acula Corporation (original NeoPort) and NeoForge in the metadata and `graft/NOTICE`
+- Added a third-person/F5 hold pose and drilling animation for the Infinity Drill, with client/server drilling state sync for other players
 - Documented port differences and known limitations in `DIFFERENCES.md`
