@@ -10,11 +10,11 @@
 - **Loaders:** Fabric
 - **Minecraft versions:** 1.21.1
 - **Icon:** `.github/icon-512.png`
-- **Description:** copy `README.md` and replace the relative `.github/...` image paths with `https://raw.githubusercontent.com/xhyrom/industrial-foregoing-refabricated/HEAD/.github/...` URLs, or upload the gallery images separately
+- **Description:** copy `README.md` and replace the relative `.github/...` image paths with `https://raw.githubusercontent.com/The-Refabricators/industrial-foregoing-refabricated/HEAD/.github/...` URLs, or upload the gallery images separately
 - **Changelog:** `CHANGELOG.md` (top section for 1.21.1-3.6.40)
 - **Required dependencies:** `fabric-api`
 - **Optional dependencies:** `jei`, `emi`, `patchouli`, `trinkets`, `ftbchunks`
-- **Links:** GitHub `https://github.com/xhyrom/industrial-foregoing-refabricated`, issues `https://github.com/xhyrom/industrial-foregoing-refabricated/issues`, Ko-fi `https://ko-fi.com/xhyrom`
+- **Links:** GitHub `https://github.com/The-Refabricators/industrial-foregoing-refabricated`, issues `https://github.com/The-Refabricators/industrial-foregoing-refabricated/issues`, Ko-fi `https://ko-fi.com/xhyrom`
 
 ## Gallery upload order
 
