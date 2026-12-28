@@ -11,7 +11,7 @@
 - **Minecraft versions:** 1.21.1
 - **Icon:** `.github/icon-512.png`
 - **Description:** copy `README.md` and replace the relative `.github/...` image paths with `https://raw.githubusercontent.com/The-Refabricators/Industrial-Foregoing/HEAD/.github/...` URLs, or upload the gallery images separately
-- **Changelog:** `CHANGELOG.md` (top section for 1.21.1-3.6.40)
+- **Changelog:** `CHANGELOG.md` (top section for 1.21.1-3.6.40.0)
 - **Required dependencies:** `fabric-api`
 - **Optional dependencies:** `jei`, `emi`, `patchouli`, `trinkets`, `ftbchunks`
 - **Links:** GitHub `https://github.com/The-Refabricators/Industrial-Foregoing`, issues `https://github.com/The-Refabricators/Industrial-Foregoing/issues`, original author Patreon `https://www.patreon.com/buuz135`, refabricator Ko-fi `https://ko-fi.com/xhyrom`

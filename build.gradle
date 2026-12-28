@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.buuz135'
-version = "1.21.1-3.6.40+mc1.21.1"
+version = "1.21.1-3.6.40.0+mc1.21.1"
 base { archivesName = 'industrialforegoing-fabric' }
 
 repositories {
