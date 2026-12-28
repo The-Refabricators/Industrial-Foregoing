@@ -2,10 +2,12 @@ package dev.xhyrom.graft.capability;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.chunk.LevelChunk;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.IdentityHashMap;
@@ -86,8 +88,10 @@ public final class BlockCapability<T, C> {
 
     @Nullable
     public T getCapability(Level level, BlockPos pos, C context) {
-        if (!level.isLoaded(pos)) return null;
-        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (level.isOutsideBuildHeight(pos)) return null;
+        LevelChunk chunk = level.getChunkSource().getChunkNow(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
+        if (chunk == null) return null;
+        BlockEntity blockEntity = chunk.getBlockEntity(pos, LevelChunk.EntityCreationType.IMMEDIATE);
         if (blockEntity != null) {
             Providers<C, T> providers = this.providers.get(blockEntity.getType());
             if (providers != null) return providers.find(blockEntity, context);

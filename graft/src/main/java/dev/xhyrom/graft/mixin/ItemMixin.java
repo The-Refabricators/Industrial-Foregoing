@@ -1,7 +1,7 @@
 package dev.xhyrom.graft.mixin;
 
-import dev.xhyrom.graft.item.ItemAbility;
 import dev.xhyrom.graft.extension.IItemExtension;
+import dev.xhyrom.graft.item.ItemAbility;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
@@ -14,13 +14,11 @@ import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Item.class)
 public abstract class ItemMixin implements IItemExtension {
-
     private Item graft$self() {
         return (Item) (Object) this;
     }
 
-    // Concrete methods on Item keep these extension methods from conflicting with other mods that inject
-    // their own Item extension interface with default methods of the same signature.
+    // Concrete methods on Item keep these extension methods from conflicting with other mods' default methods.
     @Override
     public @Nullable String getCreatorModId(ItemStack itemStack) {
         return null;
@@ -38,7 +36,7 @@ public abstract class ItemMixin implements IItemExtension {
 
     @Override
     public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
-        return graft$self().getDefaultAttributeModifiers();
+        return this.graft$self().getDefaultAttributeModifiers();
     }
 
     @Override
@@ -52,7 +50,7 @@ public abstract class ItemMixin implements IItemExtension {
     }
 
     @Override
-    public boolean canPerformAction(ItemStack stack, ItemAbility itemAbility) {
+    public boolean canPerformAction(ItemStack stack, ItemAbility ability) {
         return false;
     }
 }

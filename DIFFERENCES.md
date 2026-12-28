@@ -19,6 +19,8 @@ the supported use case.
   the Energy API (`team.reborn.energy` 4.1.0, MIT) it uses. Their license files stay inside the bundled
   jars.
 - **Mappings:** Official Mojang mappings, matching upstream, with Fabric Loom 1.17.19. No Parchment.
+- **Legacy worlds:** A world saved by the earlier bundled NeoPort build loads normally; Minecraft logs one
+  `Missing data pack neoport` warning and drops that old pack reference on the next save.
 - **Config API classes:** Config annotations and definitions use the `net.neoforged.fml.config.ModConfig`
   and `net.neoforged.neoforge.common.ModConfigSpec` types supplied by the bundled Forge Config API Port
   jar. Those references are to Forge Config API Port's implementation of the config API, not to

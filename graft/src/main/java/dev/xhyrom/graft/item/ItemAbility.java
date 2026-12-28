@@ -6,50 +6,36 @@
 package dev.xhyrom.graft.item;
 
 import com.mojang.serialization.Codec;
+
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class ItemAbility {
-    private static final Map<String, ItemAbility> actions = new ConcurrentHashMap<>();
+    private static final Map<String, ItemAbility> ACTIONS = new ConcurrentHashMap<>();
+    public static final Codec<ItemAbility> CODEC = Codec.STRING.xmap(ItemAbility::get, ItemAbility::name);
 
-    public static Codec<ItemAbility> CODEC = Codec.STRING.xmap(ItemAbility::get, ItemAbility::name);
+    private final String name;
 
-    /**
-     * Returns all registered actions.
-     * This collection can be kept around, and will update itself in response to changes to the map.
-     * See {@link ConcurrentHashMap#values()} for details.
-     */
+    private ItemAbility(String name) {
+        this.name = name;
+    }
+
     public static Collection<ItemAbility> getActions() {
-        return Collections.unmodifiableCollection(actions.values());
+        return Collections.unmodifiableCollection(ACTIONS.values());
     }
 
-    /**
-     * Gets or creates a new ItemAbility for the given name.
-     */
     public static ItemAbility get(String name) {
-        return actions.computeIfAbsent(name, ItemAbility::new);
+        return ACTIONS.computeIfAbsent(name, ItemAbility::new);
     }
 
-    /**
-     * Returns the name of this item ability
-     */
     public String name() {
-        return name;
+        return this.name;
     }
 
     @Override
     public String toString() {
-        return "ItemAbility[" + name + "]";
-    }
-
-    private final String name;
-
-    /**
-     * Use {@link #get(String)} to get or create a ItemAbility
-     */
-    private ItemAbility(String name) {
-        this.name = name;
+        return "ItemAbility[" + this.name + "]";
     }
 }

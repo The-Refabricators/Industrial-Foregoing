@@ -131,27 +131,43 @@ public final class FluidBridge {
     }
 
     private static Iterator<StorageView<FluidVariant>> views(Storage<FluidVariant> storage, IFluidHandler handler, FluidVariant pendingVariant, int pending) {
+        int tankCount = handler.getTanks();
+        int targetTank = -1;
+        if (pending != 0) {
+            for (int tank = 0; tank < tankCount; tank++) {
+                if (toVariant(handler.getFluidInTank(tank)).equals(pendingVariant)) {
+                    targetTank = tank;
+                    break;
+                }
+            }
+            if (targetTank < 0 && pending > 0) {
+                for (int tank = 0; tank < tankCount; tank++) {
+                    if (handler.getFluidInTank(tank).isEmpty()) {
+                        targetTank = tank;
+                        break;
+                    }
+                }
+            }
+        }
+        int projectedTank = targetTank;
         return new Iterator<>() {
             private int index;
-            private int pendingAmount = pending;
-            private final int tankCount = handler.getTanks();
 
             @Override
             public boolean hasNext() {
-                return this.index < this.tankCount;
+                return this.index < tankCount;
             }
 
             @Override
             public StorageView<FluidVariant> next() {
-                if (this.index >= this.tankCount) throw new NoSuchElementException();
+                if (this.index >= tankCount) throw new NoSuchElementException();
                 int tank = this.index++;
                 FluidStack fluid = handler.getFluidInTank(tank);
-                int change = 0;
-                if (this.pendingAmount != 0 && toVariant(fluid).equals(pendingVariant)) {
-                    change = this.pendingAmount;
-                    this.pendingAmount = 0;
+                if (tank == projectedTank) {
+                    if (fluid.isEmpty()) return new TankView(storage, toStack(pendingVariant, pending), handler.getTankCapacity(tank), 0);
+                    return new TankView(storage, fluid, handler.getTankCapacity(tank), pending);
                 }
-                return new TankView(storage, fluid, handler.getTankCapacity(tank), change);
+                return new TankView(storage, fluid, handler.getTankCapacity(tank), 0);
             }
         };
     }

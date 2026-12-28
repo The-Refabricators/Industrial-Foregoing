@@ -6,52 +6,36 @@
 package dev.xhyrom.graft.fluid.crafting;
 
 import com.mojang.serialization.MapCodec;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.registry.NeoForgeMod;
+import dev.xhyrom.graft.util.NeoForgeExtraCodecs;
+
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
-import dev.xhyrom.graft.registry.NeoForgeMod;
-import dev.xhyrom.graft.util.NeoForgeExtraCodecs;
-import dev.xhyrom.graft.fluid.FluidStack;
 
-/**
- * Fluid ingredient that matches if any of the child ingredients match.
- * This type additionally represents the array notation used in
- * {@linkplain FluidIngredient#CODEC} internally.
- *
- */
+/** Matches when any child ingredient matches. */
 public final class CompoundFluidIngredient extends FluidIngredient {
-    public static final MapCodec<CompoundFluidIngredient> CODEC = NeoForgeExtraCodecs.aliasedFieldOf(FluidIngredient.LIST_CODEC_NON_EMPTY, "children", "ingredients").xmap(CompoundFluidIngredient::new, CompoundFluidIngredient::children);
+    public static final MapCodec<CompoundFluidIngredient> CODEC = NeoForgeExtraCodecs
+            .aliasedFieldOf(FluidIngredient.LIST_CODEC_NON_EMPTY, "children", "ingredients")
+            .xmap(CompoundFluidIngredient::new, CompoundFluidIngredient::children);
 
     private final List<FluidIngredient> children;
 
     public CompoundFluidIngredient(List<? extends FluidIngredient> children) {
-        if (children.isEmpty()) {
-            throw new IllegalArgumentException("Compound fluid ingredient must have at least one child");
-        }
+        if (children.isEmpty()) throw new IllegalArgumentException("Compound fluid ingredient must have at least one child");
         this.children = List.copyOf(children);
     }
 
-    /**
-     * Creates a compound ingredient from the given list of ingredients.
-     */
     public static FluidIngredient of(FluidIngredient... children) {
-        if (children.length == 0)
-            return FluidIngredient.empty();
-        if (children.length == 1)
-            return children[0];
-
+        if (children.length == 0) return FluidIngredient.empty();
+        if (children.length == 1) return children[0];
         return new CompoundFluidIngredient(List.of(children));
     }
 
-    /**
-     * Creates a compound ingredient from the given list of ingredients.
-     */
     public static FluidIngredient of(List<FluidIngredient> children) {
-        if (children.isEmpty())
-            return FluidIngredient.empty();
-        if (children.size() == 1)
-            return children.getFirst();
-
+        if (children.isEmpty()) return FluidIngredient.empty();
+        if (children.size() == 1) return children.getFirst();
         return new CompoundFluidIngredient(children);
     }
 
@@ -60,26 +44,22 @@ public final class CompoundFluidIngredient extends FluidIngredient {
     }
 
     @Override
-    public Stream<FluidStack> generateStacks() {
-        return children.stream().flatMap(FluidIngredient::generateStacks);
+    protected Stream<FluidStack> generateStacks() {
+        return this.children.stream().flatMap(FluidIngredient::generateStacks);
     }
 
     @Override
     public boolean test(FluidStack stack) {
-        for (var child : children) {
-            if (child.test(stack)) {
-                return true;
-            }
+        for (FluidIngredient child : this.children) {
+            if (child.test(stack)) return true;
         }
         return false;
     }
 
     @Override
     public boolean isSimple() {
-        for (var child : children) {
-            if (!child.isSimple()) {
-                return false;
-            }
+        for (FluidIngredient child : this.children) {
+            if (!child.isSimple()) return false;
         }
         return true;
     }
@@ -91,16 +71,16 @@ public final class CompoundFluidIngredient extends FluidIngredient {
 
     @Override
     public int hashCode() {
-        return Objects.hash(children);
+        return Objects.hash(this.children);
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        return obj instanceof CompoundFluidIngredient other && other.children.equals(this.children);
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        return other instanceof CompoundFluidIngredient ingredient && ingredient.children.equals(this.children);
     }
 
     public List<FluidIngredient> children() {
-        return children;
+        return this.children;
     }
 }

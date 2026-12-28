@@ -11,7 +11,7 @@ import net.minecraft.world.level.material.Fluids;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Finds the type of fluids that do not name one, which are the vanilla fluids and the fluids of other Fabric mods. */
+/** Fluid types for vanilla and foreign Fabric fluids that do not register a NeoForge type. */
 public final class FluidTypes {
     private static final Map<Fluid, FluidType> FOREIGN = new ConcurrentHashMap<>();
 
@@ -25,7 +25,6 @@ public final class FluidTypes {
         return FOREIGN.computeIfAbsent(source, ForeignFluidType::new);
     }
 
-    /** Describes a fluid by the attributes it has in Fabric's transfer API. */
     private static final class ForeignFluidType extends FluidType {
         private final FluidVariant variant;
 

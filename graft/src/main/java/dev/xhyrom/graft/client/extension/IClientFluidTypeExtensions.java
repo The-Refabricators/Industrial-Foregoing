@@ -14,18 +14,17 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.Nullable;
 
-/** How a fluid type looks. Fluids of other mods are described by what they registered in Fabric's rendering API. */
+/** How a fluid type looks; foreign fluids fall back to Fabric rendering metadata. */
 public interface IClientFluidTypeExtensions {
     static IClientFluidTypeExtensions of(FluidState state) {
         return of(state.getType());
     }
 
     static IClientFluidTypeExtensions of(Fluid fluid) {
-        IClientFluidTypeExtensions extensions = ClientExtensionsManager.FLUID_TYPE_EXTENSIONS.get(fluid.getFluidType());
-        return extensions != null ? extensions : new FabricFluidExtensions(fluid);
+        IClientFluidTypeExtensions registered = ClientExtensionsManager.FLUID_TYPE_EXTENSIONS.get(fluid.getFluidType());
+        return registered != null ? registered : new FabricFluidExtensions(fluid);
     }
 
-    /** The color that is multiplied with the texture, as ARGB. */
     default int getTintColor() {
         return 0xFFFFFFFF;
     }
@@ -90,7 +89,8 @@ public interface IClientFluidTypeExtensions {
         @Nullable
         private ResourceLocation texture(int index) {
             TextureAtlasSprite[] sprites = FluidVariantRendering.getSprites(FluidVariant.of(this.fluid));
-            return sprites == null || sprites[index] == null ? null : sprites[index].contents().name();
+            if (sprites == null || sprites[index] == null) return null;
+            return sprites[index].contents().name();
         }
     }
 }

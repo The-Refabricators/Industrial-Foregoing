@@ -6,23 +6,14 @@
 package dev.xhyrom.graft.fluid.crafting;
 
 import com.mojang.serialization.MapCodec;
-import java.util.stream.Stream;
-import dev.xhyrom.graft.registry.NeoForgeMod;
 import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.registry.NeoForgeMod;
 
-/**
- * Singleton that represents an empty fluid ingredient.
- * <p>
- * This is the only instance of an <b>explicitly</b> empty ingredient,
- * and may be used as a fallback in FluidIngredient convenience methods
- * (such as when trying to create an ingredient from an empty list).
- *
- * @see FluidIngredient#empty()
- * @see FluidIngredient#isEmpty()
- */
+import java.util.stream.Stream;
+
+/** Singleton explicitly empty fluid ingredient. */
 public class EmptyFluidIngredient extends FluidIngredient {
     public static final EmptyFluidIngredient INSTANCE = new EmptyFluidIngredient();
-
     public static final MapCodec<EmptyFluidIngredient> CODEC = MapCodec.unit(INSTANCE);
 
     private EmptyFluidIngredient() {}
@@ -53,7 +44,7 @@ public class EmptyFluidIngredient extends FluidIngredient {
     }
 
     @Override
-    public boolean equals(Object obj) {
-        return this == obj;
+    public boolean equals(Object other) {
+        return this == other;
     }
 }

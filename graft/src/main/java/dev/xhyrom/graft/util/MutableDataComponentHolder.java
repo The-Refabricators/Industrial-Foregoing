@@ -5,122 +5,80 @@
 
 package dev.xhyrom.graft.util;
 
-import java.util.function.BiFunction;
-import java.util.function.Supplier;
-import java.util.function.UnaryOperator;
 import net.minecraft.core.component.DataComponentHolder;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.function.BiFunction;
+import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
+
 public interface MutableDataComponentHolder extends DataComponentHolder {
     @Nullable
-    default <T> T get(Supplier<? extends DataComponentType<? extends T>> componentType) {
-        return get(componentType.get());
+    default <T> T get(Supplier<? extends DataComponentType<? extends T>> type) {
+        return this.get(type.get());
     }
 
-    default <T> T getOrDefault(Supplier<? extends DataComponentType<? extends T>> componentType, T defaultValue) {
-        return getOrDefault(componentType.get(), defaultValue);
+    default <T> T getOrDefault(Supplier<? extends DataComponentType<? extends T>> type, T defaultValue) {
+        return this.getOrDefault(type.get(), defaultValue);
     }
 
-    default boolean has(Supplier<? extends DataComponentType<?>> componentType) {
-        return has(componentType.get());
+    default boolean has(Supplier<? extends DataComponentType<?>> type) {
+        return this.has(type.get());
     }
 
-    /**
-     * Sets a data component.
-     */
     @Nullable
-    <T> T set(DataComponentType<? super T> componentType, @Nullable T value);
+    <T> T set(DataComponentType<? super T> type, @Nullable T value);
 
-    /**
-     * Sets a data component.
-     */
     @Nullable
-    default <T> T set(Supplier<? extends DataComponentType<? super T>> componentType, @Nullable T value) {
-        return set(componentType.get(), value);
+    default <T> T set(Supplier<? extends DataComponentType<? super T>> type, @Nullable T value) {
+        return this.set(type.get(), value);
     }
 
-    /**
-     * Updates a data component if it exists, using an additional {@code updateContext}.
-     */
     @Nullable
-    default <T, U> T update(DataComponentType<T> componentType, T value, U updateContext, BiFunction<T, U, T> updater) {
-        return set(componentType, updater.apply(getOrDefault(componentType, value), updateContext));
+    default <T, U> T update(DataComponentType<T> type, T value, U context, BiFunction<T, U, T> updater) {
+        return this.set(type, updater.apply(this.getOrDefault(type, value), context));
     }
 
-    /**
-     * Updates a data component if it exists, using an additional {@code updateContext}.
-     */
     @Nullable
-    default <T, U> T update(Supplier<? extends DataComponentType<T>> componentType, T value, U updateContext, BiFunction<T, U, T> updater) {
-        return update(componentType.get(), value, updateContext, updater);
+    default <T, U> T update(Supplier<? extends DataComponentType<T>> type, T value, U context, BiFunction<T, U, T> updater) {
+        return this.update(type.get(), value, context, updater);
     }
 
-    /**
-     * Updates a data component if it exists.
-     */
     @Nullable
-    default <T> T update(DataComponentType<T> componentType, T value, UnaryOperator<T> updater) {
-        return set(componentType, updater.apply(getOrDefault(componentType, value)));
+    default <T> T update(DataComponentType<T> type, T value, UnaryOperator<T> updater) {
+        return this.set(type, updater.apply(this.getOrDefault(type, value)));
     }
 
-    /**
-     * Updates a data component if it exists.
-     */
     @Nullable
-    default <T> T update(Supplier<? extends DataComponentType<T>> componentType, T value, UnaryOperator<T> updater) {
-        return update(componentType.get(), value, updater);
+    default <T> T update(Supplier<? extends DataComponentType<T>> type, T value, UnaryOperator<T> updater) {
+        return this.update(type.get(), value, updater);
     }
 
-    /**
-     * Removes a data component.
-     */
     @Nullable
-    <T> T remove(DataComponentType<? extends T> componentType);
+    <T> T remove(DataComponentType<? extends T> type);
 
-    /**
-     * Removes a data component.
-     */
     @Nullable
-    default <T> T remove(Supplier<? extends DataComponentType<? extends T>> componentType) {
-        return remove(componentType.get());
+    default <T> T remove(Supplier<? extends DataComponentType<? extends T>> type) {
+        return this.remove(type.get());
     }
 
-    /**
-     * Copies all data components from {@code src}
-     *
-     * @implNote This will clear any components if the requested {@code src} holder does not contain a matching value.
-     */
-    default void copyFrom(DataComponentHolder src, DataComponentType<?>... componentTypes) {
-        for (var componentType : componentTypes) {
-            copyFrom(componentType, src);
-        }
+    default void copyFrom(DataComponentHolder source, DataComponentType<?>... types) {
+        for (DataComponentType<?> type : types) this.copyFrom(type, source);
     }
 
-    /**
-     * Copies all data components from {@code src}
-     *
-     * @implNote This will clear any components if the requested {@code src} holder does not contain a matching value.
-     */
-    default void copyFrom(DataComponentHolder src, Supplier<? extends DataComponentType<?>>... componentTypes) {
-        for (var componentType : componentTypes) {
-            copyFrom(componentType.get(), src);
-        }
+    default void copyFrom(DataComponentHolder source, Supplier<? extends DataComponentType<?>>... types) {
+        for (Supplier<? extends DataComponentType<?>> type : types) this.copyFrom(type.get(), source);
     }
 
-    /**
-     * Applies a set of component changes to this stack.
-     */
     void applyComponents(DataComponentPatch patch);
 
-    /**
-     * Applies a set of component changes to this stack.
-     */
     void applyComponents(DataComponentMap components);
 
-    private <T> void copyFrom(DataComponentType<T> componentType, DataComponentHolder src) {
-        set(componentType, src.get(componentType));
+    @SuppressWarnings("unchecked")
+    private <T> void copyFrom(DataComponentType<T> type, DataComponentHolder source) {
+        this.set((DataComponentType<? super T>) type, source.get(type));
     }
 }

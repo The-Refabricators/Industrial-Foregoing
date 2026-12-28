@@ -2,8 +2,8 @@ package dev.xhyrom.graft.core.loader;
 
 import dev.xhyrom.graft.event.EventBus;
 import dev.xhyrom.graft.event.IEventBus;
-import dev.xhyrom.graft.registry.DeferredRegister;
 import dev.xhyrom.graft.event.config.ModConfigEvent;
+import dev.xhyrom.graft.registry.DeferredRegister;
 import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
 import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeModConfigEvents;
 import net.fabricmc.loader.api.FabricLoader;
@@ -13,7 +13,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The state of one mod that is loaded through {@link FabricModLoading}. */
+/** One mod loaded through {@link FabricModLoading}. */
 public class ModContainer {
     private final String modId;
     private final net.fabricmc.loader.api.ModContainer fabricContainer;
@@ -40,7 +40,7 @@ public class ModContainer {
         return this.eventBus;
     }
 
-    /** The config is opened once the mod is constructed, so that listeners added later in its constructor are not missed. */
+    /** Opens the config after construction so that listeners added in the constructor are not missed. */
     public void registerConfig(ModConfig.Type type, ModConfigSpec spec, String fileName) {
         this.pendingConfigs.add(() -> NeoForgeConfigRegistry.INSTANCE.register(this.modId, type, spec, fileName));
     }
@@ -54,7 +54,7 @@ public class ModContainer {
     }
 
     void openConfigs() {
-        this.pendingConfigs.forEach(Runnable::run);
+        for (Runnable config : this.pendingConfigs) config.run();
         this.pendingConfigs.clear();
     }
 }

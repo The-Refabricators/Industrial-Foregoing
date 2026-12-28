@@ -1,9 +1,9 @@
 package dev.xhyrom.graft.mixin;
 
-import dev.xhyrom.graft.event.NeoForge;
-import dev.xhyrom.graft.util.DropCapture;
-import dev.xhyrom.graft.event.tick.EntityTickEvent;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import dev.xhyrom.graft.event.NeoForge;
+import dev.xhyrom.graft.event.tick.EntityTickEvent;
+import dev.xhyrom.graft.util.DropCapture;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -24,9 +24,8 @@ public abstract class ServerLevelMixin {
     @Inject(method = "addFreshEntity", at = @At("HEAD"), cancellable = true)
     private void graft$captureDrop(Entity entity, CallbackInfoReturnable<Boolean> cir) {
         List<ItemEntity> captured = DropCapture.current();
-        if (captured != null && entity instanceof ItemEntity item) {
-            captured.add(item);
-            cir.setReturnValue(true);
-        }
+        if (captured == null || !(entity instanceof ItemEntity item)) return;
+        captured.add(item);
+        cir.setReturnValue(true);
     }
 }

@@ -11,27 +11,25 @@ import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Level.class)
 public abstract class LevelMixin implements ILevelExtension {
-
     private Level graft$self() {
         return (Level) (Object) this;
     }
 
     @Override
-    public @Nullable <T, C> T getCapability(BlockCapability<T, C> cap, BlockPos pos, C context) {
-        return cap.getCapability(graft$self(), pos, context);
+    public @Nullable <T, C> T getCapability(BlockCapability<T, C> capability, BlockPos pos, C context) {
+        return capability.getCapability(this.graft$self(), pos, context);
     }
 
     @Override
-    public @Nullable <T, C> T getCapability(BlockCapability<T, C> cap, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity blockEntity, C context) {
-        return cap.getCapability(graft$self(), pos, context);
+    public @Nullable <T, C> T getCapability(BlockCapability<T, C> capability, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity blockEntity, C context) {
+        return capability.getCapability(this.graft$self(), pos, context);
     }
 
     @Override
-    public @Nullable <T> T getCapability(BlockCapability<T, Void> cap, BlockPos pos) {
-        return cap.getCapability(graft$self(), pos, null);
+    public @Nullable <T> T getCapability(BlockCapability<T, Void> capability, BlockPos pos) {
+        return capability.getCapability(this.graft$self(), pos, null);
     }
 
     @Override
-    public void invalidateCapabilities(BlockPos pos) {
-    }
+    public void invalidateCapabilities(BlockPos pos) {}
 }

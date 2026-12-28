@@ -5,8 +5,6 @@
 
 package dev.xhyrom.graft.fluid;
 
-import java.util.Optional;
-import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
@@ -25,15 +23,12 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import dev.xhyrom.graft.fluid.SoundActions;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Base implementation of a {@link FlowingFluid} for mods to use.
- * 
- * @see Flowing
- * @see Source
- */
+import java.util.Optional;
+import java.util.function.Supplier;
+
+/** Base FlowingFluid implementation with a {@link FluidType}, bucket and block. */
 public abstract class BaseFlowingFluid extends FlowingFluid {
     private final Supplier<? extends FluidType> fluidType;
     private final Supplier<? extends Fluid> flowing;
@@ -66,12 +61,12 @@ public abstract class BaseFlowingFluid extends FlowingFluid {
 
     @Override
     public Fluid getFlowing() {
-        return flowing.get();
+        return this.flowing.get();
     }
 
     @Override
     public Fluid getSource() {
-        return still.get();
+        return this.still.get();
     }
 
     @Override
@@ -80,74 +75,75 @@ public abstract class BaseFlowingFluid extends FlowingFluid {
     }
 
     @Override
-    protected void beforeDestroyingBlock(LevelAccessor worldIn, BlockPos pos, BlockState state) {
-        BlockEntity blockEntity = state.hasBlockEntity() ? worldIn.getBlockEntity(pos) : null;
-        Block.dropResources(state, worldIn, pos, blockEntity);
+    protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {
+        BlockEntity blockEntity = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
+        Block.dropResources(state, level, pos, blockEntity);
     }
 
     @Override
-    protected int getSlopeFindDistance(LevelReader worldIn) {
-        return slopeFindDistance;
+    protected int getSlopeFindDistance(LevelReader level) {
+        return this.slopeFindDistance;
     }
 
     @Override
-    protected int getDropOff(LevelReader worldIn) {
-        return levelDecreasePerBlock;
+    protected int getDropOff(LevelReader level) {
+        return this.levelDecreasePerBlock;
     }
 
     @Override
     public Item getBucket() {
-        return bucket != null ? bucket.get() : Items.AIR;
+        return this.bucket == null ? Items.AIR : this.bucket.get();
     }
 
     @Override
-    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid fluidIn, Direction direction) {
-        // Based on the water implementation, may need to be overriden for mod fluids that shouldn't behave like water.
-        return direction == Direction.DOWN && !isSame(fluidIn);
+    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid fluid, Direction direction) {
+        return direction == Direction.DOWN && !this.isSame(fluid);
     }
 
     @Override
     public int getTickDelay(LevelReader level) {
-        return tickRate;
+        return this.tickRate;
     }
 
     @Override
     protected float getExplosionResistance() {
-        return explosionResistance;
+        return this.explosionResistance;
     }
 
     @Override
     protected BlockState createLegacyBlock(FluidState state) {
-        if (block != null)
-            return block.get().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
-        return Blocks.AIR.defaultBlockState();
+        if (this.block == null) return Blocks.AIR.defaultBlockState();
+        return this.block.get().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
     }
 
     @Override
-    public boolean isSame(Fluid fluidIn) {
-        return fluidIn == still.get() || fluidIn == flowing.get();
+    public boolean isSame(Fluid fluid) {
+        return fluid == this.still.get() || fluid == this.flowing.get();
     }
 
     @Override
     public Optional<SoundEvent> getPickupSound() {
-        return Optional.ofNullable(getFluidType().getSound(SoundActions.BUCKET_FILL));
+        return Optional.ofNullable(this.getFluidType().getSound(SoundActions.BUCKET_FILL));
     }
 
     public static class Flowing extends BaseFlowingFluid {
         public Flowing(Properties properties) {
             super(properties);
-            registerDefaultState(getStateDefinition().any().setValue(LEVEL, 7));
+            this.registerDefaultState(this.getStateDefinition().any().setValue(LEVEL, 7));
         }
 
+        @Override
         protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
             super.createFluidStateDefinition(builder);
             builder.add(LEVEL);
         }
 
+        @Override
         public int getAmount(FluidState state) {
             return state.getValue(LEVEL);
         }
 
+        @Override
         public boolean isSource(FluidState state) {
             return false;
         }
@@ -158,19 +154,21 @@ public abstract class BaseFlowingFluid extends FlowingFluid {
             super(properties);
         }
 
+        @Override
         public int getAmount(FluidState state) {
             return 8;
         }
 
+        @Override
         public boolean isSource(FluidState state) {
             return true;
         }
     }
 
     public static class Properties {
-        private Supplier<? extends FluidType> fluidType;
-        private Supplier<? extends Fluid> still;
-        private Supplier<? extends Fluid> flowing;
+        private final Supplier<? extends FluidType> fluidType;
+        private final Supplier<? extends Fluid> still;
+        private final Supplier<? extends Fluid> flowing;
         private Supplier<? extends Item> bucket;
         private Supplier<? extends LiquidBlock> block;
         private int slopeFindDistance = 4;

@@ -105,6 +105,7 @@ public class FluidContainerModel implements UnbakedModel {
         for (Direction side : Direction.values()) {
             faces.put(side, new BlockElementFace(null, FLUID_TINT, "fluid", new BlockFaceUV(null, 0)));
         }
+        Map<Direction, BlockElementFace> immutableFaces = Map.copyOf(faces);
         List<BlockElement> elements = new ArrayList<>();
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -118,7 +119,7 @@ public class FluidContainerModel implements UnbakedModel {
                 elements.add(new BlockElement(
                         new Vector3f(16F * x / width, 16F - 16F * yEnd / height, FRONT),
                         new Vector3f(16F * xEnd / width, 16F - 16F * y / height, BACK),
-                        faces, null, true));
+                        immutableFaces, null, true));
             }
         }
         return elements;

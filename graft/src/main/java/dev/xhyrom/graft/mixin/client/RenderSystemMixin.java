@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = RenderSystem.class, remap = false)
 public abstract class RenderSystemMixin {
     @Unique
-    private static final float[] NEOPORT$OPAQUE = {0, 0, 0, 1};
+    private static final float[] graft$OPAQUE = {0, 0, 0, 1};
 
     /**
      * Makes the finished frame opaque. The game itself leaves an alpha of 0 in the window, and Sodium copies the one
@@ -25,7 +25,7 @@ public abstract class RenderSystemMixin {
         if (scissor) GlStateManager._disableScissorTest();
         GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, 0);
         GlStateManager._colorMask(false, false, false, true);
-        GL30.glClearBufferfv(GL11.GL_COLOR, 0, NEOPORT$OPAQUE);
+        GL30.glClearBufferfv(GL11.GL_COLOR, 0, graft$OPAQUE);
         GlStateManager._colorMask(true, true, true, true);
         if (scissor) GlStateManager._enableScissorTest();
     }

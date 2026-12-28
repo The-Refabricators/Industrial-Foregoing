@@ -7,23 +7,19 @@ package dev.xhyrom.graft.fluid.crafting;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.registry.NeoForgeMod;
+
 import java.util.Objects;
 import java.util.stream.Stream;
-import dev.xhyrom.graft.registry.NeoForgeMod;
-import dev.xhyrom.graft.fluid.FluidStack;
 
-/**
- * Fluid ingredient that matches the difference of two provided fluid ingredients, i.e.
- * anything contained in {@code base} that is not in {@code subtracted}.
- *
- */
+/** Matches everything in {@code base} that is not in {@code subtracted}. */
 public final class DifferenceFluidIngredient extends FluidIngredient {
-    public static final MapCodec<DifferenceFluidIngredient> CODEC = RecordCodecBuilder.mapCodec(
-            builder -> builder
-                    .group(
-                            FluidIngredient.CODEC_NON_EMPTY.fieldOf("base").forGetter(DifferenceFluidIngredient::base),
-                            FluidIngredient.CODEC_NON_EMPTY.fieldOf("subtracted").forGetter(DifferenceFluidIngredient::subtracted))
-                    .apply(builder, DifferenceFluidIngredient::new));
+    public static final MapCodec<DifferenceFluidIngredient> CODEC = RecordCodecBuilder.mapCodec(builder -> builder.group(
+            FluidIngredient.CODEC_NON_EMPTY.fieldOf("base").forGetter(DifferenceFluidIngredient::base),
+            FluidIngredient.CODEC_NON_EMPTY.fieldOf("subtracted").forGetter(DifferenceFluidIngredient::subtracted)
+    ).apply(builder, DifferenceFluidIngredient::new));
+
     private final FluidIngredient base;
     private final FluidIngredient subtracted;
 
@@ -33,18 +29,18 @@ public final class DifferenceFluidIngredient extends FluidIngredient {
     }
 
     @Override
-    public Stream<FluidStack> generateStacks() {
-        return base.generateStacks().filter(subtracted.negate());
+    protected Stream<FluidStack> generateStacks() {
+        return this.base.generateStacks().filter(this.subtracted.negate());
     }
 
     @Override
     public boolean test(FluidStack stack) {
-        return base.test(stack) && !subtracted.test(stack);
+        return this.base.test(stack) && !this.subtracted.test(stack);
     }
 
     @Override
     public boolean isSimple() {
-        return base.isSimple() && subtracted.isSimple();
+        return this.base.isSimple() && this.subtracted.isSimple();
     }
 
     @Override
@@ -52,23 +48,16 @@ public final class DifferenceFluidIngredient extends FluidIngredient {
         return NeoForgeMod.DIFFERENCE_FLUID_INGREDIENT_TYPE.get();
     }
 
-    /**
-     * Gets the difference of the two fluid ingredients
-     *
-     * @param base       Fluid ingredient that must be matched
-     * @param subtracted Fluid ingredient that must not be matched
-     * @return A fluid ingredient that matches anything contained in {@code base} that is not in {@code subtracted}
-     */
     public static FluidIngredient of(FluidIngredient base, FluidIngredient subtracted) {
         return new DifferenceFluidIngredient(base, subtracted);
     }
 
     public FluidIngredient base() {
-        return base;
+        return this.base;
     }
 
     public FluidIngredient subtracted() {
-        return subtracted;
+        return this.subtracted;
     }
 
     @Override
@@ -77,9 +66,9 @@ public final class DifferenceFluidIngredient extends FluidIngredient {
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        return obj instanceof DifferenceFluidIngredient other &&
-                other.base.equals(this.base) && other.subtracted.equals(this.subtracted);
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        return other instanceof DifferenceFluidIngredient ingredient
+                && ingredient.base.equals(this.base) && ingredient.subtracted.equals(this.subtracted);
     }
 }

@@ -13,7 +13,6 @@ import net.minecraft.client.resources.model.SimpleBakedModel;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -22,9 +21,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
-/** Minimal Wavefront OBJ model support for NeoForge's {@code neoforge:obj} model loader type. */
+/** Minimal baked OBJ model for NeoForge's {@code neoforge:obj} loader. */
 public class ObjModel implements UnbakedModel {
-    /** Each vertex is {x, y, z, u, v}; each face has 3 or 4 vertices. */
     private final ResourceLocation texture;
     private final List<float[][]> faces;
 
@@ -43,46 +41,47 @@ public class ObjModel implements UnbakedModel {
     }
 
     @Override
-    public void resolveParents(Function<ResourceLocation, UnbakedModel> resolver) {
-    }
+    public void resolveParents(Function<ResourceLocation, UnbakedModel> resolver) {}
 
     @Override
     public BakedModel bake(ModelBaker baker, Function<Material, TextureAtlasSprite> sprites, ModelState state) {
         TextureAtlasSprite sprite = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, this.texture));
-        List<BakedQuad> quads = new ArrayList<>();
+        List<BakedQuad> quads = new ArrayList<>(this.faces.size());
         for (float[][] face : this.faces) {
-            int[] data = new int[32];
-            for (int i = 0; i < 4; i++) {
-                float[] vertex = face[Math.min(i, face.length - 1)];
-                int base = i * 8;
-                data[base] = Float.floatToRawIntBits(vertex[0]);
-                data[base + 1] = Float.floatToRawIntBits(vertex[1]);
-                data[base + 2] = Float.floatToRawIntBits(vertex[2]);
-                data[base + 3] = -1;
-                data[base + 4] = Float.floatToRawIntBits(sprite.getU(vertex[3]));
-                data[base + 5] = Float.floatToRawIntBits(sprite.getV(1.0f - vertex[4]));
+            int[] vertexData = new int[32];
+            for (int vertex = 0; vertex < 4; vertex++) {
+                float[] data = face[Math.min(vertex, face.length - 1)];
+                int base = vertex * 8;
+                vertexData[base] = Float.floatToRawIntBits(data[0]);
+                vertexData[base + 1] = Float.floatToRawIntBits(data[1]);
+                vertexData[base + 2] = Float.floatToRawIntBits(data[2]);
+                vertexData[base + 3] = -1;
+                vertexData[base + 4] = Float.floatToRawIntBits(sprite.getU(data[3]));
+                vertexData[base + 5] = Float.floatToRawIntBits(sprite.getV(1.0F - data[4]));
             }
-            Direction direction = computeDirection(face);
-            quads.add(new BakedQuad(data, -1, direction, sprite, false));
+            quads.add(new BakedQuad(vertexData, -1, computeDirection(face), sprite, false));
         }
         Map<Direction, List<BakedQuad>> culled = new EnumMap<>(Direction.class);
-        for (Direction direction : Direction.values()) {
-            culled.put(direction, List.of());
-        }
+        for (Direction direction : Direction.values()) culled.put(direction, List.of());
         return new SimpleBakedModel(quads, culled, false, false, false, sprite, ItemTransforms.NO_TRANSFORMS, ItemOverrides.EMPTY);
     }
 
     private static Direction computeDirection(float[][] face) {
-        Vector3f a = new Vector3f(face[0][0], face[0][1], face[0][2]);
-        Vector3f b = new Vector3f(face[1][0], face[1][1], face[1][2]);
-        Vector3f c = new Vector3f(face[2][0], face[2][1], face[2][2]);
-        Vector3f normal = new Vector3f(b).sub(a).cross(new Vector3f(c).sub(a));
-        if (normal.lengthSquared() == 0) return Direction.UP;
-        float ax = Math.abs(normal.x());
-        float ay = Math.abs(normal.y());
-        float az = Math.abs(normal.z());
-        if (ay >= ax && ay >= az) return normal.y() >= 0 ? Direction.UP : Direction.DOWN;
-        if (ax >= az) return normal.x() >= 0 ? Direction.EAST : Direction.WEST;
-        return normal.z() >= 0 ? Direction.SOUTH : Direction.NORTH;
+        float ax = face[1][0] - face[0][0];
+        float ay = face[1][1] - face[0][1];
+        float az = face[1][2] - face[0][2];
+        float bx = face[2][0] - face[0][0];
+        float by = face[2][1] - face[0][1];
+        float bz = face[2][2] - face[0][2];
+        float nx = ay * bz - az * by;
+        float ny = az * bx - ax * bz;
+        float nz = ax * by - ay * bx;
+        if (nx == 0 && ny == 0 && nz == 0) return Direction.UP;
+        float axAbs = Math.abs(nx);
+        float ayAbs = Math.abs(ny);
+        float azAbs = Math.abs(nz);
+        if (ayAbs >= axAbs && ayAbs >= azAbs) return ny >= 0 ? Direction.UP : Direction.DOWN;
+        if (axAbs >= azAbs) return nx >= 0 ? Direction.EAST : Direction.WEST;
+        return nz >= 0 ? Direction.SOUTH : Direction.NORTH;
     }
 }

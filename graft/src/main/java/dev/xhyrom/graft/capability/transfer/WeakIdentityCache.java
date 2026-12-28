@@ -13,8 +13,10 @@ public final class WeakIdentityCache<K, V> {
     private final Map<K, V> entries = new MapMaker().weakKeys().weakValues().makeMap();
 
     public V get(K key, Function<? super K, ? extends V> factory) {
+        V value = this.entries.get(key);
+        if (value != null) return value;
         synchronized (this.entries) {
-            V value = this.entries.get(key);
+            value = this.entries.get(key);
             if (value == null) {
                 value = factory.apply(key);
                 if (value == null) return null;

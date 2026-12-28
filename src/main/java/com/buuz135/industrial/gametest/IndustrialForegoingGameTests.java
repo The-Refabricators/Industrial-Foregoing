@@ -1,6 +1,7 @@
 package com.buuz135.industrial.gametest;
 
 import dev.xhyrom.graft.capability.Capabilities;
+import dev.xhyrom.graft.capability.transfer.SlotMapped;
 import dev.xhyrom.graft.energy.IEnergyStorage;
 import dev.xhyrom.graft.fluid.FluidStack;
 import dev.xhyrom.graft.fluid.capability.IFluidHandler;
@@ -38,6 +39,11 @@ import team.reborn.energy.api.EnergyStorage;
 import java.lang.management.ManagementFactory;
 import java.util.Optional;
 
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
+import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
+import java.util.Iterator;
+import java.util.List;
 public class IndustrialForegoingGameTests implements FabricGameTest {
 
     private static final BlockPos MACHINE_POS = new BlockPos(1, 1, 1);
@@ -482,11 +488,6 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
         ctx.assertTrue(fluids != null && first != null, "Fluid capability or storage missing");
         Fluid pinkSlime = ModuleCore.PINK_SLIME.getSourceFluid().get();
         FluidVariant variant = FluidVariant.of(pinkSlime);
-        try (Transaction tx = Transaction.openOuter()) {
-            long moved = first.insert(variant, 10L * 81L, tx);
-            ctx.assertTrue(moved == 10L * 81L, "Initial insert should accept 10 mB, got " + moved);
-            tx.commit();
-        }
 
         try (Transaction tx = Transaction.openOuter()) {
             long moved = first.insert(variant, 100L * 81L, tx);
@@ -497,9 +498,9 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
             for (var view : second) {
                 if (!view.isResourceBlank() && view.getResource().equals(variant)) visible += view.getAmount();
             }
-            ctx.assertTrue(visible == 110L * 81L, "Second lookup did not report pending fluid amount: " + visible);
+            ctx.assertTrue(visible == 100L * 81L, "Empty tank did not report pending fluid amount: " + visible);
         }
-        ctx.assertTrue(fluidAmount(fluids, pinkSlime) == 10, "Aborted pending insert changed the tank: " + fluidAmount(fluids, pinkSlime));
+        ctx.assertTrue(fluidAmount(fluids, pinkSlime) == 0, "Aborted pending insert changed the tank");
         ctx.succeed();
     }
 
@@ -594,6 +595,98 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
         ctx.succeed();
     }
 
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void itemBridgeDistinctWrappersSharePending(GameTestHelper ctx) {
+        Object owner = new Object();
+        class SharedOwnerHandler extends ItemStackHandler implements SlotMapped {
+            SharedOwnerHandler() {
+                super(2);
+            }
+
+            @Override
+            public Object slotOwner(int slot) {
+                return owner;
+            }
+
+            @Override
+            public int ownerSlot(int slot) {
+                return slot;
+            }
+        }
+        SharedOwnerHandler firstHandler = new SharedOwnerHandler();
+        SharedOwnerHandler secondHandler = new SharedOwnerHandler();
+        SlottedStorage<ItemVariant> first = ItemBridge.toStorage(firstHandler);
+        SlottedStorage<ItemVariant> second = ItemBridge.toStorage(secondHandler);
+        ctx.assertTrue(first != second, "Distinct handlers should produce distinct wrappers");
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = first.getSlot(0).insert(ItemVariant.of(Items.STONE), 10, tx);
+            ctx.assertTrue(moved == 10, "Insert should accept 10, got " + moved);
+            ctx.assertTrue(second.getSlot(0).getAmount() == 10, "Distinct wrapper did not see pending insert: " + second.getSlot(0).getAmount());
+        }
+        ctx.assertTrue(firstHandler.getStackInSlot(0).isEmpty() && secondHandler.getStackInSlot(0).isEmpty(), "Aborted pending insert changed a handler");
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void fluidBridgeDistinctWrappersSharePending(GameTestHelper ctx) {
+        ctx.setBlock(MACHINE_POS, ModuleCore.DISSOLUTION_CHAMBER.getBlock());
+        ServerLevel level = ctx.getLevel();
+        BlockPos abs = ctx.absolutePos(MACHINE_POS);
+        Direction secondSide = null;
+        Storage<FluidVariant> first = null;
+        Storage<FluidVariant> second = null;
+        for (Direction direction : Direction.values()) {
+            if (Capabilities.FluidHandler.BLOCK.getCapability(level, abs, direction) == null) continue;
+            Storage<FluidVariant> storage = FluidStorage.SIDED.find(level, abs, direction);
+            if (storage == null) continue;
+            if (first == null) {
+                first = storage;
+            } else if (storage != first) {
+                secondSide = direction;
+                second = storage;
+                break;
+            }
+        }
+        ctx.assertTrue(first != null && second != null, "Need two sides with distinct fluid wrappers (secondSide=" + secondSide + ")");
+        IFluidHandler fluids = Capabilities.FluidHandler.BLOCK.getCapability(level, abs, secondSide);
+        Fluid pinkSlime = ModuleCore.PINK_SLIME.getSourceFluid().get();
+        FluidVariant variant = FluidVariant.of(pinkSlime);
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = first.insert(variant, 100L * 81L, tx);
+            ctx.assertTrue(moved == 100L * 81L, "Pending insert should accept 100 mB, got " + moved);
+            Storage<FluidVariant> secondAgain = FluidStorage.SIDED.find(level, abs, secondSide);
+            long visible = 0;
+            for (var view : secondAgain) {
+                if (!view.isResourceBlank() && view.getResource().equals(variant)) visible += view.getAmount();
+            }
+            ctx.assertTrue(visible == 100L * 81L, "Second distinct wrapper did not see pending fluid: " + visible);
+        }
+        ctx.assertTrue(fluidAmount(fluids, pinkSlime) == 0, "Aborted pending insert changed the tank");
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void fluidBridgeForeignStoragePartialDroplets(GameTestHelper ctx) {
+        Fluid pinkSlime = ModuleCore.PINK_SLIME.getSourceFluid().get();
+        FluidVariant variant = FluidVariant.of(pinkSlime);
+        PartialDropletStorage storage = new PartialDropletStorage(variant);
+        FluidStorage.SIDED.registerForBlocks((level, pos, state, blockEntity, side) -> storage, Blocks.TARGET);
+        ctx.setBlock(MACHINE_POS, Blocks.TARGET);
+        ServerLevel level = ctx.getLevel();
+        BlockPos abs = ctx.absolutePos(MACHINE_POS);
+        IFluidHandler handler = Capabilities.FluidHandler.BLOCK.getCapability(level, abs, Direction.UP);
+        ctx.assertTrue(handler != null, "Foreign fluid storage wrapper missing");
+        ctx.assertTrue(handler.getTankCapacity(0) == Integer.MAX_VALUE, "Capacity should clamp to int max, got " + handler.getTankCapacity(0));
+        ctx.assertTrue(handler.getFluidInTank(0).getAmount() == Integer.MAX_VALUE, "Amount should clamp to int max, got " + handler.getFluidInTank(0).getAmount());
+        long before = storage.amount();
+        int filled = handler.fill(new FluidStack(pinkSlime, 100), IFluidHandler.FluidAction.EXECUTE);
+        ctx.assertTrue(filled == 1, "Foreign partial-droplet storage should move only 1 mB, got " + filled);
+        ctx.assertTrue(storage.amount() - before == 81, "Foreign storage should commit exactly 81 droplets, committed " + (storage.amount() - before));
+        ctx.succeed();
+    }
+
+
     private static Direction findItemSide(ServerLevel level, BlockPos pos) {
         for (Direction direction : Direction.values()) {
             if (Capabilities.ItemHandler.BLOCK.getCapability(level, pos, direction) != null) return direction;
@@ -626,5 +719,76 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
             if (handler.getFluidInTank(i).getFluid() == fluid) total += handler.getFluidInTank(i).getAmount();
         }
         return total;
+    }
+
+    private static final class PartialDropletStorage extends SnapshotParticipant<Long> implements Storage<FluidVariant> {
+        private final FluidVariant variant;
+        private final long capacity;
+        private long amount;
+
+        private PartialDropletStorage(FluidVariant variant) {
+            this.variant = variant;
+            this.amount = dev.xhyrom.graft.fluid.FluidBridge.DROPLETS_PER_MB * ((long) Integer.MAX_VALUE + 5L);
+            this.capacity = this.amount + dev.xhyrom.graft.fluid.FluidBridge.DROPLETS_PER_MB * 1000L;
+        }
+
+        private long amount() {
+            return this.amount;
+        }
+
+        @Override
+        protected Long createSnapshot() {
+            return this.amount;
+        }
+
+        @Override
+        protected void readSnapshot(Long snapshot) {
+            this.amount = snapshot;
+        }
+
+        @Override
+        public long insert(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+            if (!resource.equals(this.variant) || maxAmount <= 0 || this.amount >= this.capacity) return 0;
+            long accepted = Math.min(Math.min(maxAmount, 100L), this.capacity - this.amount);
+            if (accepted <= 0) return 0;
+            this.updateSnapshots(transaction);
+            this.amount += accepted;
+            return accepted;
+        }
+
+        @Override
+        public long extract(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+            return 0;
+        }
+
+        @Override
+        public Iterator<StorageView<FluidVariant>> iterator() {
+            return List.<StorageView<FluidVariant>>of(new StorageView<>() {
+                @Override
+                public long extract(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+                    return 0;
+                }
+
+                @Override
+                public boolean isResourceBlank() {
+                    return PartialDropletStorage.this.amount == 0;
+                }
+
+                @Override
+                public FluidVariant getResource() {
+                    return PartialDropletStorage.this.amount == 0 ? FluidVariant.blank() : PartialDropletStorage.this.variant;
+                }
+
+                @Override
+                public long getAmount() {
+                    return PartialDropletStorage.this.amount;
+                }
+
+                @Override
+                public long getCapacity() {
+                    return PartialDropletStorage.this.capacity;
+                }
+            }).iterator();
+        }
     }
 }

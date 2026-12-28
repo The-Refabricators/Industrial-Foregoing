@@ -25,7 +25,7 @@ public abstract class ItemInHandRendererMixin {
     @Unique
     private int graft$mainHandSlot;
 
-    /** Items whose components change all the time can opt out of the animation that plays for a new item. */
+    /** Items whose components change all the time opt out of the re-equip animation. */
     @Inject(method = "tick", at = @At("HEAD"))
     private void graft$skipReequipAnimation(CallbackInfo ci) {
         LocalPlayer player = this.minecraft.player;

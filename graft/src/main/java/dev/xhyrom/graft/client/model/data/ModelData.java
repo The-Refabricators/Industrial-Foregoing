@@ -6,6 +6,7 @@ import java.util.Map;
 
 public final class ModelData {
     public static final ModelData EMPTY = new ModelData(Map.of());
+
     private final Map<ModelProperty<?>, Object> values;
 
     private ModelData(Map<ModelProperty<?>, Object> values) {
@@ -35,8 +36,7 @@ public final class ModelData {
         }
 
         public ModelData build() {
-            if (this.values.isEmpty()) return EMPTY;
-            return new ModelData(Map.copyOf(this.values));
+            return this.values.isEmpty() ? EMPTY : new ModelData(Map.copyOf(this.values));
         }
     }
 }
