@@ -22,12 +22,12 @@ import com.hrznstudio.titanium.container.addon.IntArrayReferenceHolderAddon;
 import com.hrznstudio.titanium.container.referenceholder.FluidTankReferenceHolder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import dev.xhyrom.neoport.api.distmarker.Dist;
+import dev.xhyrom.graft.core.Dist;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
-import dev.xhyrom.neoport.neoforge.common.util.INBTSerializable;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
-import dev.xhyrom.neoport.neoforge.fluids.capability.templates.FluidTank;
+import dev.xhyrom.graft.util.INBTSerializable;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.fluid.capability.template.FluidTank;
 
 import javax.annotation.Nonnull;
 import java.util.ArrayList;

@@ -9,10 +9,10 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
-import dev.xhyrom.neoport.fml.LogicalSide;
-import dev.xhyrom.neoport.neoforge.common.util.LogicalSidedProvider;
-import dev.xhyrom.neoport.neoforge.registries.DeferredRegister;
-import dev.xhyrom.neoport.neoforge.server.ServerLifecycleHooks;
+import dev.xhyrom.graft.core.loader.LogicalSide;
+import dev.xhyrom.graft.util.LogicalSidedProvider;
+import dev.xhyrom.graft.registry.DeferredRegister;
+import dev.xhyrom.graft.core.ServerLifecycleHooks;
 
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;

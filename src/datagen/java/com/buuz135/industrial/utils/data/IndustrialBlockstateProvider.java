@@ -6,7 +6,7 @@ import com.buuz135.industrial.module.ModuleTool;
 import com.buuz135.industrial.module.ModuleTransportStorage;
 import com.buuz135.industrial.utils.Reference;
 import com.hrznstudio.titanium.block.RotatableBlock;
-import dev.xhyrom.neoport.neoforge.common.util.Lazy;
+import dev.xhyrom.graft.util.Lazy;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.core.Direction;

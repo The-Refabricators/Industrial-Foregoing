@@ -37,8 +37,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import dev.xhyrom.neoport.neoforge.common.util.INBTSerializable;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.graft.util.INBTSerializable;
+import dev.xhyrom.graft.fluid.FluidStack;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.ArrayList;

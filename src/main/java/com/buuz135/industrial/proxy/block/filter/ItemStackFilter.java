@@ -31,8 +31,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
-import dev.xhyrom.neoport.neoforge.fluids.FluidUtil;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.fluid.FluidUtil;
 
 public class ItemStackFilter extends AbstractFilter<Entity> {
 

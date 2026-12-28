@@ -34,7 +34,7 @@ def main():
             errors.append(f"log contains forbidden text: {pat}")
     for line in log.splitlines():
         if "ERROR" in line or "FATAL" in line:
-            if any(tag in line for tag in ("(Minecraft)", "(FabricLoader)", "(industrialforegoing)", "(titanium)", "(neoport)")):
+            if any(tag in line for tag in ("(Minecraft)", "(FabricLoader)", "(industrialforegoing)", "(titanium)", "(graft)")):
                 errors.append(f"error log line: {line.strip()}")
 
     # Resource parity counts against upstream.

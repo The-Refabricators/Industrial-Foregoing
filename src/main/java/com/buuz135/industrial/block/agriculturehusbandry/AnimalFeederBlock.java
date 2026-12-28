@@ -33,7 +33,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import dev.xhyrom.neoport.neoforge.common.Tags;
+import dev.xhyrom.graft.tag.Tags;
 
 import javax.annotation.Nonnull;
 

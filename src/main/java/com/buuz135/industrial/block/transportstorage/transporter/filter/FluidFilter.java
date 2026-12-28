@@ -2,9 +2,9 @@ package com.buuz135.industrial.block.transportstorage.transporter.filter;
 
 import com.buuz135.industrial.proxy.block.filter.IFilter;
 import com.buuz135.industrial.proxy.block.filter.RegulatorFilter;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
-import dev.xhyrom.neoport.neoforge.fluids.FluidUtil;
-import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.fluid.FluidUtil;
+import dev.xhyrom.graft.fluid.capability.IFluidHandler;
 import org.jetbrains.annotations.NotNull;
 
 public class FluidFilter extends RegulatorFilter<FluidStack, IFluidHandler> {

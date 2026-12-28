@@ -15,8 +15,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
-import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.fluid.capability.IFluidHandler;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -53,7 +53,7 @@ final class TrinketsGameTestHelper {
                 "Backpack locator does not report the trinkets finder");
 
         // Ticking the trinket runs the backpack's inventory logic (magnet pulls a nearby item).
-        IFluidHandler backpackFluid = dev.xhyrom.neoport.neoforge.capabilities.Capabilities.FluidHandler.ITEM.getCapability(backpack, null);
+        IFluidHandler backpackFluid = dev.xhyrom.graft.capability.Capabilities.FluidHandler.ITEM.getCapability(backpack, null);
         ctx.assertTrue(backpackFluid != null, "Backpack has no fluid capability");
         int biofuel = backpackFluid.fill(new FluidStack(ModuleCore.BIOFUEL.getSourceFluid().get(), 1000), IFluidHandler.FluidAction.EXECUTE);
         ctx.assertTrue(biofuel > 0, "Could not fill the backpack with biofuel: " + biofuel);
@@ -71,7 +71,7 @@ final class TrinketsGameTestHelper {
         SlotReference headRef = new SlotReference(head, 0);
         ctx.assertTrue(TrinketsApi.evaluatePredicateSet(head.getSlotType().getValidatorPredicates(), feeder, headRef, player),
                 "Meat Feeder is not valid for the Trinkets head slot");
-        IFluidHandler feederFluid = dev.xhyrom.neoport.neoforge.capabilities.Capabilities.FluidHandler.ITEM.getCapability(feeder, null);
+        IFluidHandler feederFluid = dev.xhyrom.graft.capability.Capabilities.FluidHandler.ITEM.getCapability(feeder, null);
         ctx.assertTrue(feederFluid != null, "Meat Feeder has no fluid capability");
         int filled = feederFluid.fill(new FluidStack(ModuleCore.MEAT.getSourceFluid().get(), 800), IFluidHandler.FluidAction.EXECUTE);
         ctx.assertTrue(filled == 800, "Could not fill Meat Feeder: " + filled);

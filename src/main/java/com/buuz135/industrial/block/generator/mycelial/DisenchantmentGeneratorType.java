@@ -35,8 +35,8 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.Blocks;
-import dev.xhyrom.neoport.neoforge.common.util.INBTSerializable;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.graft.util.INBTSerializable;
+import dev.xhyrom.graft.fluid.FluidStack;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.ArrayList;

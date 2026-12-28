@@ -28,7 +28,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import dev.xhyrom.neoport.neoforge.network.handling.IPayloadContext;
+import dev.xhyrom.graft.core.network.IPayloadContext;
 
 public class TransporterSyncMessage extends Message {
 

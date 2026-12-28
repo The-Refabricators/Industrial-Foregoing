@@ -7,7 +7,7 @@
 
 package com.hrznstudio.titanium.api;
 
-import dev.xhyrom.neoport.neoforge.event.BuildCreativeModeTabContentsEvent;
+import dev.xhyrom.graft.event.BuildCreativeModeTabContentsEvent;
 
 public interface ISpecialCreativeTabItem {
 

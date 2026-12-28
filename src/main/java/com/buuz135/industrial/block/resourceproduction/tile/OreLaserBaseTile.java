@@ -70,7 +70,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import dev.xhyrom.neoport.neoforge.items.ItemHandlerHelper;
+import dev.xhyrom.graft.item.ItemHandlerHelper;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;

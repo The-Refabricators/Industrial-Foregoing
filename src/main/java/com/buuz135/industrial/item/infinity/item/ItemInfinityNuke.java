@@ -36,7 +36,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.Ingredient;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.graft.fluid.FluidStack;
 
 import java.util.List;
 import java.util.Optional;

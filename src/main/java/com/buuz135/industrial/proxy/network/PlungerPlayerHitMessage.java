@@ -23,7 +23,7 @@ package com.buuz135.industrial.proxy.network;
 
 import com.buuz135.industrial.entity.client.InfinityLauncherProjectileArmorLayer;
 import com.hrznstudio.titanium.network.Message;
-import dev.xhyrom.neoport.neoforge.network.handling.IPayloadContext;
+import dev.xhyrom.graft.core.network.IPayloadContext;
 
 import java.util.UUID;
 

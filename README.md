@@ -201,8 +201,8 @@ license notices are preserved:
 | Forge Config API Port (from Fuzs, embedded in NeoPort) | MPL-2.0 | embedded in the NeoPort jar (`LICENSE.md` and third-party notices inside) |
 | Energy API (`team.reborn.energy`) | MIT | embedded in the NeoPort jar |
 
-Titanium and NeoPort are credited to The CodedOne, Buuz135 and the NeoForge contributors as noted in their
-sources and license files.
+Titanium and Graft are credited to The CodedOne, Buuz135, Acula Corporation (original NeoPort) and the NeoForge
+contributors as noted in their sources and license files.
 
 - [Industrial Foregoing](https://github.com/InnovativeOnlineIndustries/Industrial-Foregoing) by Buuz135 and
   contributors — the original mod, content, textures, recipes and API.

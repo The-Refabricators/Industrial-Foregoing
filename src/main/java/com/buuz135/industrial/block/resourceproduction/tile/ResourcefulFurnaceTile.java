@@ -37,9 +37,9 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.block.state.BlockState;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
-import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
-import dev.xhyrom.neoport.neoforge.items.ItemHandlerHelper;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.fluid.capability.IFluidHandler;
+import dev.xhyrom.graft.item.ItemHandlerHelper;
 
 import javax.annotation.Nonnull;
 import java.util.Collection;

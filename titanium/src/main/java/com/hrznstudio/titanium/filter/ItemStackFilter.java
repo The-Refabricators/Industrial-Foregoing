@@ -16,7 +16,7 @@ import com.hrznstudio.titanium.client.screen.addon.ItemstackFilterScreenAddon;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
-import dev.xhyrom.neoport.api.distmarker.Dist;
+import dev.xhyrom.graft.core.Dist;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
 

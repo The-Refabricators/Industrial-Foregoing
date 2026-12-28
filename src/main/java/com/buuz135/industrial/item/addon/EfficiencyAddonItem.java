@@ -37,8 +37,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import dev.xhyrom.neoport.neoforge.event.BuildCreativeModeTabContentsEvent;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.graft.event.BuildCreativeModeTabContentsEvent;
+import dev.xhyrom.graft.fluid.FluidStack;
 
 import javax.annotation.Nullable;
 import java.util.List;

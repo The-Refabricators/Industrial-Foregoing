@@ -25,8 +25,8 @@ package com.buuz135.industrial.utils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.level.material.Fluid;
-import dev.xhyrom.neoport.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.graft.client.extension.IClientFluidTypeExtensions;
+import dev.xhyrom.graft.fluid.FluidStack;
 
 import java.util.concurrent.ConcurrentHashMap;
 

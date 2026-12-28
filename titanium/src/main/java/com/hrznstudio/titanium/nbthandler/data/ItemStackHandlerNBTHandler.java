@@ -11,7 +11,7 @@ package com.hrznstudio.titanium.nbthandler.data;
 import com.hrznstudio.titanium.api.INBTHandler;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import dev.xhyrom.neoport.neoforge.items.ItemStackHandler;
+import dev.xhyrom.graft.item.ItemStackHandler;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

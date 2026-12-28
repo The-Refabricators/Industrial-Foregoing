@@ -24,7 +24,7 @@ package com.buuz135.industrial.proxy.client.model;
 
 import com.buuz135.industrial.api.conveyor.ConveyorUpgrade;
 import net.minecraft.core.Direction;
-import dev.xhyrom.neoport.neoforge.client.model.data.ModelProperty;
+import dev.xhyrom.graft.client.model.data.ModelProperty;
 
 import java.util.Map;
 

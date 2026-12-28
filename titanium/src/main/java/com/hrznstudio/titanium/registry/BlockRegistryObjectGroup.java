@@ -11,8 +11,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import dev.xhyrom.neoport.neoforge.registries.DeferredHolder;
-import dev.xhyrom.neoport.neoforge.registries.DeferredRegister;
+import dev.xhyrom.graft.registry.DeferredHolder;
+import dev.xhyrom.graft.registry.DeferredRegister;
 
 import javax.annotation.Nonnull;
 import java.util.Objects;

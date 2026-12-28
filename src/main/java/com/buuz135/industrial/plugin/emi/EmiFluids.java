@@ -1,7 +1,7 @@
 package com.buuz135.industrial.plugin.emi;
 
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
-import dev.xhyrom.neoport.transfer.FluidBridge;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.fluid.FluidBridge;
 import dev.emi.emi.api.stack.EmiStack;
 
 /**

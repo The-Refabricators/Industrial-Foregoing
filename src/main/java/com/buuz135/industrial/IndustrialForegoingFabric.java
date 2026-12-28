@@ -1,7 +1,7 @@
 package com.buuz135.industrial;
 
-import dev.xhyrom.neoport.fml.FabricModLoading;
-import dev.xhyrom.neoport.fml.loading.FMLEnvironment;
+import dev.xhyrom.graft.core.loader.FabricModLoading;
+import dev.xhyrom.graft.core.loading.FMLEnvironment;
 import com.buuz135.industrial.utils.Reference;
 import net.fabricmc.api.ModInitializer;
 

@@ -7,8 +7,8 @@
 
 package com.hrznstudio.titanium.util;
 
-import dev.xhyrom.neoport.fml.ModContainer;
-import dev.xhyrom.neoport.fml.ModList;
+import dev.xhyrom.graft.core.loader.ModContainer;
+import dev.xhyrom.graft.core.loader.ModList;
 import com.hrznstudio.titanium.Titanium;
 import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.ClassReader;
@@ -31,7 +31,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 
 /**
- * Finds annotated classes and fields of the mods that are loaded through {@link dev.xhyrom.neoport.fml.FabricModLoading}.
+ * Finds annotated classes and fields of the mods that are loaded through {@link dev.xhyrom.graft.core.loader.FabricModLoading}.
  */
 public class AnnotationUtil {
 

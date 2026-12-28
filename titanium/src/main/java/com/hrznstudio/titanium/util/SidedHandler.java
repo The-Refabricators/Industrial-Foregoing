@@ -7,8 +7,8 @@
 
 package com.hrznstudio.titanium.util;
 
-import dev.xhyrom.neoport.api.distmarker.Dist;
-import dev.xhyrom.neoport.fml.loading.FMLEnvironment;
+import dev.xhyrom.graft.core.Dist;
+import dev.xhyrom.graft.core.loading.FMLEnvironment;
 
 import java.util.function.Supplier;
 

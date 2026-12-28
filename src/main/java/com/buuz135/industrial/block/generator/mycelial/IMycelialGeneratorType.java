@@ -31,8 +31,8 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import dev.xhyrom.neoport.neoforge.common.util.INBTSerializable;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.graft.util.INBTSerializable;
+import dev.xhyrom.graft.fluid.FluidStack;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.Arrays;

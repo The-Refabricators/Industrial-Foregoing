@@ -33,9 +33,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
-import dev.xhyrom.neoport.neoforge.common.Tags;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
-import dev.xhyrom.neoport.neoforge.fluids.crafting.SizedFluidIngredient;
+import dev.xhyrom.graft.tag.Tags;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.fluid.crafting.SizedFluidIngredient;
 
 import java.util.List;
 import java.util.Optional;

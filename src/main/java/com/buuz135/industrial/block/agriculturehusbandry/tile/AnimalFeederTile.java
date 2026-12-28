@@ -37,7 +37,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
-import dev.xhyrom.neoport.neoforge.items.ItemHandlerHelper;
+import dev.xhyrom.graft.item.ItemHandlerHelper;
 
 import javax.annotation.Nonnull;
 import java.util.List;

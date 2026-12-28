@@ -7,7 +7,7 @@
 
 package com.hrznstudio.titanium;
 
-import dev.xhyrom.neoport.neoforge.common.util.RecipeTypes;
+import dev.xhyrom.graft.util.RecipeTypes;
 import com.hrznstudio.titanium._impl.creative.CreativeFEGeneratorBlock;
 import com.hrznstudio.titanium._impl.test.AssetTestBlock;
 import com.hrznstudio.titanium._impl.test.MachineTestBlock;
@@ -41,18 +41,18 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import dev.xhyrom.neoport.api.distmarker.Dist;
+import dev.xhyrom.graft.core.Dist;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
-import dev.xhyrom.neoport.fml.ModContainer;
-import dev.xhyrom.neoport.fml.event.lifecycle.FMLClientSetupEvent;
-import dev.xhyrom.neoport.fml.event.lifecycle.FMLCommonSetupEvent;
-import dev.xhyrom.neoport.fml.loading.FMLLoader;
-import dev.xhyrom.neoport.neoforge.client.event.RenderHighlightEvent;
-import dev.xhyrom.neoport.neoforge.common.extensions.IMenuTypeExtension;
-import dev.xhyrom.neoport.neoforge.event.entity.player.PlayerEvent;
-import dev.xhyrom.neoport.neoforge.event.server.ServerStartingEvent;
-import dev.xhyrom.neoport.neoforge.event.tick.LevelTickEvent;
+import dev.xhyrom.graft.core.loader.ModContainer;
+import dev.xhyrom.graft.event.lifecycle.FMLClientSetupEvent;
+import dev.xhyrom.graft.event.lifecycle.FMLCommonSetupEvent;
+import dev.xhyrom.graft.core.loading.FMLLoader;
+import dev.xhyrom.graft.client.event.RenderHighlightEvent;
+import dev.xhyrom.graft.extension.IMenuTypeExtension;
+import dev.xhyrom.graft.event.entity.player.PlayerEvent;
+import dev.xhyrom.graft.event.server.ServerStartingEvent;
+import dev.xhyrom.graft.event.tick.LevelTickEvent;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

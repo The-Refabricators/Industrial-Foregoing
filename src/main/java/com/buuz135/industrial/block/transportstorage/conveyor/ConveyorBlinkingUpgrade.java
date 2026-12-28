@@ -56,7 +56,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import dev.xhyrom.neoport.neoforge.common.Tags;
+import dev.xhyrom.graft.tag.Tags;
 
 import javax.annotation.Nonnull;
 import java.util.Collections;

@@ -56,8 +56,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.state.BlockState;
-import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
-import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
+import dev.xhyrom.graft.capability.Capabilities;
+import dev.xhyrom.graft.fluid.capability.IFluidHandler;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;

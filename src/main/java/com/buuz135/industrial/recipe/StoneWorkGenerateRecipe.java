@@ -40,8 +40,8 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
-import dev.xhyrom.neoport.neoforge.fluids.capability.templates.FluidTank;
+import dev.xhyrom.graft.fluid.capability.IFluidHandler;
+import dev.xhyrom.graft.fluid.capability.template.FluidTank;
 
 public class StoneWorkGenerateRecipe implements Recipe<CraftingInput> {
 

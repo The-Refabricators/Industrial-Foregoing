@@ -8,8 +8,8 @@
 package com.hrznstudio.titanium.container.addon;
 
 import com.hrznstudio.titanium.component.inventory.InventoryComponent;
-import dev.xhyrom.neoport.neoforge.items.IItemHandler;
-import dev.xhyrom.neoport.neoforge.items.SlotItemHandler;
+import dev.xhyrom.graft.item.IItemHandler;
+import dev.xhyrom.graft.item.SlotItemHandler;
 import org.apache.commons.lang3.tuple.Pair;
 
 public class UpdatableSlotItemHandler extends SlotItemHandler {

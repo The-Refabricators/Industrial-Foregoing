@@ -8,8 +8,8 @@
 package com.hrznstudio.titanium.container.impl;
 
 import net.minecraft.world.item.ItemStack;
-import dev.xhyrom.neoport.neoforge.items.IItemHandler;
-import dev.xhyrom.neoport.neoforge.items.SlotItemHandler;
+import dev.xhyrom.graft.item.IItemHandler;
+import dev.xhyrom.graft.item.SlotItemHandler;
 
 import javax.annotation.Nonnull;
 import java.util.function.BooleanSupplier;

@@ -47,9 +47,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import dev.xhyrom.neoport.neoforge.common.ItemAbilities;
-import dev.xhyrom.neoport.neoforge.common.ItemAbility;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.graft.item.ItemAbilities;
+import dev.xhyrom.graft.item.ItemAbility;
+import dev.xhyrom.graft.fluid.FluidStack;
 import org.apache.commons.lang3.tuple.Pair;
 
 import javax.annotation.Nullable;

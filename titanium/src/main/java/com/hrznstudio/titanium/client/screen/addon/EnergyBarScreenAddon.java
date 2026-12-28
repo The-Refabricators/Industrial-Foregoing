@@ -15,7 +15,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import dev.xhyrom.neoport.neoforge.energy.IEnergyStorage;
+import dev.xhyrom.graft.energy.IEnergyStorage;
 
 import java.awt.*;
 import java.text.DecimalFormat;

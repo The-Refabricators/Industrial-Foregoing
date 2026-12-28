@@ -27,10 +27,10 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.item.ItemStack;
-import dev.xhyrom.neoport.api.distmarker.Dist;
+import dev.xhyrom.graft.core.Dist;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
-import dev.xhyrom.neoport.neoforge.common.util.INBTSerializable;
+import dev.xhyrom.graft.util.INBTSerializable;
 
 import javax.annotation.Nonnull;
 import java.util.Arrays;

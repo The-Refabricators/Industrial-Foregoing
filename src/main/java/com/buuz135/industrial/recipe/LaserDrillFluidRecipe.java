@@ -45,8 +45,8 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.material.Fluids;
-import dev.xhyrom.neoport.neoforge.fluids.crafting.FluidIngredient;
-import dev.xhyrom.neoport.neoforge.fluids.crafting.SizedFluidIngredient;
+import dev.xhyrom.graft.fluid.crafting.FluidIngredient;
+import dev.xhyrom.graft.fluid.crafting.SizedFluidIngredient;
 
 import java.util.ArrayList;
 import java.util.List;

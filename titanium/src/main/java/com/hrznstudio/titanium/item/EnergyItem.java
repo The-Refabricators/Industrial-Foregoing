@@ -11,8 +11,8 @@ import com.hrznstudio.titanium.energy.EnergyStorageItemStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
-import dev.xhyrom.neoport.neoforge.energy.IEnergyStorage;
+import dev.xhyrom.graft.capability.Capabilities;
+import dev.xhyrom.graft.energy.IEnergyStorage;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

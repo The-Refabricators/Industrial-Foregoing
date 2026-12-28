@@ -7,7 +7,7 @@
 
 package com.hrznstudio.titanium.component.fluid;
 
-import dev.xhyrom.neoport.transfer.TransactionKeyed;
+import dev.xhyrom.graft.capability.transfer.TransactionKeyed;
 import com.hrznstudio.titanium.api.IFactory;
 import com.hrznstudio.titanium.api.client.IScreenAddon;
 import com.hrznstudio.titanium.api.client.IScreenAddonProvider;
@@ -18,11 +18,11 @@ import com.hrznstudio.titanium.component.sideness.IFacingComponent;
 import com.hrznstudio.titanium.container.addon.IContainerAddon;
 import com.hrznstudio.titanium.container.addon.IContainerAddonProvider;
 import com.hrznstudio.titanium.util.FacingUtil;
-import dev.xhyrom.neoport.api.distmarker.Dist;
+import dev.xhyrom.graft.core.Dist;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
-import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.fluid.capability.IFluidHandler;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

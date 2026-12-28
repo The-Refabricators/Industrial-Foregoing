@@ -19,9 +19,9 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
-import dev.xhyrom.neoport.neoforge.common.NeoForge;
-import dev.xhyrom.neoport.neoforge.event.OnDatapackSyncEvent;
-import dev.xhyrom.neoport.neoforge.event.tick.ServerTickEvent;
+import dev.xhyrom.graft.event.NeoForge;
+import dev.xhyrom.graft.event.OnDatapackSyncEvent;
+import dev.xhyrom.graft.event.tick.ServerTickEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

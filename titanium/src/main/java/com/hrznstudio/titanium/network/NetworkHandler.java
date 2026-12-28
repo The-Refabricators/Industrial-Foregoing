@@ -7,7 +7,7 @@
 
 package com.hrznstudio.titanium.network;
 
-import dev.xhyrom.neoport.neoforge.network.handling.IPayloadContext;
+import dev.xhyrom.graft.core.network.IPayloadContext;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;

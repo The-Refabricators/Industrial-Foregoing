@@ -10,7 +10,7 @@ package com.hrznstudio.titanium.compat.almostunified;
 import com.almostreliable.unified.api.AlmostUnified;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import dev.xhyrom.neoport.fml.ModList;
+import dev.xhyrom.graft.core.loader.ModList;
 
 import javax.annotation.Nullable;
 

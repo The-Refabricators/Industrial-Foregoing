@@ -23,7 +23,7 @@
 package com.buuz135.industrial.api.recipe.ore;
 
 
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.graft.fluid.FluidStack;
 
 public class OreFluidEntryFermenter {
 

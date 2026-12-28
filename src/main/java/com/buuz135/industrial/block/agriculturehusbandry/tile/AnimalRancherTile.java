@@ -41,12 +41,12 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
-import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
-import dev.xhyrom.neoport.neoforge.common.IShearable;
-import dev.xhyrom.neoport.neoforge.common.util.FakePlayer;
-import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
-import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandlerItem;
-import dev.xhyrom.neoport.neoforge.items.ItemHandlerHelper;
+import dev.xhyrom.graft.capability.Capabilities;
+import dev.xhyrom.graft.extension.IShearable;
+import dev.xhyrom.graft.util.FakePlayer;
+import dev.xhyrom.graft.fluid.capability.IFluidHandler;
+import dev.xhyrom.graft.fluid.capability.IFluidHandlerItem;
+import dev.xhyrom.graft.item.ItemHandlerHelper;
 
 import javax.annotation.Nonnull;
 import java.util.List;

@@ -61,10 +61,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import dev.xhyrom.neoport.neoforge.event.tick.LevelTickEvent;
-import dev.xhyrom.neoport.neoforge.common.util.RecipeTypes;
-import dev.xhyrom.neoport.neoforge.fluids.FluidType;
-import dev.xhyrom.neoport.neoforge.registries.DeferredHolder;
+import dev.xhyrom.graft.event.tick.LevelTickEvent;
+import dev.xhyrom.graft.util.RecipeTypes;
+import dev.xhyrom.graft.fluid.FluidType;
+import dev.xhyrom.graft.registry.DeferredHolder;
 
 
 public class ModuleCore implements IModule {

@@ -10,7 +10,7 @@ package com.hrznstudio.titanium.reward;
 import com.google.gson.JsonParser;
 import com.hrznstudio.titanium.util.URLUtil;
 import net.minecraft.resources.ResourceLocation;
-import dev.xhyrom.neoport.api.distmarker.Dist;
+import dev.xhyrom.graft.core.Dist;
 
 import java.io.IOException;
 import java.net.URL;

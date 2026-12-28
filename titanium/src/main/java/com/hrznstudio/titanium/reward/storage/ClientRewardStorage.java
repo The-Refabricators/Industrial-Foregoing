@@ -9,7 +9,7 @@ package com.hrznstudio.titanium.reward.storage;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import dev.xhyrom.neoport.neoforge.common.util.INBTSerializable;
+import dev.xhyrom.graft.util.INBTSerializable;
 
 import java.util.HashMap;
 import java.util.UUID;

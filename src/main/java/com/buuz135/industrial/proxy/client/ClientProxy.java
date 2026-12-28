@@ -66,13 +66,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import dev.xhyrom.neoport.bus.api.SubscribeEvent;
-import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
-import dev.xhyrom.neoport.neoforge.client.event.EntityRenderersEvent;
-import dev.xhyrom.neoport.neoforge.client.extensions.common.IClientItemExtensions;
-import dev.xhyrom.neoport.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import dev.xhyrom.neoport.neoforge.common.NeoForge;
-import dev.xhyrom.neoport.neoforge.event.entity.player.ItemTooltipEvent;
+import dev.xhyrom.graft.event.SubscribeEvent;
+import dev.xhyrom.graft.capability.Capabilities;
+import dev.xhyrom.graft.client.event.EntityRenderersEvent;
+import dev.xhyrom.graft.client.extension.IClientItemExtensions;
+import dev.xhyrom.graft.client.extension.RegisterClientExtensionsEvent;
+import dev.xhyrom.graft.event.NeoForge;
+import dev.xhyrom.graft.event.entity.player.ItemTooltipEvent;
 
 import java.util.Calendar;
 

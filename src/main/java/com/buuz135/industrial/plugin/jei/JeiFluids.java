@@ -1,7 +1,7 @@
 package com.buuz135.industrial.plugin.jei;
 
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
-import dev.xhyrom.neoport.transfer.FluidBridge;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.fluid.FluidBridge;
 import mezz.jei.api.fabric.ingredients.fluids.IJeiFluidIngredient;
 import mezz.jei.api.fabric.ingredients.fluids.JeiFluidIngredient;
 

@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import net.minecraft.world.level.block.StainedGlassPaneBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import dev.xhyrom.neoport.neoforge.client.model.data.ModelData;
+import dev.xhyrom.graft.client.model.data.ModelData;
 import org.jetbrains.annotations.NotNull;
 
 import static net.minecraft.client.renderer.entity.ItemRenderer.*;

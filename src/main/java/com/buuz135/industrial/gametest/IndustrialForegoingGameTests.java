@@ -1,17 +1,17 @@
 package com.buuz135.industrial.gametest;
 
-import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
-import dev.xhyrom.neoport.neoforge.energy.IEnergyStorage;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
-import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
-import dev.xhyrom.neoport.neoforge.items.IItemHandler;
+import dev.xhyrom.graft.capability.Capabilities;
+import dev.xhyrom.graft.energy.IEnergyStorage;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.fluid.capability.IFluidHandler;
+import dev.xhyrom.graft.item.IItemHandler;
 import com.buuz135.industrial.block.core.tile.DissolutionChamberTile;
 import com.buuz135.industrial.module.ModuleAgricultureHusbandry;
 import com.buuz135.industrial.module.ModuleCore;
 import com.buuz135.industrial.module.ModuleTool;
 import com.buuz135.industrial.utils.IFAttachments;
-import dev.xhyrom.neoport.neoforge.items.ItemStackHandler;
-import dev.xhyrom.neoport.transfer.ItemBridge;
+import dev.xhyrom.graft.item.ItemStackHandler;
+import dev.xhyrom.graft.item.ItemBridge;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -202,7 +202,7 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
 
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
     public void reflectionHelperResolvesMappedMethods(GameTestHelper ctx) throws NoSuchMethodException {
-        var method = dev.xhyrom.neoport.fml.util.ObfuscationReflectionHelper.findMethodWithReturnType(
+        var method = dev.xhyrom.graft.util.ObfuscationReflectionHelper.findMethodWithReturnType(
                 net.minecraft.world.entity.Mob.class, "dropCustomDeathLoot", void.class,
                 ServerLevel.class, net.minecraft.world.damagesource.DamageSource.class, boolean.class);
         ctx.assertTrue(method != null, "ObfuscationReflectionHelper did not resolve dropCustomDeathLoot");

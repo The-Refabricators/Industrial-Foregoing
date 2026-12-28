@@ -35,7 +35,7 @@ dependencies {
     compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
     implementation project(path: ':titanium', configuration: 'namedElements')
     include project(':titanium')
-    include project(':neoport')
+    include project(':graft')
 
     modCompileOnly "mezz.jei:jei-1.21.1-fabric-api:${jei_version}"
     modCompileOnly("dev.emi:emi-fabric:${emi_version}:api") { transitive = false }
@@ -151,7 +151,7 @@ subprojects {
     }
 
     loom {
-        accessWidenerPath = rootProject.file('neoport/src/main/resources/neoport.accesswidener')
+        accessWidenerPath = rootProject.file('graft/src/main/resources/graft.accesswidener')
     }
 
     java {
@@ -170,7 +170,7 @@ subprojects {
     }
 
     processResources {
-        def props = [version: "${minecraft_version}-${[':titanium': titanium_version, ':neoport': neoport_version][project.path]}", minecraft_version: minecraft_version]
+        def props = [version: "${minecraft_version}-${[':titanium': titanium_version, ':graft': graft_version][project.path]}", minecraft_version: minecraft_version]
         inputs.properties props
         filesMatching('fabric.mod.json') { expand props }
     }

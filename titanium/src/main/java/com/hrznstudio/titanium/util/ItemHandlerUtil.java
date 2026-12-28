@@ -8,7 +8,7 @@
 package com.hrznstudio.titanium.util;
 
 import net.minecraft.world.item.ItemStack;
-import dev.xhyrom.neoport.neoforge.items.IItemHandler;
+import dev.xhyrom.graft.item.IItemHandler;
 
 import javax.annotation.Nonnull;
 

@@ -8,7 +8,7 @@
 package com.hrznstudio.titanium.network;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import dev.xhyrom.neoport.neoforge.network.handling.IPayloadContext;
+import dev.xhyrom.graft.core.network.IPayloadContext;
 
 import java.io.Serializable;
 import java.lang.reflect.Field;

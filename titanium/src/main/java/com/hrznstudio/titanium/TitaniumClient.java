@@ -26,9 +26,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
-import dev.xhyrom.neoport.bus.api.IEventBus;
-import dev.xhyrom.neoport.neoforge.client.event.RegisterMenuScreensEvent;
-import dev.xhyrom.neoport.neoforge.client.event.RenderHighlightEvent;
+import dev.xhyrom.graft.event.IEventBus;
+import dev.xhyrom.graft.client.event.RegisterMenuScreensEvent;
+import dev.xhyrom.graft.client.event.RenderHighlightEvent;
 
 public class TitaniumClient {
     public static void registerModelLoader() {

@@ -33,8 +33,8 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import dev.xhyrom.neoport.neoforge.common.CommonHooks;
-import dev.xhyrom.neoport.neoforge.common.util.FakePlayer;
+import dev.xhyrom.graft.event.CommonHooks;
+import dev.xhyrom.graft.util.FakePlayer;
 
 import java.util.UUID;
 

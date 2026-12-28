@@ -7,8 +7,8 @@
 
 package com.hrznstudio.titanium;
 
-import dev.xhyrom.neoport.fml.FabricModLoading;
-import dev.xhyrom.neoport.fml.loading.FMLEnvironment;
+import dev.xhyrom.graft.core.loader.FabricModLoading;
+import dev.xhyrom.graft.core.loading.FMLEnvironment;
 import net.fabricmc.api.ModInitializer;
 
 public class TitaniumFabric implements ModInitializer {

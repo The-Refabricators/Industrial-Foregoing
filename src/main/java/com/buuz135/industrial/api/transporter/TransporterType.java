@@ -44,7 +44,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import dev.xhyrom.neoport.neoforge.common.util.INBTSerializable;
+import dev.xhyrom.graft.util.INBTSerializable;
 import org.joml.Vector3f;
 
 import java.util.ArrayList;

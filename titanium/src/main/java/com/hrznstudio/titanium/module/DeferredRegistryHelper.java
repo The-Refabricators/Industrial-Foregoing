@@ -21,12 +21,12 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import dev.xhyrom.neoport.bus.api.IEventBus;
-import dev.xhyrom.neoport.fml.ModList;
-import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
-import dev.xhyrom.neoport.neoforge.capabilities.RegisterCapabilitiesEvent;
-import dev.xhyrom.neoport.neoforge.registries.DeferredHolder;
-import dev.xhyrom.neoport.neoforge.registries.DeferredRegister;
+import dev.xhyrom.graft.event.IEventBus;
+import dev.xhyrom.graft.core.loader.ModList;
+import dev.xhyrom.graft.capability.Capabilities;
+import dev.xhyrom.graft.capability.RegisterCapabilitiesEvent;
+import dev.xhyrom.graft.registry.DeferredHolder;
+import dev.xhyrom.graft.registry.DeferredRegister;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;

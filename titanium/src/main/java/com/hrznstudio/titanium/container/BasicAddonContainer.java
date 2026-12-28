@@ -29,7 +29,7 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.Level;
-import dev.xhyrom.neoport.neoforge.registries.DeferredHolder;
+import dev.xhyrom.graft.registry.DeferredHolder;
 
 public class BasicAddonContainer extends BasicInventoryContainer implements IObjectContainer, ILocatable {
 

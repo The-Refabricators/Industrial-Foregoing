@@ -17,7 +17,7 @@ import com.hrznstudio.titanium.network.IButtonHandler;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import dev.xhyrom.neoport.neoforge.capabilities.ItemCapability;
+import dev.xhyrom.graft.capability.ItemCapability;
 
 import javax.annotation.Nonnull;
 import java.util.List;

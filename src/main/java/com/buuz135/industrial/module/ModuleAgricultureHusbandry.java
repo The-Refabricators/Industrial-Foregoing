@@ -35,7 +35,7 @@ import com.hrznstudio.titanium.tab.TitaniumTab;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import dev.xhyrom.neoport.neoforge.registries.DeferredHolder;
+import dev.xhyrom.graft.registry.DeferredHolder;
 
 
 public class ModuleAgricultureHusbandry implements IModule {

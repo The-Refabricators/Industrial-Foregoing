@@ -32,8 +32,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
-import dev.xhyrom.neoport.neoforge.items.ItemStackHandler;
+import dev.xhyrom.graft.capability.Capabilities;
+import dev.xhyrom.graft.item.ItemStackHandler;
 
 public class ItemStackUtils {
 

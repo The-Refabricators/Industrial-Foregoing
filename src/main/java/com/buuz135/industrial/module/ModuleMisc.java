@@ -32,7 +32,7 @@ import com.hrznstudio.titanium.module.DeferredRegistryHelper;
 import com.hrznstudio.titanium.tab.TitaniumTab;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Mob;
-import dev.xhyrom.neoport.neoforge.event.tick.EntityTickEvent;
+import dev.xhyrom.graft.event.tick.EntityTickEvent;
 
 
 public class ModuleMisc implements IModule {

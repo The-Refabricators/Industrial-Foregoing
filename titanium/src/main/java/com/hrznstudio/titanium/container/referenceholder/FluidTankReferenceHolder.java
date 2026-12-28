@@ -10,7 +10,7 @@ package com.hrznstudio.titanium.container.referenceholder;
 import com.hrznstudio.titanium.component.fluid.FluidTankComponent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.inventory.ContainerData;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.graft.fluid.FluidStack;
 
 public class FluidTankReferenceHolder implements ContainerData {
     private final FluidTankComponent<?> fluidTank;

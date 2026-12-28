@@ -8,6 +8,9 @@
     "Buuz135",
     "xhyrom"
   ],
+  "contributors": [
+    "Acula Corporation (original NeoPort)"
+  ],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
@@ -39,7 +42,7 @@
     "minecraft": "~1.21.1",
     "java": ">=21",
     "fabric-api": "*",
-    "neoport": "*",
+    "graft": "*",
     "titanium": "*",
     "forgeconfigapiport": "*"
   },

@@ -16,7 +16,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import dev.xhyrom.neoport.neoforge.capabilities.Capabilities;
+import dev.xhyrom.graft.capability.Capabilities;
 
 import javax.annotation.Nonnull;
 

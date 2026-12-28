@@ -31,11 +31,11 @@ import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import dev.xhyrom.neoport.neoforge.common.SpecialPlantable;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
-import dev.xhyrom.neoport.neoforge.fluids.capability.IFluidHandler;
-import dev.xhyrom.neoport.neoforge.items.IItemHandler;
-import dev.xhyrom.neoport.neoforge.items.ItemHandlerHelper;
+import dev.xhyrom.graft.extension.SpecialPlantable;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.fluid.capability.IFluidHandler;
+import dev.xhyrom.graft.item.IItemHandler;
+import dev.xhyrom.graft.item.ItemHandlerHelper;
 
 import javax.annotation.Nonnull;
 import java.util.ArrayList;

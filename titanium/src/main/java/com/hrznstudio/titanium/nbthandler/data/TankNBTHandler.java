@@ -9,7 +9,7 @@ package com.hrznstudio.titanium.nbthandler.data;
 
 import com.hrznstudio.titanium.api.INBTHandler;
 import net.minecraft.nbt.CompoundTag;
-import dev.xhyrom.neoport.neoforge.fluids.capability.templates.FluidTank;
+import dev.xhyrom.graft.fluid.capability.template.FluidTank;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

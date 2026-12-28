@@ -31,8 +31,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import dev.xhyrom.neoport.neoforge.items.SlotItemHandler;
-import dev.xhyrom.neoport.neoforge.registries.DeferredHolder;
+import dev.xhyrom.graft.item.SlotItemHandler;
+import dev.xhyrom.graft.registry.DeferredHolder;
 
 public class ContainerTransporter extends AbstractContainerMenu {
 

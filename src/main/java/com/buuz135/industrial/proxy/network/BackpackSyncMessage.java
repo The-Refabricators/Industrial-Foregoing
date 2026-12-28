@@ -25,7 +25,7 @@ package com.buuz135.industrial.proxy.network;
 import com.buuz135.industrial.worlddata.BackpackDataManager;
 import com.hrznstudio.titanium.network.Message;
 import net.minecraft.nbt.CompoundTag;
-import dev.xhyrom.neoport.neoforge.network.handling.IPayloadContext;
+import dev.xhyrom.graft.core.network.IPayloadContext;
 
 
 public class BackpackSyncMessage extends Message {

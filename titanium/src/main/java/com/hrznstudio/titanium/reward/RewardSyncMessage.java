@@ -10,7 +10,7 @@ package com.hrznstudio.titanium.reward;
 import com.hrznstudio.titanium.network.Message;
 import com.hrznstudio.titanium.reward.storage.ClientRewardStorage;
 import net.minecraft.nbt.CompoundTag;
-import dev.xhyrom.neoport.neoforge.network.handling.IPayloadContext;
+import dev.xhyrom.graft.core.network.IPayloadContext;
 
 public class RewardSyncMessage extends Message {
 

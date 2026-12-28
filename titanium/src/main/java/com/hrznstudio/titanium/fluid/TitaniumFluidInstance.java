@@ -20,10 +20,10 @@ import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import dev.xhyrom.neoport.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import dev.xhyrom.neoport.neoforge.fluids.FluidType;
-import dev.xhyrom.neoport.neoforge.registries.DeferredHolder;
-import dev.xhyrom.neoport.neoforge.registries.NeoForgeRegistries;
+import dev.xhyrom.graft.client.extension.IClientFluidTypeExtensions;
+import dev.xhyrom.graft.fluid.FluidType;
+import dev.xhyrom.graft.registry.DeferredHolder;
+import dev.xhyrom.graft.registry.NeoForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.util.function.Consumer;

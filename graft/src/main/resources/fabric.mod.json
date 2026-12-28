@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "graft",
+  "version": "${version}",
+  "name": "Graft",
+  "description": "Fabric compatibility shim for the NeoForge API that Industrial Foregoing and Titanium need, started from NeoPort.",
+  "authors": [
+    "xhyrom",
+    "Acula Corporation (original NeoPort)"
+  ],
+  "license": "LGPL-2.1-only",
+  "environment": "*",
+  "accessWidener": "graft.accesswidener",
+  "entrypoints": {
+    "main": [
+      "dev.xhyrom.graft.Graft"
+    ],
+    "client": [
+      "dev.xhyrom.graft.client.GraftClient"
+    ],
+    "server": [
+      "dev.xhyrom.graft.GraftServer"
+    ]
+  },
+  "mixins": [
+    "graft.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "forgeconfigapiport": "*"
+  },
+  "custom": {
+    "loom:injected_interfaces": {
+      "net/minecraft/class_3611": [
+        "dev/xhyrom/graft/extension/IFluidExtension"
+      ],
+      "net/minecraft/class_3610": [
+        "dev/xhyrom/graft/extension/IFluidStateExtension"
+      ],
+      "net/minecraft/class_1937": [
+        "dev/xhyrom/graft/extension/ILevelExtension"
+      ],
+      "net/minecraft/class_1799": [
+        "dev/xhyrom/graft/extension/IItemStackExtension"
+      ],
+      "net/minecraft/class_1792": [
+        "dev/xhyrom/graft/extension/IItemExtension"
+      ],
+      "net/minecraft/class_2248": [
+        "dev/xhyrom/graft/extension/IBlockExtension"
+      ],
+      "net/minecraft/class_1297": [
+        "dev/xhyrom/graft/extension/IEntityExtension"
+      ],
+      "net/minecraft/class_2586": [
+        "dev/xhyrom/graft/extension/IBlockEntityExtension"
+      ],
+      "net/minecraft/class_1657": [
+        "dev/xhyrom/graft/extension/IPlayerExtension"
+      ],
+      "net/minecraft/class_332": [
+        "dev/xhyrom/graft/client/extension/IGuiGraphicsExtension"
+      ]
+    }
+  }
+}

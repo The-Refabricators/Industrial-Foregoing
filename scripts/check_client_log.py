@@ -35,10 +35,10 @@ def main():
         low = line.lower()
         if "error" in low or "exception" in low or "mixin apply failed" in low:
             # Ignore unrelated vanilla/Fabric noise that is not from our mods.
-            if any(tag in line for tag in ("industrialforegoing", "neoport", "titanium")) and "WARN" not in line:
+            if any(tag in line for tag in ("industrialforegoing", "graft", "titanium")) and "WARN" not in line:
                 errors.append(f"error log line: {line.strip()}")
         if "Unable to load model" in line or "missing model" in line or "Missing texture" in line:
-            if "industrialforegoing" in line or "neoport" in line:
+            if "industrialforegoing" in line or "graft" in line:
                 errors.append(f"model error: {line.strip()}")
     # Optional integration smoke checks: required only for mods that are actually loaded.
     loaded_mods = set(re.findall(r"^\s+- (\w+) ", log, re.M))

@@ -56,8 +56,8 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import dev.xhyrom.neoport.neoforge.event.EventHooks;
-import dev.xhyrom.neoport.neoforge.items.ItemHandlerHelper;
+import dev.xhyrom.graft.event.EventHooks;
+import dev.xhyrom.graft.item.ItemHandlerHelper;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;

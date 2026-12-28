@@ -23,7 +23,7 @@
 package com.buuz135.industrial.plugin.jei.generator;
 
 import net.minecraft.world.item.crafting.Ingredient;
-import dev.xhyrom.neoport.neoforge.fluids.FluidStack;
+import dev.xhyrom.graft.fluid.FluidStack;
 
 import java.util.List;
 
