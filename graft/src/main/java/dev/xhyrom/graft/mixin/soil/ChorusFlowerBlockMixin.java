@@ -1,7 +1,6 @@
 package dev.xhyrom.graft.mixin.soil;
 
 import dev.xhyrom.graft.extension.Soil;
-import dev.xhyrom.graft.util.TriState;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -20,8 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ChorusFlowerBlockMixin {
     @Inject(method = "canSurvive", at = @At("HEAD"), cancellable = true)
     private void graft$askSoil(BlockState state, LevelReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-        TriState decision = Soil.canSustainPlant(level, pos.below(), Direction.UP, state);
-        if (!decision.isDefault()) cir.setReturnValue(decision.isTrue());
+        SoilChecks.surviveOnBelow(state, level, pos, cir);
     }
 
     /** The block right below the flower. */

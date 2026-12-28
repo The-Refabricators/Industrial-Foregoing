@@ -4,7 +4,9 @@ import dev.xhyrom.graft.fluid.FluidType;
 import dev.xhyrom.graft.registry.NeoForgeRegistries;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -42,8 +44,11 @@ public interface ModdedFluidContact {
     /** Returns the type of a fluid whose physics vanilla does not handle, or {@code null} for all other fluids. */
     @Nullable
     static FluidType typeOf(FluidState state) {
-        if (state.isEmpty() || state.is(FluidTags.WATER) || state.is(FluidTags.LAVA)) return null;
-        FluidType type = state.getType().getFluidType();
+        if (state.isEmpty()) return null;
+        Fluid fluid = state.getType();
+        if (fluid == Fluids.WATER || fluid == Fluids.FLOWING_WATER || fluid == Fluids.LAVA || fluid == Fluids.FLOWING_LAVA) return null;
+        if (state.is(FluidTags.WATER) || state.is(FluidTags.LAVA)) return null;
+        FluidType type = fluid.getFluidType();
         return NeoForgeRegistries.FLUID_TYPES.getKey(type) == null ? null : type;
     }
 }

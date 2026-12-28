@@ -1,9 +1,7 @@
 package dev.xhyrom.graft.mixin.soil;
 
 import dev.xhyrom.graft.extension.Soil;
-import dev.xhyrom.graft.util.TriState;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.MushroomBlock;
@@ -19,7 +17,6 @@ public abstract class MushroomBlockMixin {
     private void graft$askSoil(BlockState state, LevelReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
         BlockState soil = level.getBlockState(pos.below());
         if (soil.is(BlockTags.MUSHROOM_GROW_BLOCK)) return;
-        TriState decision = Soil.canSustainPlant(level, pos.below(), Direction.UP, state);
-        if (!decision.isDefault()) cir.setReturnValue(decision.isTrue());
+        SoilChecks.surviveOnBelow(state, level, pos, cir);
     }
 }

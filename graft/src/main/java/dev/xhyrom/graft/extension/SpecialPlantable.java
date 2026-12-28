@@ -42,5 +42,5 @@ public interface SpecialPlantable {
      */
     default boolean villagerCanPlantItem(Villager villager) {
         return false;
-    };
+    }
 }

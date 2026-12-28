@@ -19,8 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BambooStalkBlockMixin {
     @Inject(method = "canSurvive", at = @At("HEAD"), cancellable = true)
     private void graft$askSoil(BlockState state, LevelReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-        TriState decision = Soil.canSustainPlant(level, pos.below(), Direction.UP, state);
-        if (!decision.isDefault()) cir.setReturnValue(decision.isTrue());
+        SoilChecks.surviveOnBelow(state, level, pos, cir);
     }
 
     @ModifyExpressionValue(method = "getStateForPlacement", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/tags/TagKey;)Z", ordinal = 0))

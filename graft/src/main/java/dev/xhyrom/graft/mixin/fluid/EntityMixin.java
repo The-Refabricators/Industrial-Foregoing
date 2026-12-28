@@ -36,6 +36,8 @@ public abstract class EntityMixin implements ModdedFluidContact {
     private double graft$fluidHeight;
     @Unique
     private FluidType graft$eyeFluid;
+    @Unique
+    private BlockPos.MutableBlockPos graft$position;
 
     @Shadow
     public abstract Level level();
@@ -122,21 +124,25 @@ public abstract class EntityMixin implements ModdedFluidContact {
         int maxY = Mth.ceil(box.maxY);
         int maxZ = Mth.ceil(box.maxZ);
         Map<FluidType, FluidContact> contacts = null;
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        BlockPos.MutableBlockPos pos = this.graft$position;
+        if (pos == null) pos = this.graft$position = new BlockPos.MutableBlockPos();
+        Level level = this.level();
+        Entity self = (Entity) (Object) this;
+        boolean pushed = this.isPushedByFluid();
         for (int x = Mth.floor(box.minX); x < maxX; x++) {
             for (int y = Mth.floor(box.minY); y < maxY; y++) {
                 for (int z = Mth.floor(box.minZ); z < maxZ; z++) {
-                    FluidState state = this.level().getFluidState(pos.set(x, y, z));
+                    FluidState state = level.getFluidState(pos.set(x, y, z));
                     FluidType type = ModdedFluidContact.typeOf(state);
                     if (type == null) continue;
-                    double surface = y + state.getHeight(this.level(), pos);
+                    double surface = y + state.getHeight(level, pos);
                     if (surface < box.minY) continue;
 
                     if (contacts == null) contacts = new Object2ObjectArrayMap<>();
-                    FluidContact contact = contacts.computeIfAbsent(type, t -> new FluidContact());
+                    FluidContact contact = contacts.computeIfAbsent(type, unused -> new FluidContact());
                     contact.height = Math.max(surface - box.minY, contact.height);
-                    if (this.isPushedByFluid() && type.canPushEntity((Entity) (Object) this)) {
-                        Vec3 flow = state.getFlow(this.level(), pos);
+                    if (pushed && type.canPushEntity(self)) {
+                        Vec3 flow = state.getFlow(level, pos);
                         contact.flow = contact.flow.add(contact.height < 0.4 ? flow.scale(contact.height) : flow);
                         contact.blocks++;
                     }
@@ -165,10 +171,13 @@ public abstract class EntityMixin implements ModdedFluidContact {
         this.graft$eyeFluid = null;
         double eyeY = this.getEyeY();
         if (this.getVehicle() instanceof Boat boat && !boat.isUnderWater() && boat.getBoundingBox().maxY >= eyeY && boat.getBoundingBox().minY <= eyeY) return;
-        BlockPos pos = BlockPos.containing(this.getX(), eyeY, this.getZ());
-        FluidState state = this.level().getFluidState(pos);
+        BlockPos.MutableBlockPos pos = this.graft$position;
+        if (pos == null) pos = this.graft$position = new BlockPos.MutableBlockPos();
+        pos.set(Mth.floor(this.getX()), Mth.floor(eyeY), Mth.floor(this.getZ()));
+        Level level = this.level();
+        FluidState state = level.getFluidState(pos);
         FluidType type = ModdedFluidContact.typeOf(state);
-        if (type != null && pos.getY() + state.getHeight(this.level(), pos) > eyeY) this.graft$eyeFluid = type;
+        if (type != null && pos.getY() + state.getHeight(level, pos) > eyeY) this.graft$eyeFluid = type;
     }
 
     @ModifyExpressionValue(method = "updateSwimming", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isInWater()Z"))

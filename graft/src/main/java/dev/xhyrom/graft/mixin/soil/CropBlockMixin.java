@@ -23,8 +23,7 @@ public abstract class CropBlockMixin {
     /** Soil that takes the plant also makes up for missing light. */
     @Inject(method = "canSurvive", at = @At("HEAD"), cancellable = true)
     private void graft$askSoil(BlockState state, LevelReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-        TriState decision = Soil.canSustainPlant(level, pos.below(), Direction.UP, state);
-        if (!decision.isDefault()) cir.setReturnValue(decision.isTrue());
+        SoilChecks.surviveOnBelow(state, level, pos, cir);
     }
 
     @WrapOperation(method = "getGrowthSpeed", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z", ordinal = 0))
