@@ -5,18 +5,12 @@
 
 package dev.xhyrom.graft.energy;
 
+import dev.xhyrom.graft.util.INBTSerializable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.util.Mth;
-import dev.xhyrom.graft.util.INBTSerializable;
 
-/**
- * Reference implementation of {@link IEnergyStorage}. Use/extend this or implement your own.
- *
- * Derived from the Redstone Flux power system designed by King Lemming and originally utilized in Thermal Expansion and related mods.
- * Created with consent and permission of King Lemming and Team CoFH. Released with permission under LGPL 2.1 when bundled with Forge.
- */
+/** Reference implementation of {@link IEnergyStorage}, derived from Redstone Flux by King Lemming. */
 public class EnergyStorage implements IEnergyStorage, INBTSerializable<Tag> {
     protected int energy;
     protected int capacity;
@@ -44,26 +38,20 @@ public class EnergyStorage implements IEnergyStorage, INBTSerializable<Tag> {
 
     @Override
     public int receiveEnergy(int toReceive, boolean simulate) {
-        if (!canReceive() || toReceive <= 0) {
-            return 0;
-        }
-
-        int energyReceived = Mth.clamp(this.capacity - this.energy, 0, Math.min(this.maxReceive, toReceive));
-        if (!simulate)
-            this.energy += energyReceived;
-        return energyReceived;
+        if (!this.canReceive() || toReceive <= 0) return 0;
+        int received = Math.min(Math.min(this.maxReceive, toReceive), this.capacity - this.energy);
+        if (received <= 0) return 0;
+        if (!simulate) this.energy += received;
+        return received;
     }
 
     @Override
     public int extractEnergy(int toExtract, boolean simulate) {
-        if (!canExtract() || toExtract <= 0) {
-            return 0;
-        }
-
-        int energyExtracted = Math.min(this.energy, Math.min(this.maxExtract, toExtract));
-        if (!simulate)
-            this.energy -= energyExtracted;
-        return energyExtracted;
+        if (!this.canExtract() || toExtract <= 0) return 0;
+        int extracted = Math.min(this.energy, Math.min(this.maxExtract, toExtract));
+        if (extracted <= 0) return 0;
+        if (!simulate) this.energy -= extracted;
+        return extracted;
     }
 
     @Override
@@ -93,8 +81,9 @@ public class EnergyStorage implements IEnergyStorage, INBTSerializable<Tag> {
 
     @Override
     public void deserializeNBT(HolderLookup.Provider provider, Tag nbt) {
-        if (!(nbt instanceof IntTag intNbt))
+        if (!(nbt instanceof IntTag intTag)) {
             throw new IllegalArgumentException("Can not deserialize to an instance that isn't the default implementation");
-        this.energy = intNbt.getAsInt();
+        }
+        this.energy = intTag.getAsInt();
     }
 }

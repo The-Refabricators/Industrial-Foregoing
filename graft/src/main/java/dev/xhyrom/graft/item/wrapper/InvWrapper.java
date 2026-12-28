@@ -5,10 +5,11 @@
 
 package dev.xhyrom.graft.item.wrapper;
 
+import dev.xhyrom.graft.item.IItemHandlerModifiable;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
-import dev.xhyrom.graft.item.IItemHandlerModifiable;
 
+/** Exposes a vanilla {@link Container} as an item handler. */
 public class InvWrapper implements IItemHandlerModifiable {
     private final Container inv;
 
@@ -17,144 +18,93 @@ public class InvWrapper implements IItemHandlerModifiable {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (o == null || getClass() != o.getClass())
-            return false;
-
-        InvWrapper that = (InvWrapper) o;
-
-        return getInv().equals(that.getInv());
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        return other instanceof InvWrapper wrapper && this.getInv().equals(wrapper.getInv());
     }
 
     @Override
     public int hashCode() {
-        return getInv().hashCode();
+        return this.getInv().hashCode();
     }
 
     @Override
     public int getSlots() {
-        return getInv().getContainerSize();
+        return this.inv.getContainerSize();
     }
 
     @Override
     public ItemStack getStackInSlot(int slot) {
-        return getInv().getItem(slot);
+        return this.inv.getItem(slot);
     }
 
     @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-        if (stack.isEmpty())
-            return ItemStack.EMPTY;
-
-        ItemStack stackInSlot = getInv().getItem(slot);
-
-        int m;
-        if (!stackInSlot.isEmpty()) {
-            if (stackInSlot.getCount() >= Math.min(stackInSlot.getMaxStackSize(), getSlotLimit(slot)))
-                return stack;
-
-            if (!ItemStack.isSameItemSameComponents(stack, stackInSlot))
-                return stack;
-
-            if (!getInv().canPlaceItem(slot, stack))
-                return stack;
-
-            m = Math.min(stack.getMaxStackSize(), getSlotLimit(slot)) - stackInSlot.getCount();
-
-            if (stack.getCount() <= m) {
-                if (!simulate) {
-                    ItemStack copy = stack.copy();
-                    copy.grow(stackInSlot.getCount());
-                    getInv().setItem(slot, copy);
-                    getInv().setChanged();
-                }
-
-                return ItemStack.EMPTY;
-            } else {
-                // copy the stack to not modify the original one
-                stack = stack.copy();
-                if (!simulate) {
-                    ItemStack copy = stack.split(m);
-                    copy.grow(stackInSlot.getCount());
-                    getInv().setItem(slot, copy);
-                    getInv().setChanged();
-                    return stack;
-                } else {
-                    stack.shrink(m);
-                    return stack;
-                }
-            }
-        } else {
-            if (!getInv().canPlaceItem(slot, stack))
-                return stack;
-
-            m = Math.min(stack.getMaxStackSize(), getSlotLimit(slot));
-            if (m < stack.getCount()) {
-                // copy the stack to not modify the original one
-                stack = stack.copy();
-                if (!simulate) {
-                    getInv().setItem(slot, stack.split(m));
-                    getInv().setChanged();
-                    return stack;
-                } else {
-                    stack.shrink(m);
-                    return stack;
-                }
-            } else {
-                if (!simulate) {
-                    getInv().setItem(slot, stack);
-                    getInv().setChanged();
-                }
-                return ItemStack.EMPTY;
-            }
+        if (stack.isEmpty()) return ItemStack.EMPTY;
+        ItemStack existing = this.inv.getItem(slot);
+        int limit = Math.min(stack.getMaxStackSize(), this.getSlotLimit(slot));
+        if (!existing.isEmpty()) {
+            if (existing.getCount() >= Math.min(existing.getMaxStackSize(), this.getSlotLimit(slot))) return stack;
+            if (!ItemStack.isSameItemSameComponents(stack, existing)) return stack;
+            if (!this.inv.canPlaceItem(slot, stack)) return stack;
+            limit -= existing.getCount();
+        } else if (!this.inv.canPlaceItem(slot, stack)) {
+            return stack;
         }
+
+        if (stack.getCount() <= limit) {
+            if (!simulate) {
+                ItemStack placed = stack.copy();
+                if (!existing.isEmpty()) {
+                    placed.grow(existing.getCount());
+                    this.inv.setItem(slot, placed);
+                } else {
+                    this.inv.setItem(slot, stack);
+                }
+                this.inv.setChanged();
+            }
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack remainder = stack.copy();
+        ItemStack placed = remainder.split(limit);
+        if (!simulate) {
+            if (!existing.isEmpty()) placed.grow(existing.getCount());
+            this.inv.setItem(slot, placed);
+            this.inv.setChanged();
+            return remainder;
+        }
+        return stack.copyWithCount(stack.getCount() - limit);
     }
 
     @Override
     public ItemStack extractItem(int slot, int amount, boolean simulate) {
-        if (amount == 0)
-            return ItemStack.EMPTY;
-
-        ItemStack stackInSlot = getInv().getItem(slot);
-
-        if (stackInSlot.isEmpty())
-            return ItemStack.EMPTY;
-
-        if (simulate) {
-            if (stackInSlot.getCount() < amount) {
-                return stackInSlot.copy();
-            } else {
-                ItemStack copy = stackInSlot.copy();
-                copy.setCount(amount);
-                return copy;
-            }
-        } else {
-            int m = Math.min(stackInSlot.getCount(), amount);
-
-            ItemStack decrStackSize = getInv().removeItem(slot, m);
-            getInv().setChanged();
-            return decrStackSize;
-        }
+        if (amount == 0) return ItemStack.EMPTY;
+        ItemStack existing = this.inv.getItem(slot);
+        if (existing.isEmpty()) return ItemStack.EMPTY;
+        if (simulate) return existing.copyWithCount(Math.min(existing.getCount(), amount));
+        int extracted = Math.min(existing.getCount(), amount);
+        ItemStack removed = this.inv.removeItem(slot, extracted);
+        this.inv.setChanged();
+        return removed;
     }
 
     @Override
     public void setStackInSlot(int slot, ItemStack stack) {
-        getInv().setItem(slot, stack);
+        this.inv.setItem(slot, stack);
     }
 
     @Override
     public int getSlotLimit(int slot) {
-        return getInv().getMaxStackSize();
+        return this.inv.getMaxStackSize();
     }
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
-        return getInv().canPlaceItem(slot, stack);
+        return this.inv.canPlaceItem(slot, stack);
     }
 
     public Container getInv() {
-        return inv;
+        return this.inv;
     }
 }

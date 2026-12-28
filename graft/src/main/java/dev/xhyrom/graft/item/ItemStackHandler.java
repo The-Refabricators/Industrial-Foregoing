@@ -5,6 +5,7 @@
 
 package dev.xhyrom.graft.item;
 
+import dev.xhyrom.graft.util.INBTSerializable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -12,7 +13,6 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import dev.xhyrom.graft.util.INBTSerializable;
 
 public class ItemStackHandler implements IItemHandler, IItemHandlerModifiable, INBTSerializable<CompoundTag> {
     protected NonNullList<ItemStack> stacks;
@@ -22,7 +22,7 @@ public class ItemStackHandler implements IItemHandler, IItemHandlerModifiable, I
     }
 
     public ItemStackHandler(int size) {
-        stacks = NonNullList.withSize(size, ItemStack.EMPTY);
+        this.stacks = NonNullList.withSize(size, ItemStack.EMPTY);
     }
 
     public ItemStackHandler(NonNullList<ItemStack> stacks) {
@@ -30,95 +30,73 @@ public class ItemStackHandler implements IItemHandler, IItemHandlerModifiable, I
     }
 
     public void setSize(int size) {
-        stacks = NonNullList.withSize(size, ItemStack.EMPTY);
+        this.stacks = NonNullList.withSize(size, ItemStack.EMPTY);
     }
 
     @Override
     public void setStackInSlot(int slot, ItemStack stack) {
-        validateSlotIndex(slot);
+        this.validateSlotIndex(slot);
         this.stacks.set(slot, stack);
-        onContentsChanged(slot);
+        this.onContentsChanged(slot);
     }
 
     @Override
     public int getSlots() {
-        return stacks.size();
+        return this.stacks.size();
     }
 
     @Override
     public ItemStack getStackInSlot(int slot) {
-        validateSlotIndex(slot);
+        this.validateSlotIndex(slot);
         return this.stacks.get(slot);
     }
 
     @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-        if (stack.isEmpty())
-            return ItemStack.EMPTY;
-
-        if (!isItemValid(slot, stack))
-            return stack;
-
-        validateSlotIndex(slot);
+        if (stack.isEmpty() || !this.isItemValid(slot, stack)) return stack;
+        this.validateSlotIndex(slot);
 
         ItemStack existing = this.stacks.get(slot);
-
-        int limit = getStackLimit(slot, stack);
-
+        int limit = this.getStackLimit(slot, stack);
         if (!existing.isEmpty()) {
-            if (!ItemStack.isSameItemSameComponents(stack, existing))
-                return stack;
-
+            if (!ItemStack.isSameItemSameComponents(stack, existing)) return stack;
             limit -= existing.getCount();
         }
-
-        if (limit <= 0)
-            return stack;
+        if (limit <= 0) return stack;
 
         boolean reachedLimit = stack.getCount() > limit;
-
         if (!simulate) {
             if (existing.isEmpty()) {
                 this.stacks.set(slot, reachedLimit ? stack.copyWithCount(limit) : stack);
             } else {
                 existing.grow(reachedLimit ? limit : stack.getCount());
             }
-            onContentsChanged(slot);
+            this.onContentsChanged(slot);
         }
-
         return reachedLimit ? stack.copyWithCount(stack.getCount() - limit) : ItemStack.EMPTY;
     }
 
     @Override
     public ItemStack extractItem(int slot, int amount, boolean simulate) {
-        if (amount == 0)
-            return ItemStack.EMPTY;
-
-        validateSlotIndex(slot);
-
+        if (amount == 0) return ItemStack.EMPTY;
+        this.validateSlotIndex(slot);
         ItemStack existing = this.stacks.get(slot);
-
-        if (existing.isEmpty())
-            return ItemStack.EMPTY;
+        if (existing.isEmpty()) return ItemStack.EMPTY;
 
         int toExtract = Math.min(amount, existing.getMaxStackSize());
-
         if (existing.getCount() <= toExtract) {
             if (!simulate) {
                 this.stacks.set(slot, ItemStack.EMPTY);
-                onContentsChanged(slot);
+                this.onContentsChanged(slot);
                 return existing;
-            } else {
-                return existing.copy();
             }
-        } else {
-            if (!simulate) {
-                this.stacks.set(slot, existing.copyWithCount(existing.getCount() - toExtract));
-                onContentsChanged(slot);
-            }
-
-            return existing.copyWithCount(toExtract);
+            return existing.copy();
         }
+        if (!simulate) {
+            this.stacks.set(slot, existing.copyWithCount(existing.getCount() - toExtract));
+            this.onContentsChanged(slot);
+        }
+        return existing.copyWithCount(toExtract);
     }
 
     @Override
@@ -127,7 +105,7 @@ public class ItemStackHandler implements IItemHandler, IItemHandlerModifiable, I
     }
 
     protected int getStackLimit(int slot, ItemStack stack) {
-        return Math.min(getSlotLimit(slot), stack.getMaxStackSize());
+        return Math.min(this.getSlotLimit(slot), stack.getMaxStackSize());
     }
 
     @Override
@@ -137,38 +115,38 @@ public class ItemStackHandler implements IItemHandler, IItemHandlerModifiable, I
 
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
-        ListTag nbtTagList = new ListTag();
-        for (int i = 0; i < stacks.size(); i++) {
-            if (!stacks.get(i).isEmpty()) {
-                CompoundTag itemTag = new CompoundTag();
-                itemTag.putInt("Slot", i);
-                nbtTagList.add(stacks.get(i).save(provider, itemTag));
-            }
+        ListTag items = new ListTag();
+        for (int slot = 0; slot < this.stacks.size(); slot++) {
+            ItemStack stack = this.stacks.get(slot);
+            if (stack.isEmpty()) continue;
+            CompoundTag itemTag = new CompoundTag();
+            itemTag.putInt("Slot", slot);
+            items.add(stack.save(provider, itemTag));
         }
         CompoundTag nbt = new CompoundTag();
-        nbt.put("Items", nbtTagList);
-        nbt.putInt("Size", stacks.size());
+        nbt.put("Items", items);
+        nbt.putInt("Size", this.stacks.size());
         return nbt;
     }
 
     @Override
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
-        setSize(nbt.contains("Size", Tag.TAG_INT) ? nbt.getInt("Size") : stacks.size());
-        ListTag tagList = nbt.getList("Items", Tag.TAG_COMPOUND);
-        for (int i = 0; i < tagList.size(); i++) {
-            CompoundTag itemTags = tagList.getCompound(i);
-            int slot = itemTags.getInt("Slot");
-
-            if (slot >= 0 && slot < stacks.size()) {
-                ItemStack.parse(provider, itemTags).ifPresent(stack -> stacks.set(slot, stack));
+        this.setSize(nbt.contains("Size", Tag.TAG_INT) ? nbt.getInt("Size") : this.stacks.size());
+        ListTag items = nbt.getList("Items", Tag.TAG_COMPOUND);
+        for (int i = 0; i < items.size(); i++) {
+            CompoundTag itemTag = items.getCompound(i);
+            int slot = itemTag.getInt("Slot");
+            if (slot >= 0 && slot < this.stacks.size()) {
+                ItemStack.parse(provider, itemTag).ifPresent(stack -> this.stacks.set(slot, stack));
             }
         }
-        onLoad();
+        this.onLoad();
     }
 
     protected void validateSlotIndex(int slot) {
-        if (slot < 0 || slot >= stacks.size())
-            throw new RuntimeException("Slot " + slot + " not in valid range - [0," + stacks.size() + ")");
+        if (slot < 0 || slot >= this.stacks.size()) {
+            throw new RuntimeException("Slot " + slot + " not in valid range - [0," + this.stacks.size() + ")");
+        }
     }
 
     protected void onLoad() {}

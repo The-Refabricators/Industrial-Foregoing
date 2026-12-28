@@ -9,7 +9,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Objects;
-import java.util.stream.Stream;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -137,12 +136,13 @@ public final class SizedIngredient {
      * @implNote the array is cached and should not be modified, just like {@link Ingredient#getItems()}.
      */
     public ItemStack[] getItems() {
-        if (cachedStacks == null) {
-            cachedStacks = Stream.of(ingredient.getItems())
-                    .map(s -> s.copyWithCount(count))
-                    .toArray(ItemStack[]::new);
+        if (this.cachedStacks == null) {
+            ItemStack[] source = this.ingredient.getItems();
+            ItemStack[] stacks = new ItemStack[source.length];
+            for (int i = 0; i < source.length; i++) stacks[i] = source[i].copyWithCount(this.count);
+            this.cachedStacks = stacks;
         }
-        return cachedStacks;
+        return this.cachedStacks;
     }
 
     @Override

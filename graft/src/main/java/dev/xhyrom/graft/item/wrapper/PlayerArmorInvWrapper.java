@@ -14,26 +14,25 @@ public class PlayerArmorInvWrapper extends RangedWrapper {
 
     public PlayerArmorInvWrapper(Inventory inv) {
         super(new InvWrapper(inv), inv.items.size(), inv.items.size() + inv.armor.size());
-        inventoryPlayer = inv;
+        this.inventoryPlayer = inv;
     }
 
     @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-        EquipmentSlot equ = null;
-        for (EquipmentSlot s : EquipmentSlot.values()) {
-            if (s.getType() == EquipmentSlot.Type.HUMANOID_ARMOR && s.getIndex() == slot) {
-                equ = s;
+        EquipmentSlot armorSlot = null;
+        for (EquipmentSlot candidate : EquipmentSlot.values()) {
+            if (candidate.getType() == EquipmentSlot.Type.HUMANOID_ARMOR && candidate.getIndex() == slot) {
+                armorSlot = candidate;
                 break;
             }
         }
-        // check if it's valid for the armor slot
-        if (equ != null && slot < 4 && !stack.isEmpty() && getInventoryPlayer().player.getEquipmentSlotForItem(stack) == equ) {
+        if (armorSlot != null && slot < 4 && !stack.isEmpty() && this.inventoryPlayer.player.getEquipmentSlotForItem(stack) == armorSlot) {
             return super.insertItem(slot, stack, simulate);
         }
         return stack;
     }
 
     public Inventory getInventoryPlayer() {
-        return inventoryPlayer;
+        return this.inventoryPlayer;
     }
 }

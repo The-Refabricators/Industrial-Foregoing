@@ -12,39 +12,34 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public class SlotItemHandler extends Slot {
-    private static Container emptyInventory = new SimpleContainer(0);
+    private static final Container EMPTY_INVENTORY = new SimpleContainer(0);
     private final IItemHandler itemHandler;
     protected final int index;
 
     public SlotItemHandler(IItemHandler itemHandler, int index, int xPosition, int yPosition) {
-        super(emptyInventory, index, xPosition, yPosition);
+        super(EMPTY_INVENTORY, index, xPosition, yPosition);
         this.itemHandler = itemHandler;
         this.index = index;
     }
 
     @Override
     public boolean mayPlace(ItemStack stack) {
-        if (stack.isEmpty())
-            return false;
-        return itemHandler.isItemValid(index, stack);
+        return !stack.isEmpty() && this.itemHandler.isItemValid(this.index, stack);
     }
 
     @Override
     public ItemStack getItem() {
-        return this.getItemHandler().getStackInSlot(index);
+        return this.itemHandler.getStackInSlot(this.index);
     }
 
-    // Override if your IItemHandler does not implement IItemHandlerModifiable
     @Override
     public void set(ItemStack stack) {
-        ((IItemHandlerModifiable) this.getItemHandler()).setStackInSlot(index, stack);
+        ((IItemHandlerModifiable) this.itemHandler).setStackInSlot(this.index, stack);
         this.setChanged();
     }
 
-    // Override if your IItemHandler does not implement IItemHandlerModifiable
-    // @Override
     public void initialize(ItemStack stack) {
-        ((IItemHandlerModifiable) this.getItemHandler()).setStackInSlot(index, stack);
+        ((IItemHandlerModifiable) this.itemHandler).setStackInSlot(this.index, stack);
         this.setChanged();
     }
 
@@ -63,21 +58,15 @@ public class SlotItemHandler extends Slot {
 
     @Override
     public boolean mayPickup(Player playerIn) {
-        return !this.getItemHandler().extractItem(index, 1, true).isEmpty();
+        return !this.itemHandler.extractItem(this.index, 1, true).isEmpty();
     }
 
     @Override
     public ItemStack remove(int amount) {
-        return this.getItemHandler().extractItem(index, amount, false);
+        return this.itemHandler.extractItem(this.index, amount, false);
     }
 
     public IItemHandler getItemHandler() {
-        return itemHandler;
+        return this.itemHandler;
     }
-/* TODO Slot patches
-@Override
-public boolean isSameInventory(Slot other)
-{
-return other instanceof SlotItemHandler && ((SlotItemHandler) other).getItemHandler() == this.itemHandler;
-}*/
 }

@@ -547,6 +547,53 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
         ctx.succeed();
     }
 
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void itemStackHandlerSerializationAndLimits(GameTestHelper ctx) {
+        ItemStackHandler handler = new ItemStackHandler(2);
+        ItemStack stone = new ItemStack(Items.STONE, 64);
+        ItemStack remainder = handler.insertItem(0, stone, false);
+        ctx.assertTrue(remainder.isEmpty(), "64 stone should fit in an empty slot");
+        ItemStack extra = handler.insertItem(0, new ItemStack(Items.STONE, 10), false);
+        ctx.assertTrue(extra.getCount() == 10, "Full slot should reject extra stone, remainder " + extra.getCount());
+        ItemStack five = handler.insertItem(1, new ItemStack(Items.STONE, 5), false);
+        ctx.assertTrue(five.isEmpty(), "Second slot should accept 5 stone");
+
+        ItemStack simulated = handler.extractItem(0, 10, true);
+        ctx.assertTrue(simulated.getCount() == 10 && handler.getStackInSlot(0).getCount() == 64, "Simulated extract changed the slot");
+        ItemStack extracted = handler.extractItem(0, 10, false);
+        ctx.assertTrue(extracted.getCount() == 10 && handler.getStackInSlot(0).getCount() == 54, "Extract should leave 54 stone");
+
+        var provider = ctx.getLevel().registryAccess();
+        CompoundTag saved = handler.serializeNBT(provider);
+        ItemStackHandler loaded = new ItemStackHandler(0);
+        loaded.deserializeNBT(provider, saved);
+        ctx.assertTrue(loaded.getSlots() == 2, "Loaded handler has wrong slot count: " + loaded.getSlots());
+        ctx.assertTrue(loaded.getStackInSlot(0).getCount() == 54 && loaded.getStackInSlot(0).is(Items.STONE), "Loaded slot 0 mismatch");
+        ctx.assertTrue(loaded.getStackInSlot(1).getCount() == 5 && loaded.getStackInSlot(1).is(Items.STONE), "Loaded slot 1 mismatch");
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void energyStorageClampsAndSimulates(GameTestHelper ctx) {
+        dev.xhyrom.graft.energy.EnergyStorage storage = new dev.xhyrom.graft.energy.EnergyStorage(1000, 100, 100);
+        ctx.assertTrue(storage.receiveEnergy(50, true) == 50 && storage.getEnergyStored() == 0, "Simulated receive changed the storage");
+        ctx.assertTrue(storage.receiveEnergy(50, false) == 50 && storage.getEnergyStored() == 50, "Receive 50 failed");
+        ctx.assertTrue(storage.receiveEnergy(200, false) == 100 && storage.getEnergyStored() == 150, "Receive should clamp to maxReceive");
+        ctx.assertTrue(storage.receiveEnergy(500, false) == 100 && storage.getEnergyStored() == 250, "Receive should respect room");
+        ctx.assertTrue(storage.extractEnergy(30, true) == 30 && storage.getEnergyStored() == 250, "Simulated extract changed the storage");
+        ctx.assertTrue(storage.extractEnergy(200, false) == 100 && storage.getEnergyStored() == 150, "Extract should clamp to maxExtract");
+        ctx.assertTrue(storage.extractEnergy(200, false) == 100 && storage.getEnergyStored() == 50, "Second extract failed");
+        ctx.assertTrue(storage.extractEnergy(200, false) == 50 && storage.getEnergyStored() == 0, "Extract should stop at stored energy");
+        ctx.assertTrue(storage.receiveEnergy(40, false) == 40, "Receive 40 failed");
+        var provider = ctx.getLevel().registryAccess();
+        var saved = storage.serializeNBT(provider);
+        dev.xhyrom.graft.energy.EnergyStorage loaded = new dev.xhyrom.graft.energy.EnergyStorage(1000, 100, 100);
+        loaded.deserializeNBT(provider, saved);
+        ctx.assertTrue(loaded.getEnergyStored() == 40, "Energy did not survive serialization: " + loaded.getEnergyStored());
+        ctx.succeed();
+    }
+
     private static Direction findItemSide(ServerLevel level, BlockPos pos) {
         for (Direction direction : Direction.values()) {
             if (Capabilities.ItemHandler.BLOCK.getCapability(level, pos, direction) != null) return direction;

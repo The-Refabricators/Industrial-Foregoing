@@ -5,9 +5,9 @@
 
 package dev.xhyrom.graft.item.wrapper;
 
-import net.minecraft.world.item.ItemStack;
 import dev.xhyrom.graft.item.IItemHandler;
 import dev.xhyrom.graft.item.IItemHandlerModifiable;
+import net.minecraft.world.item.ItemStack;
 
 public class EmptyItemHandler implements IItemHandlerModifiable {
     public static final IItemHandler INSTANCE = new EmptyItemHandler();
@@ -33,9 +33,7 @@ public class EmptyItemHandler implements IItemHandlerModifiable {
     }
 
     @Override
-    public void setStackInSlot(int slot, ItemStack stack) {
-        // nothing to do here
-    }
+    public void setStackInSlot(int slot, ItemStack stack) {}
 
     @Override
     public int getSlotLimit(int slot) {
