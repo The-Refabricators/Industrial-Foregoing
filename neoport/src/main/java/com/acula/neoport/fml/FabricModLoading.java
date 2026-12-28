@@ -3,6 +3,7 @@ package com.acula.neoport.fml;
 import com.acula.neoport.bus.api.Event;
 import com.acula.neoport.fml.event.lifecycle.FMLCommonSetupEvent;
 import com.acula.neoport.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.acula.neoport.neoforge.fluids.FluidTypeAttributes;
 import com.acula.neoport.neoforge.registries.DeferredRegister;
 import com.acula.neoport.neoforge.registries.NewRegistryEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -63,6 +64,7 @@ public final class FabricModLoading {
     public static void commonSetup() {
         if (setupDone) return;
         setupDone = true;
+        FluidTypeAttributes.registerAll();
         postToMods(new RegisterCapabilitiesEvent());
         postToMods(new FMLCommonSetupEvent());
     }

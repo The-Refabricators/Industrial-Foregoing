@@ -703,5 +703,18 @@
   "resource.titanium.type.gear": "%szahnrad",
   "resource.titanium.material.iron": "Eisen",
   "resource.titanium.material.gold": "Gold",
-  "resource.titanium.material.diamond": "Diamant"
+  "resource.titanium.material.diamond": "Diamant",
+  "block.industrialforegoing.essence": "Essenz",
+  "block.industrialforegoing.meat": "Flüssigfleisch",
+  "block.industrialforegoing.sewage": "Gülle",
+  "block.industrialforegoing.sludge": "Schlamm",
+  "block.industrialforegoing.biofuel": "Biokraftstoff",
+  "block.industrialforegoing.latex": "Latex",
+  "block.industrialforegoing.pink_slime": "Pinker Schleim",
+  "block.industrialforegoing.protein": "Protein",
+  "block.industrialforegoing.ether_gas": "Ethergas",
+  "block.industrialforegoing.raw_ore_meat": "Rohes Erzfleisch",
+  "block.industrialforegoing.fermented_ore_meat": "Fermentiertes Erzfleisch",
+  "entity.industrialforegoing.pink_slime": "Pinker Schleim",
+  "emi.category.industrialforegoing.machine_produce": "Machine Outputs"
 }

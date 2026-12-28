@@ -581,5 +581,18 @@
     "industrialforegoing.subtitle.nuke_arming": "무장 중인 인피니티 핵",
     "industrialforegoing.subtitle.nuke_charging": "인피니티 핵이 충전 중입니다",
     "industrialforegoing.subtitle.nuke_explosion": "인피니티 핵무기의 죽음과 파괴를 받아들여라",
-    "entity.industrialforegoing.infinity_nuke": "인피니티 핵"
+    "entity.industrialforegoing.infinity_nuke": "인피니티 핵",
+    "block.industrialforegoing.essence": "라텍스",
+    "block.industrialforegoing.meat": "액체 고기",
+    "block.industrialforegoing.sewage": "오물",
+    "block.industrialforegoing.sludge": "찌꺼기",
+    "block.industrialforegoing.biofuel": "바이오연료",
+    "block.industrialforegoing.latex": "라텍스",
+    "block.industrialforegoing.pink_slime": "핑크 슬라임",
+    "block.industrialforegoing.protein": "단백질",
+    "block.industrialforegoing.ether_gas": "에테르 가스",
+    "block.industrialforegoing.raw_ore_meat": "생광석 고기",
+    "block.industrialforegoing.fermented_ore_meat": "발효 광석 고기",
+    "entity.industrialforegoing.pink_slime": "핑크 슬라임",
+    "emi.category.industrialforegoing.machine_produce": "Machine Outputs"
 }

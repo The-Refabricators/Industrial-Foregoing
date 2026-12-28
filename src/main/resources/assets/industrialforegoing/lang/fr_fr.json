@@ -676,5 +676,18 @@
   "tooltip.titanium.facing_handler.simulation": "Processeur de simulation hydroponique",
   "tooltip.titanium.facing_handler.seed": "Graine simulée",
   "tooltip.industrialforegoing.hydroponic.function_1": "* À utiliser dans le lit hydroponique pour récolter les données de culture",
-  "tooltip.industrialforegoing.hydroponic.function_2": "* À utiliser dans le lit hydroponique simulé pour obtenir des butins"
+  "tooltip.industrialforegoing.hydroponic.function_2": "* À utiliser dans le lit hydroponique simulé pour obtenir des butins",
+  "block.industrialforegoing.essence": "Essence",
+  "block.industrialforegoing.meat": "Viande liquide",
+  "block.industrialforegoing.sewage": "Eaux usées",
+  "block.industrialforegoing.sludge": "Boue",
+  "block.industrialforegoing.biofuel": "Biocarburant",
+  "block.industrialforegoing.latex": "Latex",
+  "block.industrialforegoing.pink_slime": "Slime rose",
+  "block.industrialforegoing.protein": "Protéine",
+  "block.industrialforegoing.ether_gas": "Gaz d'éther",
+  "block.industrialforegoing.raw_ore_meat": "Viande de minerai brute",
+  "block.industrialforegoing.fermented_ore_meat": "Viande de minerai fermentée",
+  "entity.industrialforegoing.pink_slime": "Slime rose",
+  "emi.category.industrialforegoing.machine_produce": "Machine Outputs"
 }

@@ -714,5 +714,18 @@
   "tooltip.titanium.facing_handler.simulation": "Procesador de Simulación de Cama Hidroponica",
   "tooltip.titanium.facing_handler.seed": "Semilla Simulada",
   "tooltip.industrialforegoing.hydroponic.function_1": "* Usada en la Cama Hidroponica para recolectar la información del cultivo",
-  "tooltip.industrialforegoing.hydroponic.function_2": "* Usada en la Cama Hidroponica Simulada para obtener drops"
+  "tooltip.industrialforegoing.hydroponic.function_2": "* Usada en la Cama Hidroponica Simulada para obtener drops",
+  "block.industrialforegoing.essence": "Esencia",
+  "block.industrialforegoing.meat": "Carne Liquida",
+  "block.industrialforegoing.sewage": "Agua Residual",
+  "block.industrialforegoing.sludge": "Lodo",
+  "block.industrialforegoing.biofuel": "Bio Combustible",
+  "block.industrialforegoing.latex": "Látex",
+  "block.industrialforegoing.pink_slime": "Slime Rosado",
+  "block.industrialforegoing.protein": "Proteina",
+  "block.industrialforegoing.ether_gas": "Gas de Etér",
+  "block.industrialforegoing.raw_ore_meat": "Carne de Mineral en Bruto",
+  "block.industrialforegoing.fermented_ore_meat": "Carne de Mineral Fermentada",
+  "entity.industrialforegoing.pink_slime": "Slime Rosado",
+  "emi.category.industrialforegoing.machine_produce": "Machine Outputs"
 }

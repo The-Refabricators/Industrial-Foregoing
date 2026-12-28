@@ -586,5 +586,18 @@
   "text.industrialforegoing.machine_settings_copier.settings_stored": "Сохранение настроек",
   "text.industrialforegoing.machine_settings_copier.settings_copied": "Копирование настроек",
   "text.industrialforegoing.machine_settings_copier.settings_clear": "* Незаметно щелкните правой кнопкой мыши, чтобы очистить скопированные настройки",
-  "text.industrialforegoing.machine_settings_copier.settings_can_copy": "* Незаметно щелкните правой кнопкой мыши на машине, чтобы скопировать ее настройки"
+  "text.industrialforegoing.machine_settings_copier.settings_can_copy": "* Незаметно щелкните правой кнопкой мыши на машине, чтобы скопировать ее настройки",
+  "block.industrialforegoing.essence": "Эссенция",
+  "block.industrialforegoing.meat": "Жидкое мясо",
+  "block.industrialforegoing.sewage": "Грязь",
+  "block.industrialforegoing.sludge": "Мусор",
+  "block.industrialforegoing.biofuel": "Биотопливо",
+  "block.industrialforegoing.latex": "Латекс",
+  "block.industrialforegoing.pink_slime": "Розовая слизь",
+  "block.industrialforegoing.protein": "Протеин",
+  "block.industrialforegoing.ether_gas": "Эфир",
+  "block.industrialforegoing.raw_ore_meat": "Сырая мясная руда",
+  "block.industrialforegoing.fermented_ore_meat": "Ферментированная мясная руда",
+  "entity.industrialforegoing.pink_slime": "Розовый слизняк",
+  "emi.category.industrialforegoing.machine_produce": "Machine Outputs"
 }

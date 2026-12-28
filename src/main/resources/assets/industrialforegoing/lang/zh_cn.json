@@ -675,5 +675,18 @@
   "tooltip.titanium.facing_handler.simulation": "水培模拟处理器",
   "tooltip.titanium.facing_handler.seed": "模拟种子",
   "tooltip.industrialforegoing.hydroponic.function_1": "* 在水培床中使用来收集作物数据",
-  "tooltip.industrialforegoing.hydroponic.function_2": "* 在模拟水培床中使用以获取掉落物"
+  "tooltip.industrialforegoing.hydroponic.function_2": "* 在模拟水培床中使用以获取掉落物",
+  "block.industrialforegoing.essence": "精华液",
+  "block.industrialforegoing.meat": "肉汤",
+  "block.industrialforegoing.sewage": "污水",
+  "block.industrialforegoing.sludge": "污泥",
+  "block.industrialforegoing.biofuel": "生物燃油",
+  "block.industrialforegoing.latex": "胶乳",
+  "block.industrialforegoing.pink_slime": "粉色史莱姆球",
+  "block.industrialforegoing.protein": "蛋白质",
+  "block.industrialforegoing.ether_gas": "以太气体",
+  "block.industrialforegoing.raw_ore_meat": "生矿物肉汤",
+  "block.industrialforegoing.fermented_ore_meat": "发酵矿物肉汤",
+  "entity.industrialforegoing.pink_slime": "粉色史莱姆液",
+  "emi.category.industrialforegoing.machine_produce": "Machine Outputs"
 }

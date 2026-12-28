@@ -6,6 +6,7 @@ import com.acula.neoport.neoforge.fluids.FluidStack;
 import com.acula.neoport.neoforge.fluids.capability.IFluidHandler;
 import com.acula.neoport.neoforge.items.IItemHandler;
 import com.buuz135.industrial.block.core.tile.DissolutionChamberTile;
+import com.buuz135.industrial.module.ModuleAgricultureHusbandry;
 import com.buuz135.industrial.module.ModuleCore;
 import com.buuz135.industrial.module.ModuleTool;
 import com.buuz135.industrial.utils.IFAttachments;
@@ -182,6 +183,24 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
                         .getMethod("shouldCauseReequipAnimation", net.minecraft.world.item.ItemStack.class, net.minecraft.world.item.ItemStack.class, boolean.class)
                         .getDeclaringClass() == net.minecraft.world.item.Item.class,
                 "Item.shouldCauseReequipAnimation is still only a default interface method and can conflict with other mods' item extensions");
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void mobCrusherPlacesWithoutReflectionCrash(GameTestHelper ctx) {
+        ctx.setBlock(MACHINE_POS, ModuleAgricultureHusbandry.MOB_CRUSHER.getBlock());
+        var tile = ctx.getBlockEntity(MACHINE_POS);
+        ctx.assertTrue(tile instanceof com.buuz135.industrial.block.agriculturehusbandry.tile.MobCrusherTile,
+                "Mob crusher block entity missing after placement");
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void reflectionHelperResolvesMappedMethods(GameTestHelper ctx) throws NoSuchMethodException {
+        var method = com.acula.neoport.fml.util.ObfuscationReflectionHelper.findMethodWithReturnType(
+                net.minecraft.world.entity.Mob.class, "dropCustomDeathLoot", void.class,
+                ServerLevel.class, net.minecraft.world.damagesource.DamageSource.class, boolean.class);
+        ctx.assertTrue(method != null, "ObfuscationReflectionHelper did not resolve dropCustomDeathLoot");
         ctx.succeed();
     }
 

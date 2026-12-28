@@ -135,6 +135,13 @@ never causes classloading errors:
   performs its own area mining, but Apotheosis' radial affix is never suppressed because Apotheosis is
   not available on Fabric.
 - **Jade** — upstream has no Industrial Foregoing-specific Jade code to port; nothing is added.
+  NeoPort registers Fabric `FluidVariantAttributes` from NeoForge `FluidType` metadata, and all locales
+  include the namespaced `block.industrialforegoing.<fluid>` keys used by vanilla `LiquidBlock`
+  fluid blocks, so Jade displays fluid names rather than raw translation keys.
+- **EMI extras** — in addition to the shared recipe categories, EMI has its own Machine Outputs
+  category, brewing/anvil/laser drill catalysts, all mycelial generator workstations, ghost-slot drag
+  and drop for conveyor/transporter filters, and component-aware comparisons for Infinity tools and
+  addons.
 - Upstream plugin classes that were already commented out (Astral Sorcery, Farmer's Delight,
   Immersive Engineering, the Industrial Foregoing resource plugin, etc.) remain disabled exactly as
   upstream.

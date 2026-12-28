@@ -661,5 +661,18 @@
   "text.industrialforegoing.donation.consider": "Buuz135への寄付を検討してください",
   "text.industrialforegoing.donation.author_of": "このパックのこれらのMODの作者:",
   "text.industrialforegoing.donation.click_for": "*詳細はクリックしてください*",
-  "text.industrialforegoing.display._fe": " FE"
+  "text.industrialforegoing.display._fe": " FE",
+  "block.industrialforegoing.essence": "エッセンス",
+  "block.industrialforegoing.meat": "液状肉",
+  "block.industrialforegoing.sewage": "汚水",
+  "block.industrialforegoing.sludge": "汚泥",
+  "block.industrialforegoing.biofuel": "バイオ燃料",
+  "block.industrialforegoing.latex": "ラテックス",
+  "block.industrialforegoing.pink_slime": "ピンクスライム",
+  "block.industrialforegoing.protein": "プロテイン",
+  "block.industrialforegoing.ether_gas": "エーテルガス",
+  "block.industrialforegoing.raw_ore_meat": "原石ミート",
+  "block.industrialforegoing.fermented_ore_meat": "発酵した鉱石ミート",
+  "entity.industrialforegoing.pink_slime": "ピンクスライム",
+  "emi.category.industrialforegoing.machine_produce": "Machine Outputs"
 }

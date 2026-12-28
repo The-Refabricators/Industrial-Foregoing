@@ -10,7 +10,9 @@ import com.buuz135.industrial.fluid.OreTitaniumFluidType;
 import com.buuz135.industrial.module.ModuleAgricultureHusbandry;
 import com.buuz135.industrial.module.ModuleCore;
 import com.buuz135.industrial.module.ModuleGenerator;
+import com.buuz135.industrial.module.ModuleMisc;
 import com.buuz135.industrial.module.ModuleResourceProduction;
+import com.buuz135.industrial.module.ModuleTool;
 import com.buuz135.industrial.plugin.RecipeViewerHelper;
 import com.buuz135.industrial.plugin.emi.category.BioreactorEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.DissolutionChamberEmiCategory;
@@ -21,6 +23,7 @@ import com.buuz135.industrial.plugin.emi.category.FluidSieveEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.LaserDrillFluidEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.LaserDrillOreEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.LatexProcessingUnitEmiCategory;
+import com.buuz135.industrial.plugin.emi.category.MachineProduceEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.MycelialGeneratorEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.OreWasherEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.SewageComposterEmiCategory;
@@ -37,6 +40,7 @@ import com.buuz135.industrial.plugin.emi.recipe.FluidSieveEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.LaserDrillFluidEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.LaserDrillOreEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.LatexProcessingUnitEmiRecipe;
+import com.buuz135.industrial.plugin.emi.recipe.MachineProduceEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.MycelialGeneratorEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.OreWasherEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.SewageComposterEmiRecipe;
@@ -46,6 +50,7 @@ import com.buuz135.industrial.plugin.emi.recipe.StoneWorkEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.StoneWorkGeneratorEmiRecipe;
 import com.buuz135.industrial.plugin.jei.category.BioReactorRecipeCategory;
 import com.buuz135.industrial.plugin.jei.generator.MycelialGeneratorRecipe;
+import com.buuz135.industrial.plugin.jei.machineproduce.MachineProduceWrapper;
 import com.buuz135.industrial.recipe.DissolutionChamberRecipe;
 import com.buuz135.industrial.recipe.FluidExtractorRecipe;
 import com.buuz135.industrial.recipe.LaserDrillFluidRecipe;
@@ -55,30 +60,44 @@ import com.buuz135.industrial.utils.IFAttachments;
 import com.buuz135.industrial.utils.Reference;
 import com.hrznstudio.titanium.module.BlockWithTile;
 import com.hrznstudio.titanium.util.TagUtil;
+import com.buuz135.industrial.gui.conveyor.GuiConveyor;
+import com.buuz135.industrial.gui.transporter.GuiTransporter;
+import com.buuz135.industrial.proxy.block.filter.IFilter;
+import dev.emi.emi.api.EmiDragDropHandler;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiInitRegistry;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
+import dev.emi.emi.api.stack.Comparison;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.widget.Bounds;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.material.Fluids;
+import com.acula.neoport.neoforge.common.NeoForgeMod;
 import com.acula.neoport.neoforge.common.Tags;
 import com.acula.neoport.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @EmiEntrypoint
@@ -99,6 +118,7 @@ public class IFEmiPlugin implements EmiPlugin {
     public static final SewageComposterEmiCategory SEWAGE_COMPOSTER_EMI_CATEGORY = new SewageComposterEmiCategory();
     public static final SludgeRefinerEmiCategory SLUDGE_REFINER_EMI_CATEGORY = new SludgeRefinerEmiCategory();
     public static final SporesRecreatorEmiCategory SPORES_RECREATOR_EMI_CATEGORY = new SporesRecreatorEmiCategory();
+    public static final MachineProduceEmiCategory MACHINE_PRODUCE_EMI_CATEGORY = new MachineProduceEmiCategory();
 
     @Override
     public void initialize(EmiInitRegistry registry) {
@@ -157,12 +177,14 @@ public class IFEmiPlugin implements EmiPlugin {
         //LASER DRILL ORE
         registry.addCategory(LASER_DRILL_ORE_EMI_CATEGORY);
         registry.addWorkstation(LASER_DRILL_ORE_EMI_CATEGORY, EmiIngredient.of(Ingredient.of(ModuleResourceProduction.ORE_LASER_BASE.getBlock())));
+        registry.addWorkstation(LASER_DRILL_ORE_EMI_CATEGORY, EmiIngredient.of(Ingredient.of(ModuleResourceProduction.LASER_DRILL.getBlock())));
         for (RecipeHolder<?> recipe : manager.getAllRecipesFor((RecipeType<LaserDrillOreRecipe>) ModuleCore.LASER_DRILL_TYPE.get())) {
             registry.addRecipe(new LaserDrillOreEmiRecipe((RecipeHolder<LaserDrillOreRecipe>) recipe));
         }
         //LASER DRILL FLUID
         registry.addCategory(LASER_DRILL_FLUID_EMI_CATEGORY);
         registry.addWorkstation(LASER_DRILL_FLUID_EMI_CATEGORY, EmiIngredient.of(Ingredient.of(ModuleResourceProduction.FLUID_LASER_BASE.getBlock())));
+        registry.addWorkstation(LASER_DRILL_FLUID_EMI_CATEGORY, EmiIngredient.of(Ingredient.of(ModuleResourceProduction.LASER_DRILL.getBlock())));
         for (RecipeHolder<?> recipe : manager.getAllRecipesFor((RecipeType<LaserDrillFluidRecipe>) ModuleCore.LASER_DRILL_FLUID_TYPE.get())) {
             registry.addRecipe(new LaserDrillFluidEmiRecipe((RecipeHolder<LaserDrillFluidRecipe>) recipe));
         }
@@ -180,6 +202,8 @@ public class IFEmiPlugin implements EmiPlugin {
         }
 
         registry.addWorkstation(VanillaEmiRecipeCategories.SMELTING, EmiIngredient.of(Ingredient.of(ModuleResourceProduction.RESOURCEFUL_FURNACE.getBlock())));
+        registry.addWorkstation(VanillaEmiRecipeCategories.BREWING, EmiIngredient.of(Ingredient.of(ModuleResourceProduction.POTION_BREWER.getBlock())));
+        registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING, EmiIngredient.of(Ingredient.of(ModuleMisc.ENCHANTMENT_APPLICATOR.getBlock())));
 
         for (IMycelialGeneratorType type : IMycelialGeneratorType.TYPES) {
             ItemLike display = type.getDisplay();
@@ -190,7 +214,14 @@ public class IFEmiPlugin implements EmiPlugin {
             }
             MycelialGeneratorEmiCategory category = new MycelialGeneratorEmiCategory(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "mycellial_" + type.getName()), display.asItem(), type);
             registry.addCategory(category);
-            registry.addWorkstation(category, EmiStack.of(display));
+            for (BlockWithTile mycelialGenerator : ModuleGenerator.MYCELIAL_GENERATORS) {
+                if (((MycelialGeneratorBlock) mycelialGenerator.getBlock()).getType().equals(type)) {
+                    registry.addWorkstation(category, EmiStack.of(mycelialGenerator.getBlock()));
+                }
+            }
+            if (ModuleGenerator.MYCELIAL_GENERATORS.stream().noneMatch(generator -> ((MycelialGeneratorBlock) generator.getBlock()).getType().equals(type))) {
+                registry.addWorkstation(category, EmiStack.of(display));
+            }
             var recipes = type.getRecipes(IFAttachments.registryAccess()).stream().sorted(Comparator.comparingInt(value -> ((MycelialGeneratorRecipe) value).getTicks() * ((MycelialGeneratorRecipe) value).getPowerTick()).reversed()).collect(Collectors.toList());
             recipes.forEach(recipe -> {
                 registry.addRecipe(new MycelialGeneratorEmiRecipe(type, recipe, category));
@@ -226,5 +257,58 @@ public class IFEmiPlugin implements EmiPlugin {
         }
         registry.addRecipe(new SporesRecreatorEmiRecipe(EmiStack.of(Items.CRIMSON_FUNGUS)));
         registry.addRecipe(new SporesRecreatorEmiRecipe(EmiStack.of(Items.WARPED_FUNGUS)));
+
+        registry.addCategory(MACHINE_PRODUCE_EMI_CATEGORY);
+        for (MachineProduceWrapper wrapper : machineProduceRecipes()) {
+            registry.addRecipe(new MachineProduceEmiRecipe(wrapper));
+            registry.addWorkstation(MACHINE_PRODUCE_EMI_CATEGORY, EmiIngredient.of(Ingredient.of(wrapper.getBlock())));
+        }
+
+        registerDragDropHandlers(registry);
+        registerSubtypeComparisons(registry);
+    }
+
+    private static List<MachineProduceWrapper> machineProduceRecipes() {
+        return List.of(
+                new MachineProduceWrapper(ModuleAgricultureHusbandry.MOB_CRUSHER.getBlock(), new FluidStack(ModuleCore.ESSENCE.getSourceFluid().get(), 1000)),
+                new MachineProduceWrapper(ModuleAgricultureHusbandry.SLAUGHTER_FACTORY.getBlock(), new FluidStack(ModuleCore.MEAT.getSourceFluid().get(), 1000)),
+                new MachineProduceWrapper(ModuleAgricultureHusbandry.SLAUGHTER_FACTORY.getBlock(), new FluidStack(ModuleCore.PINK_SLIME.getSourceFluid().get(), 1000)),
+                new MachineProduceWrapper(ModuleAgricultureHusbandry.ANIMAL_RANCHER.getBlock(), new FluidStack(NeoForgeMod.MILK.get(), 1000)),
+                new MachineProduceWrapper(ModuleAgricultureHusbandry.SEWER.getBlock(), new FluidStack(ModuleCore.SEWAGE.getSourceFluid().get(), 1000)),
+                new MachineProduceWrapper(ModuleAgricultureHusbandry.PLANT_GATHERER.getBlock(), new FluidStack(ModuleCore.SLUDGE.getSourceFluid().get(), 1000)),
+                new MachineProduceWrapper(ModuleResourceProduction.WATER_CONDENSATOR.getBlock(), new FluidStack(Fluids.WATER, 1000))
+        );
+    }
+
+    private static void registerDragDropHandlers(EmiRegistry registry) {
+        registry.addDragDropHandler(GuiConveyor.class, ghostSlotHandler(GuiConveyor::getGhostSlots));
+        registry.addDragDropHandler(GuiTransporter.class, ghostSlotHandler(GuiTransporter::getGhostSlots));
+    }
+
+    private static <T extends Screen> EmiDragDropHandler<T> ghostSlotHandler(Function<T, List<IFilter.GhostSlot>> slots) {
+        return new EmiDragDropHandler.BoundsBased<>(screen -> {
+            Map<Bounds, Consumer<EmiIngredient>> bounds = new HashMap<>();
+            for (IFilter.GhostSlot slot : slots.apply(screen)) {
+                var area = slot.getArea();
+                bounds.put(new Bounds(area.getX(), area.getY(), area.getWidth(), area.getHeight()), ingredient -> {
+                    if (ingredient.isEmpty()) return;
+                    EmiStack stack = ingredient.getEmiStacks().get(0);
+                    if (stack.getKey() instanceof Item item) {
+                        slot.accept(new ItemStack(item));
+                    }
+                });
+            }
+            return bounds;
+        });
+    }
+
+    private static void registerSubtypeComparisons(EmiRegistry registry) {
+        List.of(ModuleTool.INFINITY_DRILL.get(), ModuleTool.INFINITY_SAW.get(), ModuleTool.INFINITY_HAMMER.get(), ModuleTool.INFINITY_TRIDENT.get(), ModuleTool.INFINITY_BACKPACK.get(), ModuleTool.INFINITY_LAUNCHER.get(), ModuleTool.INFINITY_NUKE.get())
+                .forEach(item -> registry.setDefaultComparison(item, Comparison.compareComponents()));
+        for (var addon : ModuleCore.RANGE_ADDONS) {
+            registry.setDefaultComparison(addon.get(), Comparison.compareComponents());
+        }
+        List.of(ModuleCore.EFFICIENCY_ADDON_1.get(), ModuleCore.EFFICIENCY_ADDON_2.get(), ModuleCore.SPEED_ADDON_1.get(), ModuleCore.SPEED_ADDON_2.get(), ModuleCore.PROCESSING_ADDON_1.get())
+                .forEach(item -> registry.setDefaultComparison(item, Comparison.compareComponents()));
     }
 }

@@ -676,5 +676,18 @@
   "tooltip.titanium.facing_handler.simulation": "Processador de Simulação Hidropônica",
   "tooltip.titanium.facing_handler.seed": "Semente Simulada",
   "tooltip.industrialforegoing.hydroponic.function_1": "* Use na Cama Hidropônica para coletar Dados de Plantação",
-  "tooltip.industrialforegoing.hydroponic.function_2": "* Use na Cama Hidropônica Simulada para obter drops"
+  "tooltip.industrialforegoing.hydroponic.function_2": "* Use na Cama Hidropônica Simulada para obter drops",
+  "block.industrialforegoing.essence": "Essência",
+  "block.industrialforegoing.meat": "Carne Líquida",
+  "block.industrialforegoing.sewage": "Resíduo Orgânico",
+  "block.industrialforegoing.sludge": "Lodo",
+  "block.industrialforegoing.biofuel": "Biocombustível",
+  "block.industrialforegoing.latex": "Látex",
+  "block.industrialforegoing.pink_slime": "Slime Rosa",
+  "block.industrialforegoing.protein": "Proteína",
+  "block.industrialforegoing.ether_gas": "Gás de Éter",
+  "block.industrialforegoing.raw_ore_meat": "Carne de Minério Crua",
+  "block.industrialforegoing.fermented_ore_meat": "Carne de Minério Fermentada",
+  "entity.industrialforegoing.pink_slime": "Slime Rosa",
+  "emi.category.industrialforegoing.machine_produce": "Machine Outputs"
 }

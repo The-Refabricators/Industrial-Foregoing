@@ -8,4 +8,7 @@
 - Translated all 340 condition-gated data files from `neoforge:conditions` to Fabric resource conditions
 - Added Fabric data generation (`./gradlew runDatagen`) for recipes, recipe advancements, tags, block loot tables, blockstates and missing block-item models, writing to `src/generated/resources`
 - Added headless Fabric GameTests and server/client smoke verification scripts, including optional-mod absence/presence checks
+- Fixed fluid and entity localization across all bundled locales, and bridged NeoForge `FluidType` attributes to Fabric so Jade shows fluid names such as `Latex` instead of raw translation keys
+- Fixed the Mob Crusher placement crash on production (intermediary-mapped) clients by calling `Mob.dropCustomDeathLoot` directly and making `ObfuscationReflectionHelper` mapping-aware
+- Completed EMI support with Machine Outputs recipes, brewing/anvil/laser drill catalysts, mycelial generator workstations, ghost-slot drag and drop for conveyors/transporters, and component-aware tool/addon comparisons
 - Documented port differences and known limitations in `DIFFERENCES.md`

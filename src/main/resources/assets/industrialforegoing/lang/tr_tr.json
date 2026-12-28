@@ -675,5 +675,18 @@
   "tooltip.titanium.facing_handler.simulation": "Hidroponik Simülasyon İşlemcisi",
   "tooltip.titanium.facing_handler.seed": "Simüle Edilmiş Tohum",
   "tooltip.industrialforegoing.hydroponic.function_1": "* Ekin Verisi toplamak için Hidroponik Yatak'ta kullanın",
-  "tooltip.industrialforegoing.hydroponic.function_2": "* Düşüşleri almak için Simüle Edilmiş Hidroponik Yatak'ta kullanın"
+  "tooltip.industrialforegoing.hydroponic.function_2": "* Düşüşleri almak için Simüle Edilmiş Hidroponik Yatak'ta kullanın",
+  "block.industrialforegoing.essence": "Öz",
+  "block.industrialforegoing.meat": "Sıvı Et",
+  "block.industrialforegoing.sewage": "Lağım Suyu",
+  "block.industrialforegoing.sludge": "Çamur",
+  "block.industrialforegoing.biofuel": "Biyoyakıt",
+  "block.industrialforegoing.latex": "Lateks",
+  "block.industrialforegoing.pink_slime": "Pembe Balçık",
+  "block.industrialforegoing.protein": "Protein",
+  "block.industrialforegoing.ether_gas": "Eter Gazı",
+  "block.industrialforegoing.raw_ore_meat": "Ham Cevher Eti",
+  "block.industrialforegoing.fermented_ore_meat": "Fermente Cevher Eti",
+  "entity.industrialforegoing.pink_slime": "Pembe Balçık",
+  "emi.category.industrialforegoing.machine_produce": "Machine Outputs"
 }

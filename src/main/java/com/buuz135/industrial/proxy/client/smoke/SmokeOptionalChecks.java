@@ -27,6 +27,39 @@ public final class SmokeOptionalChecks {
         } catch (Throwable t) {
             IndustrialForegoing.LOGGER.info("Smoke client check failed: {}", t.toString());
         }
+        runLocalizationCheck();
+    }
+
+    private static void runLocalizationCheck() {
+        try {
+            var fluids = java.util.List.of(
+                    com.buuz135.industrial.module.ModuleCore.LATEX.getSourceFluid().get(),
+                    com.buuz135.industrial.module.ModuleCore.MEAT.getSourceFluid().get(),
+                    com.buuz135.industrial.module.ModuleCore.SEWAGE.getSourceFluid().get(),
+                    com.buuz135.industrial.module.ModuleCore.ESSENCE.getSourceFluid().get(),
+                    com.buuz135.industrial.module.ModuleCore.SLUDGE.getSourceFluid().get(),
+                    com.buuz135.industrial.module.ModuleCore.PINK_SLIME.getSourceFluid().get(),
+                    com.buuz135.industrial.module.ModuleCore.BIOFUEL.getSourceFluid().get(),
+                    com.buuz135.industrial.module.ModuleCore.ETHER.getSourceFluid().get(),
+                    com.buuz135.industrial.module.ModuleCore.RAW_ORE_MEAT.getSourceFluid(),
+                    com.buuz135.industrial.module.ModuleCore.FERMENTED_ORE_MEAT.getSourceFluid()
+            );
+            boolean fluidNamesOk = true;
+            for (var fluid : fluids) {
+                var variant = net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(fluid);
+                String fluidName = net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes.getName(variant).getString();
+                String blockName = fluid.defaultFluidState().createLegacyBlock().getBlock().getName().getString();
+                if (fluidName.startsWith("fluid_type.") || blockName.startsWith("block.")) fluidNamesOk = false;
+            }
+            String latexName = net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes.getName(
+                    net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(com.buuz135.industrial.module.ModuleCore.LATEX.getSourceFluid().get())).getString();
+            String entityName = net.minecraft.network.chat.Component.translatable("entity.industrialforegoing.pink_slime").getString();
+            boolean entityNameOk = !entityName.startsWith("entity.");
+            IndustrialForegoing.LOGGER.info("Smoke base localization check: fluidNamesOk={} entityNameOk={} latex={}",
+                    fluidNamesOk, entityNameOk, latexName);
+        } catch (Throwable t) {
+            IndustrialForegoing.LOGGER.info("Smoke base localization check failed: {}", t.toString());
+        }
     }
 
     public static void run() {
@@ -63,8 +96,17 @@ public final class SmokeOptionalChecks {
                 }
                 boolean tankUnitsOk = tankCapacity(new com.buuz135.industrial.plugin.emi.widget.NormalTankEmiWidget(dev.emi.emi.api.stack.EmiStack.of(net.minecraft.world.level.material.Fluids.WATER), 10, 0, 0)) == 810
                         && tankCapacity(new com.buuz135.industrial.plugin.emi.widget.SmallTankEmiWidget(dev.emi.emi.api.stack.EmiStack.of(net.minecraft.world.level.material.Fluids.WATER), 10, 0, 0)) == 810;
-                IndustrialForegoing.LOGGER.info("Smoke optional check: EMI industrialforegoing recipes={} fluidUnitsOk={} tankUnitsOk={} fluidStacks={}",
-                        recipes, fluidUnitsOk, tankUnitsOk, fluidStacks);
+                long categories = dev.emi.emi.api.EmiApi.getRecipeManager().getCategories().stream()
+                        .filter(category -> "industrialforegoing".equals(category.getId().getNamespace())).count();
+                long machineOutputs = 0;
+                for (dev.emi.emi.api.recipe.EmiRecipe recipe : dev.emi.emi.api.EmiApi.getRecipeManager().getRecipes()) {
+                    if (recipe.getId() != null && "industrialforegoing".equals(recipe.getId().getNamespace())
+                            && recipe.getCategory() == com.buuz135.industrial.plugin.emi.IFEmiPlugin.MACHINE_PRODUCE_EMI_CATEGORY) {
+                        machineOutputs++;
+                    }
+                }
+                IndustrialForegoing.LOGGER.info("Smoke optional check: EMI industrialforegoing recipes={} fluidUnitsOk={} tankUnitsOk={} fluidStacks={} categories={} machineOutputs={}",
+                        recipes, fluidUnitsOk, tankUnitsOk, fluidStacks, categories, machineOutputs);
             } catch (Throwable t) {
                 IndustrialForegoing.LOGGER.info("Smoke optional check: EMI check failed: {}", t.toString());
             }
