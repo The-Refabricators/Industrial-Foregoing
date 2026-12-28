@@ -156,13 +156,15 @@ never causes classloading errors:
   colors/tooltip rarity colors can differ slightly from the NeoForge version; machine behavior is
   unchanged.
 - **Graft event shims:** Graft implements the subset of NeoForge hooks Industrial Foregoing and
-  Titanium use. Some upstream event hooks have no Fabric equivalent and are intentional no-ops:
-  - `EventHooks.onPotionAttemptBrew` / `onPotionBrewed` — the Potion Brewer's brew events are not
-    posted to other mods.
-  - `EventHooks.finalizeMobSpawn` — mods cannot observe/finalize mob spawns from Mechanical Dirt the
-    way they could on NeoForge.
-  - `CommonHooks.onLivingDrops` — the mob crusher's extra-drops hook (for NeoForge event listeners) is
-    a no-op; the crusher's own drop logic is unchanged.
+  Titanium use. Where Fabric API has no equivalent event, the remaining hooks are intentional no-ops:
+  - `EventHooks.onPotionAttemptBrew` / `onPotionBrewed` — Fabric API has no brew-attempt or brewed
+    event, so these hooks remain no-ops and other mods cannot cancel or observe Potion Brewer brews.
+    The Potion Brewer still mixes and consumes ingredients through vanilla `PotionBrewing`.
+  - `EventHooks.finalizeMobSpawn` — calls vanilla `Mob.finalizeSpawn`, so mobs spawned by Mechanical
+    Dirt receive their normal spawn finalization (variants, equipment, attributes and similar).
+    Fabric API has no cross-mod spawn-finalization event, so other mods cannot veto or replace it.
+  - `CommonHooks.onLivingDrops` — Fabric API has no living-drops event, so this extra-drops hook
+    remains a no-op; the mob crusher still captures and inserts custom death loot as upstream does.
 - **Dead handler removed:** upstream's `CocoaBeanRightClickHarvesting` handler was a no-op on this
   branch and was removed during the port.
 - **Conveyor/transporter upgrade rendering:** upgrade quads are rendered by the existing block entity
