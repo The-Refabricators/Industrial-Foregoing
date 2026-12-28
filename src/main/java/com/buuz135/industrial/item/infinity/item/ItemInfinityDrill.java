@@ -38,6 +38,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -67,6 +68,16 @@ public class ItemInfinityDrill extends ItemInfinity {
     public ItemInfinityDrill(TitaniumTab group) {
         //.addToolType(ToolType.PICKAXE, 6).addToolType(ToolType.SHOVEL, 6)
         super("infinity_drill", group, new Properties().stacksTo(1), POWER_CONSUMPTION, FUEL_CONSUMPTION, false);
+    }
+
+    public static @Nullable InteractionHand getHeldDrillHand(LivingEntity entity) {
+        if (entity.getMainHandItem().getItem() instanceof ItemInfinityDrill) return InteractionHand.MAIN_HAND;
+        if (entity.getOffhandItem().getItem() instanceof ItemInfinityDrill) return InteractionHand.OFF_HAND;
+        return null;
+    }
+
+    public static boolean isHoldingDrill(LivingEntity entity) {
+        return getHeldDrillHand(entity) != null;
     }
 
     @Override

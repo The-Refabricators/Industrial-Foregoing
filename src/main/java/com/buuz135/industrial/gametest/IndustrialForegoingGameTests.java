@@ -10,6 +10,7 @@ import com.buuz135.industrial.block.core.tile.DissolutionChamberTile;
 import com.buuz135.industrial.module.ModuleAgricultureHusbandry;
 import com.buuz135.industrial.module.ModuleCore;
 import com.buuz135.industrial.module.ModuleTool;
+import com.buuz135.industrial.proxy.event.InfinityDrillStateTracker;
 import com.buuz135.industrial.utils.IFAttachments;
 import dev.xhyrom.graft.item.ItemStackHandler;
 import dev.xhyrom.graft.item.ItemBridge;
@@ -38,6 +39,7 @@ import team.reborn.energy.api.EnergyStorage;
 
 import java.lang.management.ManagementFactory;
 import java.util.Optional;
+import java.util.UUID;
 
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
@@ -106,6 +108,19 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
         ctx.assertTrue(bucketFluid != null, "Latex bucket has no fluid capability");
         ctx.assertTrue(bucketFluid.getFluidInTank(0).getFluid() == ModuleCore.LATEX.getSourceFluid().get(), "Latex bucket reports wrong fluid");
 
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void drillStateTrackerOnlyReportsChanges(GameTestHelper ctx) {
+        UUID id = UUID.randomUUID();
+        ctx.assertFalse(InfinityDrillStateTracker.isActive(id), "new id should be inactive");
+        ctx.assertTrue(InfinityDrillStateTracker.setDrilling(id, true), "false -> true should change");
+        ctx.assertFalse(InfinityDrillStateTracker.setDrilling(id, true), "true -> true should not change");
+        ctx.assertTrue(InfinityDrillStateTracker.isActive(id), "id should be active");
+        ctx.assertTrue(InfinityDrillStateTracker.setDrilling(id, false), "true -> false should change");
+        ctx.assertFalse(InfinityDrillStateTracker.setDrilling(id, false), "false -> false should not change");
+        ctx.assertFalse(InfinityDrillStateTracker.isActive(id), "id should be inactive");
         ctx.succeed();
     }
 

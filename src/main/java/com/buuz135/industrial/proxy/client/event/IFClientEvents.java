@@ -25,6 +25,7 @@ package com.buuz135.industrial.proxy.client.event;
 import com.buuz135.industrial.item.infinity.InfinityTier;
 import com.buuz135.industrial.item.infinity.item.ItemInfinityDrill;
 import com.buuz135.industrial.module.ModuleTool;
+import com.buuz135.industrial.proxy.client.InfinityDrillClientState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
@@ -41,6 +42,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import dev.xhyrom.graft.event.SubscribeEvent;
+import dev.xhyrom.graft.client.event.ClientTickEvent;
 import dev.xhyrom.graft.client.event.RenderHighlightEvent;
 import dev.xhyrom.graft.client.event.RenderPlayerEvent;
 import org.apache.commons.lang3.tuple.Pair;
@@ -74,6 +76,11 @@ public class IFClientEvents {
             });
             stack.popPose();
         }
+    }
+
+    @SubscribeEvent
+    public void onClientTick(ClientTickEvent.Post event) {
+        InfinityDrillClientState.tick();
     }
 
     @SubscribeEvent

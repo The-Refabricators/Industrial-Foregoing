@@ -37,6 +37,7 @@ import com.buuz135.industrial.module.*;
 import com.buuz135.industrial.proxy.CommonProxy;
 import com.buuz135.industrial.proxy.client.event.IFClientEvents;
 import com.buuz135.industrial.proxy.client.render.*;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import com.buuz135.industrial.proxy.client.render.item.HydroponicSimProcessorISTER;
 import com.buuz135.industrial.utils.FluidUtils;
 import com.buuz135.industrial.utils.IFAttachments;
@@ -146,6 +147,7 @@ public class ClientProxy extends CommonProxy {
 
         NeoForge.EVENT_BUS.register(new IFClientEvents());
         NeoForge.EVENT_BUS.register(com.buuz135.industrial.proxy.client.event.OneThreeFiveClientHandler.class);
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> InfinityDrillClientState.reset());
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
             if (entityRenderer instanceof PlayerRenderer playerRenderer) {
                 registrationHelper.register(new ContributorsCatEarsRender(playerRenderer));
