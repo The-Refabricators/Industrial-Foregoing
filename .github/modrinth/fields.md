@@ -14,7 +14,7 @@
 - **Changelog:** `CHANGELOG.md` (top section for 1.21.1-3.6.40)
 - **Required dependencies:** `fabric-api`
 - **Optional dependencies:** `jei`, `emi`, `patchouli`, `trinkets`, `ftbchunks`
-- **Links:** GitHub `https://github.com/The-Refabricators/industrial-foregoing-refabricated`, issues `https://github.com/The-Refabricators/industrial-foregoing-refabricated/issues`, original author Patreon `https://www.patreon.com/buuz135`
+- **Links:** GitHub `https://github.com/The-Refabricators/industrial-foregoing-refabricated`, issues `https://github.com/The-Refabricators/industrial-foregoing-refabricated/issues`, original author Patreon `https://www.patreon.com/buuz135`, refabricator Ko-fi `https://ko-fi.com/xhyrom`
 
 ## Gallery upload order
 
