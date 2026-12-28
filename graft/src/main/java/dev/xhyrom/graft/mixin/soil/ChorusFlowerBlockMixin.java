@@ -1,5 +1,7 @@
 package dev.xhyrom.graft.mixin.soil;
 
+import dev.xhyrom.graft.extension.SoilChecks;
+
 import dev.xhyrom.graft.extension.Soil;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;

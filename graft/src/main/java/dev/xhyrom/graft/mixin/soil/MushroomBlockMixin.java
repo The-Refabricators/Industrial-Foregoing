@@ -1,5 +1,7 @@
 package dev.xhyrom.graft.mixin.soil;
 
+import dev.xhyrom.graft.extension.SoilChecks;
+
 import dev.xhyrom.graft.extension.Soil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
