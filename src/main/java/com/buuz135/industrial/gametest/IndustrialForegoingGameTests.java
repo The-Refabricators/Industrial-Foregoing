@@ -9,8 +9,9 @@ import dev.xhyrom.graft.item.IItemHandler;
 import com.buuz135.industrial.block.core.tile.DissolutionChamberTile;
 import com.buuz135.industrial.module.ModuleAgricultureHusbandry;
 import com.buuz135.industrial.module.ModuleCore;
+import com.buuz135.industrial.item.infinity.InfinityToolAction;
 import com.buuz135.industrial.module.ModuleTool;
-import com.buuz135.industrial.proxy.event.InfinityDrillStateTracker;
+import com.buuz135.industrial.proxy.event.InfinityToolStateTracker;
 import com.buuz135.industrial.utils.IFAttachments;
 import dev.xhyrom.graft.item.ItemStackHandler;
 import dev.xhyrom.graft.item.ItemBridge;
@@ -112,15 +113,18 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
     }
 
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
-    public void drillStateTrackerOnlyReportsChanges(GameTestHelper ctx) {
+    public void toolStateTrackerOnlyReportsChanges(GameTestHelper ctx) {
         UUID id = UUID.randomUUID();
-        ctx.assertFalse(InfinityDrillStateTracker.isActive(id), "new id should be inactive");
-        ctx.assertTrue(InfinityDrillStateTracker.setDrilling(id, true), "false -> true should change");
-        ctx.assertFalse(InfinityDrillStateTracker.setDrilling(id, true), "true -> true should not change");
-        ctx.assertTrue(InfinityDrillStateTracker.isActive(id), "id should be active");
-        ctx.assertTrue(InfinityDrillStateTracker.setDrilling(id, false), "true -> false should change");
-        ctx.assertFalse(InfinityDrillStateTracker.setDrilling(id, false), "false -> false should not change");
-        ctx.assertFalse(InfinityDrillStateTracker.isActive(id), "id should be inactive");
+        ctx.assertFalse(InfinityToolStateTracker.isActive(id), "new id should be inactive");
+        ctx.assertTrue(InfinityToolStateTracker.setAction(id, InfinityToolAction.DRILL), "none -> drill should change");
+        ctx.assertFalse(InfinityToolStateTracker.setAction(id, InfinityToolAction.DRILL), "drill -> drill should not change");
+        ctx.assertTrue(InfinityToolStateTracker.getAction(id) == InfinityToolAction.DRILL, "id should be drilling");
+        ctx.assertTrue(InfinityToolStateTracker.setAction(id, InfinityToolAction.SAW), "drill -> saw should change");
+        ctx.assertTrue(InfinityToolStateTracker.getAction(id) == InfinityToolAction.SAW, "id should be sawing");
+        ctx.assertTrue(InfinityToolStateTracker.setAction(id, InfinityToolAction.HAMMER), "saw -> hammer should change");
+        ctx.assertTrue(InfinityToolStateTracker.setAction(id, InfinityToolAction.NONE), "hammer -> none should change");
+        ctx.assertFalse(InfinityToolStateTracker.setAction(id, InfinityToolAction.NONE), "none -> none should not change");
+        ctx.assertFalse(InfinityToolStateTracker.isActive(id), "id should be inactive");
         ctx.succeed();
     }
 

@@ -94,8 +94,8 @@ public class IndustrialForegoing extends ModuleController {
         NETWORK.registerMessage("transporter_sync", TransporterSyncMessage.class);
         NETWORK.registerMessage("transporter_button_interact", TransporterButtonInteractMessage.class);
         NETWORK.registerMessage("plunger_player_hit", PlungerPlayerHitMessage.class);
-        NETWORK.registerMessage("drill_state", DrillStateMessage.class);
-        NETWORK.registerMessage("drill_state_sync", DrillStateSyncMessage.class);
+        NETWORK.registerMessage("tool_state", InfinityToolStateMessage.class);
+        NETWORK.registerMessage("tool_state_sync", InfinityToolStateSyncMessage.class);
         proxy = new CommonProxy();
         if (dist.isClient()) {
             modBus.register(ClientProxy.class);

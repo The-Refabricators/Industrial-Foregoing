@@ -76,11 +76,13 @@ loom {
             if (project.hasProperty('smokeGui')) {
                 vmArg '-Dindustrialforegoing.smoke.openGui=true'
             }
-            if (project.hasProperty('smokeDrill')) {
-                vmArg '-Dindustrialforegoing.smoke.drill=true'
+            if (project.hasProperty('smokeToolPose') || project.hasProperty('smokeDrill')) {
+                vmArg '-Dindustrialforegoing.smoke.toolPose=true'
             }
-            if (project.hasProperty('smokeDrillHold')) {
-                vmArg "-Dindustrialforegoing.smoke.drillHold=${project.property('smokeDrillHold')}"
+            if (project.hasProperty('smokeToolHold')) {
+                vmArg "-Dindustrialforegoing.smoke.toolHold=${project.property('smokeToolHold')}"
+            } else if (project.hasProperty('smokeDrillHold')) {
+                vmArg "-Dindustrialforegoing.smoke.toolHold=drill:${project.property('smokeDrillHold')}"
             }
         }
         server {
