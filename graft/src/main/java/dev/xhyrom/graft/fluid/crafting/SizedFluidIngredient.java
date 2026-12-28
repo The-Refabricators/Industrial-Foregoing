@@ -8,7 +8,6 @@ package dev.xhyrom.graft.fluid.crafting;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Objects;
-import java.util.stream.Stream;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -145,12 +144,13 @@ public final class SizedFluidIngredient {
      * @implNote the array is cached and should not be modified, just like {@link FluidIngredient#getStacks()}}.
      */
     public FluidStack[] getFluids() {
-        if (cachedStacks == null) {
-            cachedStacks = Stream.of(ingredient.getStacks())
-                    .map(s -> s.copyWithAmount(amount))
-                    .toArray(FluidStack[]::new);
+        if (this.cachedStacks == null) {
+            FluidStack[] source = this.ingredient.getStacks();
+            FluidStack[] stacks = new FluidStack[source.length];
+            for (int i = 0; i < source.length; i++) stacks[i] = source[i].copyWithAmount(this.amount);
+            this.cachedStacks = stacks;
         }
-        return cachedStacks;
+        return this.cachedStacks;
     }
 
     @Override

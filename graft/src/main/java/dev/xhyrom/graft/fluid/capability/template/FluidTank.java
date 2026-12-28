@@ -5,25 +5,22 @@
 
 package dev.xhyrom.graft.fluid.capability.template;
 
-import java.util.function.Predicate;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import dev.xhyrom.graft.fluid.FluidStack;
 import dev.xhyrom.graft.fluid.IFluidTank;
 import dev.xhyrom.graft.fluid.capability.IFluidHandler;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 
-/**
- * Flexible implementation of a Fluid Storage object. NOT REQUIRED.
- *
- * @author King Lemming
- */
+import java.util.function.Predicate;
+
+/** A single tank that stores one fluid stack. */
 public class FluidTank implements IFluidHandler, IFluidTank {
     protected Predicate<FluidStack> validator;
     protected FluidStack fluid = FluidStack.EMPTY;
     protected int capacity;
 
     public FluidTank(int capacity) {
-        this(capacity, e -> true);
+        this(capacity, stack -> true);
     }
 
     public FluidTank(int capacity, Predicate<FluidStack> validator) {
@@ -37,38 +34,37 @@ public class FluidTank implements IFluidHandler, IFluidTank {
     }
 
     public FluidTank setValidator(Predicate<FluidStack> validator) {
-        if (validator != null) {
-            this.validator = validator;
-        }
+        if (validator != null) this.validator = validator;
         return this;
     }
 
+    @Override
     public boolean isFluidValid(FluidStack stack) {
-        return validator.test(stack);
+        return this.validator.test(stack);
     }
 
+    @Override
     public int getCapacity() {
-        return capacity;
+        return this.capacity;
     }
 
+    @Override
     public FluidStack getFluid() {
-        return fluid;
+        return this.fluid;
     }
 
+    @Override
     public int getFluidAmount() {
-        return fluid.getAmount();
+        return this.fluid.getAmount();
     }
 
     public FluidTank readFromNBT(HolderLookup.Provider lookupProvider, CompoundTag nbt) {
-        fluid = FluidStack.parseOptional(lookupProvider, nbt.getCompound("Fluid"));
+        this.fluid = FluidStack.parseOptional(lookupProvider, nbt.getCompound("Fluid"));
         return this;
     }
 
     public CompoundTag writeToNBT(HolderLookup.Provider lookupProvider, CompoundTag nbt) {
-        if (!fluid.isEmpty()) {
-            nbt.put("Fluid", fluid.save(lookupProvider));
-        }
-
+        if (!this.fluid.isEmpty()) nbt.put("Fluid", this.fluid.save(lookupProvider));
         return nbt;
     }
 
@@ -79,72 +75,50 @@ public class FluidTank implements IFluidHandler, IFluidTank {
 
     @Override
     public FluidStack getFluidInTank(int tank) {
-        return getFluid();
+        return this.getFluid();
     }
 
     @Override
     public int getTankCapacity(int tank) {
-        return getCapacity();
+        return this.getCapacity();
     }
 
     @Override
     public boolean isFluidValid(int tank, FluidStack stack) {
-        return isFluidValid(stack);
+        return this.isFluidValid(stack);
     }
 
     @Override
     public int fill(FluidStack resource, FluidAction action) {
-        if (resource.isEmpty() || !isFluidValid(resource)) {
-            return 0;
-        }
-        if (action.simulate()) {
-            if (fluid.isEmpty()) {
-                return Math.min(capacity, resource.getAmount());
-            }
-            if (!FluidStack.isSameFluidSameComponents(fluid, resource)) {
-                return 0;
-            }
-            return Math.min(capacity - fluid.getAmount(), resource.getAmount());
-        }
-        if (fluid.isEmpty()) {
-            fluid = resource.copyWithAmount(Math.min(capacity, resource.getAmount()));
-            onContentsChanged();
-            return fluid.getAmount();
-        }
-        if (!FluidStack.isSameFluidSameComponents(fluid, resource)) {
-            return 0;
-        }
-        int filled = capacity - fluid.getAmount();
-
-        if (resource.getAmount() < filled) {
-            fluid.grow(resource.getAmount());
-            filled = resource.getAmount();
+        if (resource.isEmpty() || !this.isFluidValid(resource)) return 0;
+        if (!this.fluid.isEmpty() && !FluidStack.isSameFluidSameComponents(this.fluid, resource)) return 0;
+        int space = this.capacity - this.fluid.getAmount();
+        int filled = Math.min(space, resource.getAmount());
+        if (filled <= 0) return 0;
+        if (action.simulate()) return filled;
+        if (this.fluid.isEmpty()) {
+            this.fluid = resource.copyWithAmount(filled);
         } else {
-            fluid.setAmount(capacity);
+            this.fluid.grow(filled);
         }
-        if (filled > 0)
-            onContentsChanged();
+        this.onContentsChanged();
         return filled;
     }
 
     @Override
     public FluidStack drain(FluidStack resource, FluidAction action) {
-        if (resource.isEmpty() || !FluidStack.isSameFluidSameComponents(resource, fluid)) {
-            return FluidStack.EMPTY;
-        }
-        return drain(resource.getAmount(), action);
+        if (resource.isEmpty() || !FluidStack.isSameFluidSameComponents(resource, this.fluid)) return FluidStack.EMPTY;
+        return this.drain(resource.getAmount(), action);
     }
 
     @Override
     public FluidStack drain(int maxDrain, FluidAction action) {
-        int drained = maxDrain;
-        if (fluid.getAmount() < drained) {
-            drained = fluid.getAmount();
-        }
-        FluidStack stack = fluid.copyWithAmount(drained);
-        if (action.execute() && drained > 0) {
-            fluid.shrink(drained);
-            onContentsChanged();
+        int drained = Math.min(maxDrain, this.fluid.getAmount());
+        if (drained <= 0) return FluidStack.EMPTY;
+        FluidStack stack = this.fluid.copyWithAmount(drained);
+        if (action.execute()) {
+            this.fluid.shrink(drained);
+            this.onContentsChanged();
         }
         return stack;
     }
@@ -156,10 +130,10 @@ public class FluidTank implements IFluidHandler, IFluidTank {
     }
 
     public boolean isEmpty() {
-        return fluid.isEmpty();
+        return this.fluid.isEmpty();
     }
 
     public int getSpace() {
-        return Math.max(0, capacity - fluid.getAmount());
+        return Math.max(0, this.capacity - this.fluid.getAmount());
     }
 }

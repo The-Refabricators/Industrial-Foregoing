@@ -12,7 +12,6 @@ import com.mojang.serialization.MapCodec;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
@@ -129,13 +128,12 @@ public abstract class FluidIngredient implements Predicate<FluidStack> {
      * @see #generateStacks()
      */
     public final FluidStack[] getStacks() {
-        if (stacks == null) {
-            stacks = generateStacks()
-                    .collect(Collectors.toCollection(FluidStackLinkedSet::createTypeAndComponentsSet))
-                    .toArray(FluidStack[]::new);
+        if (this.stacks == null) {
+            var set = FluidStackLinkedSet.createTypeAndComponentsSet();
+            this.generateStacks().forEach(set::add);
+            this.stacks = set.toArray(new FluidStack[0]);
         }
-
-        return stacks;
+        return this.stacks;
     }
 
     /**

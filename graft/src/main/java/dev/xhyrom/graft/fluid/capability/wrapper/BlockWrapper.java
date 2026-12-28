@@ -5,19 +5,17 @@
 
 package dev.xhyrom.graft.fluid.capability.wrapper;
 
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.fluid.FluidType;
+import dev.xhyrom.graft.fluid.FluidUtil;
+import dev.xhyrom.graft.fluid.capability.template.VoidFluidHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockState;
-import dev.xhyrom.graft.fluid.FluidStack;
-import dev.xhyrom.graft.fluid.FluidType;
-import dev.xhyrom.graft.fluid.FluidUtil;
-import dev.xhyrom.graft.fluid.capability.template.VoidFluidHandler;
 
-/**
- * Wrapper around any block, only accounts for fluid placement, otherwise the block acts a void.
- */
+/** Wrapper around a block that accounts for fluid placement; other operations go to the void. */
 public class BlockWrapper extends VoidFluidHandler {
     protected final BlockState state;
     protected final Level world;
@@ -31,13 +29,10 @@ public class BlockWrapper extends VoidFluidHandler {
 
     @Override
     public int fill(FluidStack resource, FluidAction action) {
-        // NOTE: "Filling" means placement in this context!
-        if (resource.getAmount() < FluidType.BUCKET_VOLUME) {
-            return 0;
-        }
+        if (resource.getAmount() < FluidType.BUCKET_VOLUME) return 0;
         if (action.execute()) {
-            FluidUtil.destroyBlockOnFluidPlacement(world, blockPos);
-            world.setBlock(blockPos, state, Block.UPDATE_ALL_IMMEDIATE);
+            FluidUtil.destroyBlockOnFluidPlacement(this.world, this.blockPos);
+            this.world.setBlock(this.blockPos, this.state, Block.UPDATE_ALL_IMMEDIATE);
         }
         return FluidType.BUCKET_VOLUME;
     }
@@ -55,17 +50,13 @@ public class BlockWrapper extends VoidFluidHandler {
 
         @Override
         public int fill(FluidStack resource, FluidAction action) {
-            // NOTE: "Filling" means placement in this context!
-            if (resource.getAmount() >= FluidType.BUCKET_VOLUME) {
-                BlockState state = world.getBlockState(blockPos);
-                if (liquidContainer.canPlaceLiquid(null, world, blockPos, state, resource.getFluid())) {
-                    if (action.execute()) {
-                        liquidContainer.placeLiquid(world, blockPos, state, resource.getFluidType().getStateForPlacement(world, blockPos, resource));
-                    }
-                    return FluidType.BUCKET_VOLUME;
-                }
+            if (resource.getAmount() < FluidType.BUCKET_VOLUME) return 0;
+            BlockState state = this.world.getBlockState(this.blockPos);
+            if (!this.liquidContainer.canPlaceLiquid(null, this.world, this.blockPos, state, resource.getFluid())) return 0;
+            if (action.execute()) {
+                this.liquidContainer.placeLiquid(this.world, this.blockPos, state, resource.getFluidType().getStateForPlacement(this.world, this.blockPos, resource));
             }
-            return 0;
+            return FluidType.BUCKET_VOLUME;
         }
     }
 }

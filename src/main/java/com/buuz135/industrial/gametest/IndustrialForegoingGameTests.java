@@ -516,6 +516,37 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
         ctx.succeed();
     }
 
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void fluidStackRoundTripKeepsComponentsAndAmount(GameTestHelper ctx) {
+        Fluid pinkSlime = ModuleCore.PINK_SLIME.getSourceFluid().get();
+        FluidStack stack = new FluidStack(pinkSlime, 123);
+        stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Round trip"));
+        var saved = stack.save(ctx.getLevel().registryAccess());
+        FluidStack parsed = FluidStack.parse(ctx.getLevel().registryAccess(), saved).orElse(FluidStack.EMPTY);
+        ctx.assertTrue(parsed.is(pinkSlime), "Fluid changed after round trip: " + parsed.getFluid());
+        ctx.assertTrue(parsed.getAmount() == 123, "Amount changed after round trip: " + parsed.getAmount());
+        ctx.assertTrue(parsed.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_NAME, null) != null,
+                "Component was lost in fluid stack round trip");
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void fluidTankFillDrainPartial(GameTestHelper ctx) {
+        dev.xhyrom.graft.fluid.capability.template.FluidTank tank = new dev.xhyrom.graft.fluid.capability.template.FluidTank(1000);
+        Fluid pinkSlime = ModuleCore.PINK_SLIME.getSourceFluid().get();
+        FluidStack pink = new FluidStack(pinkSlime, 300);
+        ctx.assertTrue(tank.fill(pink, IFluidHandler.FluidAction.SIMULATE) == 300, "Simulated fill should report 300");
+        ctx.assertTrue(tank.getFluidAmount() == 0, "Simulated fill changed the tank");
+        ctx.assertTrue(tank.fill(pink, IFluidHandler.FluidAction.EXECUTE) == 300, "Fill should accept 300");
+        ctx.assertTrue(tank.getFluidAmount() == 300, "Tank should hold 300, holds " + tank.getFluidAmount());
+        FluidStack simulatedDrain = tank.drain(100, IFluidHandler.FluidAction.SIMULATE);
+        ctx.assertTrue(simulatedDrain.getAmount() == 100 && tank.getFluidAmount() == 300, "Simulated drain changed the tank");
+        FluidStack drained = tank.drain(100, IFluidHandler.FluidAction.EXECUTE);
+        ctx.assertTrue(drained.getAmount() == 100 && tank.getFluidAmount() == 200, "Drain should leave 200, holds " + tank.getFluidAmount());
+        ctx.succeed();
+    }
+
     private static Direction findItemSide(ServerLevel level, BlockPos pos) {
         for (Direction direction : Direction.values()) {
             if (Capabilities.ItemHandler.BLOCK.getCapability(level, pos, direction) != null) return direction;
