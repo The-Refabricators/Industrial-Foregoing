@@ -1,15 +1,16 @@
 package dev.xhyrom.graft.capability;
 
+import dev.xhyrom.graft.capability.transfer.WeakIdentityCache;
+import dev.xhyrom.graft.energy.EnergyBridge;
 import dev.xhyrom.graft.energy.IEnergyStorage;
+import dev.xhyrom.graft.fluid.FluidBridge;
 import dev.xhyrom.graft.fluid.capability.IFluidHandler;
 import dev.xhyrom.graft.fluid.capability.IFluidHandlerItem;
 import dev.xhyrom.graft.fluid.capability.wrapper.FluidBucketWrapper;
 import dev.xhyrom.graft.item.IItemHandler;
+import dev.xhyrom.graft.item.ItemBridge;
 import dev.xhyrom.graft.item.wrapper.InvWrapper;
 import dev.xhyrom.graft.item.wrapper.PlayerInvWrapper;
-import dev.xhyrom.graft.energy.EnergyBridge;
-import dev.xhyrom.graft.fluid.FluidBridge;
-import dev.xhyrom.graft.item.ItemBridge;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
@@ -20,6 +21,10 @@ import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 
 public final class Capabilities {
+    private static final WeakIdentityCache<Entity, IItemHandler> ENTITY_INVENTORIES = new WeakIdentityCache<>();
+
+    private Capabilities() {}
+
     public static final class EnergyStorage {
         public static final BlockCapability<IEnergyStorage, @Nullable Direction> BLOCK = BlockCapability.createSided(create("energy"), IEnergyStorage.class, EnergyBridge::findBlock);
         public static final EntityCapability<IEnergyStorage, @Nullable Direction> ENTITY = new EntityCapability<>(create("energy"), IEnergyStorage.class, (entity, side) -> null);
@@ -51,13 +56,13 @@ public final class Capabilities {
         private ItemHandler() {}
     }
 
-    private Capabilities() {}
-
     @Nullable
     private static IItemHandler findEntityInventory(Entity entity) {
-        if (entity instanceof Player player) return new PlayerInvWrapper(player.getInventory());
-        if (entity instanceof Container container) return new InvWrapper(container);
-        return null;
+        if (!(entity instanceof Player) && !(entity instanceof Container)) return null;
+        return ENTITY_INVENTORIES.get(entity, key -> {
+            if (key instanceof Player player) return new PlayerInvWrapper(player.getInventory());
+            return new InvWrapper((Container) key);
+        });
     }
 
     private static ResourceLocation create(String path) {

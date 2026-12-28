@@ -1,6 +1,6 @@
 package dev.xhyrom.graft.capability.transfer;
 
-/** Implemented by fluid handlers that share their tanks with other handlers; see {@link SlotMapped}. */
+/** Handlers that share transaction state can provide the key it is stored under. */
 public interface TransactionKeyed {
     Object transactionKey();
 }

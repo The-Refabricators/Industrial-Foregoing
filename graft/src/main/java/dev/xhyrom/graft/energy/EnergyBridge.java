@@ -1,13 +1,13 @@
 package dev.xhyrom.graft.energy;
 
 import dev.xhyrom.graft.capability.Capabilities;
-import dev.xhyrom.graft.energy.IEnergyStorage;
-import com.google.common.collect.MapMaker;
+import dev.xhyrom.graft.capability.transfer.PendingChange;
+import dev.xhyrom.graft.capability.transfer.StackSlot;
+import dev.xhyrom.graft.capability.transfer.TransferTransactions;
+import dev.xhyrom.graft.capability.transfer.WeakIdentityCache;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
-import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
@@ -18,12 +18,10 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.jetbrains.annotations.Nullable;
 import team.reborn.energy.api.EnergyStorage;
 
-import java.util.Map;
-import dev.xhyrom.graft.capability.transfer.StackSlot;
-
 /** Translates between {@link IEnergyStorage} and the Team Reborn energy API; one FE equals one E. */
 public final class EnergyBridge {
-    private static final Map<IEnergyStorage, Pending> PENDING = new MapMaker().weakKeys().makeMap();
+    private static final WeakIdentityCache<IEnergyStorage, HandlerStorage> HANDLERS = new WeakIdentityCache<>();
+    private static final WeakIdentityCache<EnergyStorage, StorageEnergy> STORAGES = new WeakIdentityCache<>();
 
     private EnergyBridge() {}
 
@@ -34,7 +32,8 @@ public final class EnergyBridge {
     @Nullable
     public static IEnergyStorage findBlock(Level level, BlockPos pos, @Nullable BlockEntity blockEntity, @Nullable Direction side) {
         EnergyStorage storage = EnergyStorage.SIDED.find(level, pos, null, blockEntity, side);
-        return storage == null ? null : new StorageEnergy(storage);
+        if (storage == null) return null;
+        return STORAGES.get(storage, StorageEnergy::new);
     }
 
     @Nullable
@@ -46,7 +45,7 @@ public final class EnergyBridge {
     public static void exposeBlockEntity(BlockEntityType<?> type) {
         EnergyStorage.SIDED.registerForBlockEntity((blockEntity, side) -> {
             IEnergyStorage energy = Capabilities.EnergyStorage.BLOCK.getOwn(blockEntity, side);
-            return energy == null ? null : new HandlerStorage(energy, PENDING.computeIfAbsent(energy, key -> new Pending()));
+            return energy == null ? null : HANDLERS.get(energy, HandlerStorage::new);
         }, type);
     }
 
@@ -54,38 +53,16 @@ public final class EnergyBridge {
         EnergyStorage.ITEM.registerForItems((stack, context) -> Capabilities.EnergyStorage.ITEM.getOwn(stack, null) == null ? null : new ItemStorage(context), item);
     }
 
-    /** See the item bridge: changes are simulated in the transaction and executed when it commits. */
-    private static final class Pending extends SnapshotParticipant<Pending.State> {
-        private record State(@Nullable IEnergyStorage energy, int amount) {}
+    private record EnergyChange(@Nullable IEnergyStorage energy, int amount) {}
 
-        private static final State NOTHING = new State(null, 0);
-        private State state = NOTHING;
+    private static final class HandlerStorage implements EnergyStorage {
+        private final IEnergyStorage energy;
+        private final PendingEnergy pending = new PendingEnergy();
 
-        @Override
-        protected State createSnapshot() {
-            return this.state;
+        private HandlerStorage(IEnergyStorage energy) {
+            this.energy = energy;
         }
 
-        @Override
-        protected void readSnapshot(State snapshot) {
-            this.state = snapshot;
-        }
-
-        void change(State state, TransactionContext transaction) {
-            this.updateSnapshots(transaction);
-            this.state = state;
-        }
-
-        @Override
-        protected void onFinalCommit() {
-            State done = this.state;
-            this.state = NOTHING;
-            if (done.amount > 0) done.energy.receiveEnergy(done.amount, false);
-            if (done.amount < 0) done.energy.extractEnergy(-done.amount, false);
-        }
-    }
-
-    private record HandlerStorage(IEnergyStorage energy, Pending pending) implements EnergyStorage {
         @Override
         public boolean supportsInsertion() {
             return this.energy.canReceive();
@@ -98,32 +75,50 @@ public final class EnergyBridge {
 
         @Override
         public long insert(long maxAmount, TransactionContext transaction) {
-            int already = this.pending.state.amount;
+            int already = this.pending.state().amount();
             if (already < 0 || maxAmount <= 0) return 0;
             int accepted = this.energy.receiveEnergy(clamp(already + maxAmount), true) - already;
             if (accepted <= 0) return 0;
-            this.pending.change(new Pending.State(this.energy, already + accepted), transaction);
+            this.pending.changeTo(new EnergyChange(this.energy, already + accepted), transaction);
             return accepted;
         }
 
         @Override
         public long extract(long maxAmount, TransactionContext transaction) {
-            int already = -this.pending.state.amount;
+            int already = -this.pending.state().amount();
             if (already < 0 || maxAmount <= 0) return 0;
             int accepted = this.energy.extractEnergy(clamp(already + maxAmount), true) - already;
             if (accepted <= 0) return 0;
-            this.pending.change(new Pending.State(this.energy, -(already + accepted)), transaction);
+            this.pending.changeTo(new EnergyChange(this.energy, -(already + accepted)), transaction);
             return accepted;
         }
 
         @Override
         public long getAmount() {
-            return Math.max(0L, (long) this.energy.getEnergyStored() + this.pending.state.amount);
+            return Math.max(0L, (long) this.energy.getEnergyStored() + this.pending.state().amount());
         }
 
         @Override
         public long getCapacity() {
             return Math.max(this.getAmount(), this.energy.getMaxEnergyStored());
+        }
+
+        /** Changes are simulated in the transaction and executed when it commits. */
+        private final class PendingEnergy extends PendingChange<EnergyChange> {
+            private PendingEnergy() {
+                super(new EnergyChange(null, 0));
+            }
+
+            private void changeTo(EnergyChange next, TransactionContext transaction) {
+                this.change(next, transaction);
+            }
+
+            @Override
+            protected void apply(EnergyChange done) {
+                if (done.energy() == null) return;
+                if (done.amount() > 0) done.energy().receiveEnergy(done.amount(), false);
+                if (done.amount() < 0) done.energy().extractEnergy(-done.amount(), false);
+            }
         }
     }
 
@@ -169,20 +164,12 @@ public final class EnergyBridge {
     private record StorageEnergy(EnergyStorage storage) implements IEnergyStorage {
         @Override
         public int receiveEnergy(int toReceive, boolean simulate) {
-            try (Transaction transaction = Transaction.openNested(Transaction.getCurrentUnsafe())) {
-                long moved = this.storage.insert(Math.max(0, toReceive), transaction);
-                if (!simulate) transaction.commit();
-                return (int) moved;
-            }
+            return (int) TransferTransactions.run(!simulate, transaction -> this.storage.insert(Math.max(0, toReceive), transaction));
         }
 
         @Override
         public int extractEnergy(int toExtract, boolean simulate) {
-            try (Transaction transaction = Transaction.openNested(Transaction.getCurrentUnsafe())) {
-                long moved = this.storage.extract(Math.max(0, toExtract), transaction);
-                if (!simulate) transaction.commit();
-                return (int) moved;
-            }
+            return (int) TransferTransactions.run(!simulate, transaction -> this.storage.extract(Math.max(0, toExtract), transaction));
         }
 
         @Override

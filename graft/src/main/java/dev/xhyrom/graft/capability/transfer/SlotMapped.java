@@ -1,9 +1,6 @@
 package dev.xhyrom.graft.capability.transfer;
 
-/**
- * Implemented by item handlers whose slots belong to other handlers. Different views of one inventory, such as
- * the sides of a machine, then share the changes that are still pending in a transaction.
- */
+/** Lets an item handler map its slots onto shared owners, so pending slot changes stay shared across wrappers. */
 public interface SlotMapped {
     Object slotOwner(int slot);
 

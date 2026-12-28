@@ -409,6 +409,53 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
         System.out.printf("Graft benchmark: %s lookup=%.1fns/op alloc=%.1fB/op%n", name, totalNanos / ops, totalAllocated / ops);
     }
 
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void itemBridgeWrappersReused(GameTestHelper ctx) {
+        ItemStackHandler handler = new ItemStackHandler(1);
+        ctx.assertTrue(ItemBridge.toStorage(handler) == ItemBridge.toStorage(handler),
+                "ItemBridge.toStorage did not reuse the wrapper for the same handler");
+
+        ctx.setBlock(MACHINE_POS, ModuleCore.DISSOLUTION_CHAMBER.getBlock());
+        ServerLevel level = ctx.getLevel();
+        BlockPos abs = ctx.absolutePos(MACHINE_POS);
+        Direction side = findItemSide(level, abs);
+        ctx.assertTrue(side != null, "No side exposes capabilities");
+        Storage<ItemVariant> first = ItemStorage.SIDED.find(level, abs, side);
+        Storage<ItemVariant> second = ItemStorage.SIDED.find(level, abs, side);
+        ctx.assertTrue(first != null && first == second, "ItemStorage lookup did not reuse the cached wrapper");
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void capabilityWrapperNotStaleAfterReplace(GameTestHelper ctx) {
+        ctx.setBlock(MACHINE_POS, ModuleCore.DISSOLUTION_CHAMBER.getBlock());
+        ServerLevel level = ctx.getLevel();
+        BlockPos abs = ctx.absolutePos(MACHINE_POS);
+        Direction side = findItemSide(level, abs);
+        ctx.assertTrue(side != null, "No side exposes capabilities");
+        Storage<ItemVariant> first = ItemStorage.SIDED.find(level, abs, side);
+        IItemHandler firstHandler = Capabilities.ItemHandler.BLOCK.getCapability(level, abs, side);
+        ctx.assertTrue(first != null && firstHandler != null, "Initial machine capabilities missing");
+
+        ctx.setBlock(MACHINE_POS, Blocks.AIR);
+        ctx.setBlock(MACHINE_POS, ModuleCore.DISSOLUTION_CHAMBER.getBlock());
+        Direction newSide = findItemSide(level, abs);
+        ctx.assertTrue(newSide != null, "Replaced machine exposes no capabilities");
+        Storage<ItemVariant> second = ItemStorage.SIDED.find(level, abs, newSide);
+        ctx.assertTrue(second != null, "Replaced machine has no Fabric item storage");
+        ctx.assertTrue(first != second, "Item storage wrapper was reused for a new block entity");
+
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = second.insert(ItemVariant.of(Items.GLASS_PANE), 1, tx);
+            ctx.assertTrue(moved == 1, "Replaced machine storage should accept 1 item, got " + moved);
+            tx.commit();
+        }
+        IItemHandler newHandler = Capabilities.ItemHandler.BLOCK.getCapability(level, abs, newSide);
+        ctx.assertTrue(containsItem(newHandler, Items.GLASS_PANE), "Inserted item did not reach the replaced machine");
+        ctx.succeed();
+    }
+
     private static Direction findItemSide(ServerLevel level, BlockPos pos) {
         for (Direction direction : Direction.values()) {
             if (Capabilities.ItemHandler.BLOCK.getCapability(level, pos, direction) != null) return direction;
