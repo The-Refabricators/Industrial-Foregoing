@@ -8,14 +8,14 @@ the supported use case.
 
 - **Loader and API:** NeoForge 21.1.240 is replaced by Fabric Loader 0.17.x and Fabric API. The
   NeoForge API surface used by Industrial Foregoing and Titanium 4.0.57 is provided by the vendored
-  **NeoPort** shim (`neoport/`), and Titanium itself is the vendored Fabric port (`titanium/`). Both
+  **Graft** shim (`graft/`, started from NeoPort by Acula Corporation), and Titanium itself is the vendored Fabric port (`titanium/`). Both
   are LGPL and are bundled as Jar-in-Jar mods with their license files preserved.
 - **Mod metadata:** The mod is named *Industrial Foregoing Refabricated* and is built as
   `industrialforegoing-fabric-1.21.1-3.6.40+mc1.21.1.jar`. The mod id `industrialforegoing`, all
   block/item/fluid/entity/recipe ids, config names and translation keys are unchanged. `fabric.mod.json`
   replaces `META-INF/neoforge.mods.toml`; Fabric entrypoints, mixins and access wideners are used.
-- **Dependencies:** Fabric API is the only external mod dependency. Titanium and NeoPort are embedded
-  in the final jar; NeoPort in turn embeds Forge Config API Port (`v21.1.6-1.21.1-Fabric`, MPL-2.0) and
+- **Dependencies:** Fabric API is the only external mod dependency. Titanium and Graft are embedded
+  in the final jar; Graft in turn embeds Forge Config API Port (`v21.1.6-1.21.1-Fabric`, MPL-2.0) and
   the Energy API (`team.reborn.energy` 4.1.0, MIT) it uses. Their license files stay inside the bundled
   jars.
 - **Mappings:** Official Mojang mappings, matching upstream, with Fabric Loom 1.17.19. No Parchment.
@@ -134,7 +134,7 @@ never causes classloading errors:
   performs its own area mining, but Apotheosis' radial affix is never suppressed because Apotheosis is
   not available on Fabric.
 - **Jade** — upstream has no Industrial Foregoing-specific Jade code to port; nothing is added.
-  NeoPort registers Fabric `FluidVariantAttributes` from NeoForge `FluidType` metadata, and all locales
+  Graft registers Fabric `FluidVariantAttributes` from NeoForge `FluidType` metadata, and all locales
   include the namespaced `block.industrialforegoing.<fluid>` keys used by vanilla `LiquidBlock`
   fluid blocks, so Jade displays fluid names rather than raw translation keys.
 - **EMI extras** — in addition to the shared recipe categories, EMI has its own Machine Outputs
@@ -153,7 +153,7 @@ never causes classloading errors:
   frame rarities are mapped to the closest vanilla `Rarity` values. This is cosmetic: item name
   colors/tooltip rarity colors can differ slightly from the NeoForge version; machine behavior is
   unchanged.
-- **NeoPort event shims:** NeoPort implements the subset of NeoForge hooks Industrial Foregoing and
+- **Graft event shims:** Graft implements the subset of NeoForge hooks Industrial Foregoing and
   Titanium use. Some upstream event hooks have no Fabric equivalent and are intentional no-ops:
   - `EventHooks.onPotionAttemptBrew` / `onPotionBrewed` — the Potion Brewer's brew events are not
     posted to other mods.
@@ -168,13 +168,13 @@ never causes classloading errors:
   NeoForge's `ModelData` wrappers. The upgrade rendering path was adapted for Fabric; item-form upgrade
   rendering and every attachment angle were not exhaustively verified visually, but the conveyor and
   transporter gameplay logic is unchanged.
-- **Custom OBJ/model loading:** NeoPort implements a minimal NeoForge model loader, including a small
+- **Custom OBJ/model loading:** Graft implements a minimal NeoForge model loader, including a small
   OBJ parser for the Catears cosmetic model and a `neoforge:fluid_container` bucket loader. The OBJ
   loader assumes the upstream coordinates are in 1/16-block units and renders without back-face
   culling. The Catears cosmetic is a client-only reward visual and its exact placement was not
   exhaustively compared against NeoForge.
 - **Fluid visuals:** the 10 fluid block/item models that upstream generated through NeoForge model
-  generators are shipped as generated JSON and loaded by NeoPort's fluid container model plugin; fluid
+  generators are shipped as generated JSON and loaded by Graft's fluid container model plugin; fluid
   textures, bucket colors and machine tank rendering are verified by the client smoke test.
 - **Generated vs hand-maintained resources:** edit code-generated recipes/tags/loot/blockstates via
   the datagen providers in `src/datagen/java` and run `./gradlew runDatagen`; edit hand-maintained

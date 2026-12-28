@@ -3,7 +3,7 @@
 ## 1.21.1-3.6.40
 
 - Ported Industrial Foregoing 3.6.40 from NeoForge to Fabric 1.21.1 with all blocks, items, fluids, machines, generators, conveyors, transporters, addons, Infinity tools, recipes, advancements, loot tables and textures preserved
-- Bundled Fabric ports of Titanium 4.0.57 and NeoPort 1.0.0 (with Forge Config API Port and the Energy API) as Jar-in-Jar libraries
+- Bundled Fabric ports of Titanium 4.0.57 and Graft 1.0.0 (started from NeoPort, with Forge Config API Port and the Energy API) as Jar-in-Jar libraries
 - Added Fabric optional integrations: JEI and EMI recipe categories with droplet-correct fluid amounts, the Patchouli guide book and custom Dissolution Chamber page, FTB Chunks claim protection, and a Trinkets replacement for Curios (Infinity Backpack in `chest/back`, Meat Feeder in `head/hat`)
 - Translated all 340 condition-gated data files from `neoforge:conditions` to Fabric resource conditions
 - Added Fabric data generation (`./gradlew runDatagen`) for recipes, recipe advancements, tags, block loot tables, blockstates and missing block-item models, writing to `src/generated/resources`
@@ -12,5 +12,5 @@
 - Fixed the Mob Crusher placement crash on production (intermediary-mapped) clients by calling `Mob.dropCustomDeathLoot` directly and making `ObfuscationReflectionHelper` mapping-aware
 - Completed EMI support with Machine Outputs recipes, brewing/anvil/laser drill catalysts, mycelial generator workstations, ghost-slot drag and drop for conveyors/transporters, and component-aware tool/addon comparisons
 - Removed the donation button from machine GUIs
-- Moved the bundled NeoPort compatibility shim to the `dev.xhyrom.neoport` package
+- Rewrote the bundled NeoPort compatibility shim as Graft (`graft/`, `dev.xhyrom.graft`, mod id `graft`), with shared weak wrapper caches and transactions for the transfer bridges, a rewritten event bus, trimmed tags, reusable soil mixin checks, direct unit tests and lookup benchmarks; credited Acula Corporation (original NeoPort) and NeoForge in the metadata and `graft/NOTICE`
 - Documented port differences and known limitations in `DIFFERENCES.md`

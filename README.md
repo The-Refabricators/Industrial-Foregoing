@@ -21,7 +21,7 @@ machines, generators, transport, storage and automation tools to Fabric.
 Industrial Foregoing automates everything from farming and mob spawning to ore processing, fluids, power
 generation and item/energy teleportation. Refabricated keeps the full 3.6.40 content set — machines,
 conveyors, transporters, generators, addons, Infinity tools, the guide book, recipes, advancements and
-loot tables — and runs it on Fabric API through the bundled Fabric ports of Titanium and NeoPort.
+loot tables — and runs it on Fabric API through the bundled Fabric ports of Titanium and Graft.
 
 <p align="center">
   <img src=".github/screenshots/machine-gui.png" alt="An Industrial Foregoing machine GUI opened in game" width="720">
@@ -30,7 +30,7 @@ loot tables — and runs it on Fabric API through the bundled Fabric ports of Ti
 ## How do I use it?
 
 1. Install **Minecraft 1.21.1**, **Fabric Loader 0.16.10+**, **Java 21** and **Fabric API**.
-2. Drop `industrialforegoing-fabric-1.21.1-3.6.40+mc1.21.1.jar` into your `mods` folder. Titanium, NeoPort,
+2. Drop `industrialforegoing-fabric-1.21.1-3.6.40+mc1.21.1.jar` into your `mods` folder. Titanium, Graft,
    Forge Config API Port and the Energy API are bundled inside the jar.
 3. Optionally add any of the integrations below — the mod works without them.
 4. Machine and item configs are generated in `config/industrialforegoing/` on first launch. The Infinity
@@ -86,13 +86,13 @@ Requires JDK 21. The Gradle wrapper is included.
 ```
 
 The mod jar is written to `build/libs/industrialforegoing-fabric-1.21.1-3.6.40+mc1.21.1.jar`. Titanium and
-NeoPort are embedded in `META-INF/jars/`; Forge Config API Port and the Energy API are embedded inside the
-NeoPort jar, so Fabric API is the only external mod dependency.
+Graft are embedded in `META-INF/jars/`; Forge Config API Port and the Energy API are embedded inside the
+Graft jar, so Fabric API is the only external mod dependency.
 
 Other useful Gradle tasks:
 
 ```bash
-./gradlew :neoport:build :titanium:build   # build the vendored library modules on their own
+./gradlew :graft:build :titanium:build   # build the vendored library modules on their own
 ./gradlew runDatagen                       # regenerate recipes, tags, loot tables, blockstates and missing item models
 ./gradlew runClient                        # dev client
 ./gradlew runServer                        # dev dedicated server
@@ -197,9 +197,9 @@ license notices are preserved:
 |---|---|---|
 | Industrial Foregoing (upstream) / this port | MIT | [LICENSE](LICENSE) |
 | Titanium (Fabric port) | LGPL-3.0-only | [titanium/LICENSE.md](titanium/LICENSE.md) |
-| NeoPort (Fabric compatibility shim, derived in part from NeoForge) | LGPL-2.1-only | [neoport/LICENSE](neoport/LICENSE) |
-| Forge Config API Port (from Fuzs, embedded in NeoPort) | MPL-2.0 | embedded in the NeoPort jar (`LICENSE.md` and third-party notices inside) |
-| Energy API (`team.reborn.energy`) | MIT | embedded in the NeoPort jar |
+| Graft (Fabric compatibility shim, started from NeoPort and derived in part from NeoForge) | LGPL-2.1-only | [graft/LICENSE](graft/LICENSE), [graft/NOTICE](graft/NOTICE) |
+| Forge Config API Port (from Fuzs, embedded in Graft) | MPL-2.0 | embedded in the Graft jar (`LICENSE.md` and third-party notices inside) |
+| Energy API (`team.reborn.energy`) | MIT | embedded in the Graft jar |
 
 Titanium and Graft are credited to The CodedOne, Buuz135, Acula Corporation (original NeoPort) and the NeoForge
 contributors as noted in their sources and license files.
@@ -208,7 +208,7 @@ contributors as noted in their sources and license files.
   contributors — the original mod, content, textures, recipes and API.
 - [Titanium](https://github.com/InnovativeOnlineIndustries/Titanium) by TheCodedOne and Buuz135 — the machine
   framework, screens and components.
-- NeoPort — the Fabric shim for the NeoForge API surface used by Industrial Foregoing and Titanium.
+- Graft — the Fabric shim for the NeoForge API surface used by Industrial Foregoing and Titanium, started from NeoPort by Acula Corporation.
 
 Refabricated is an unofficial port and is not affiliated with or endorsed by the Industrial Foregoing or
 NeoForge maintainers.

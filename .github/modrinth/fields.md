@@ -6,7 +6,7 @@
 - **Project type:** Mod
 - **Categories:** `technology`, `automation`, `storage`, `transport`
 - **Environment:** Client and server
-- **License:** MIT (Industrial Foregoing and this port); bundled Titanium (LGPL-3.0-only), NeoPort (LGPL-2.1-only), Forge Config API Port (MPL-2.0) and Energy API (MIT)
+- **License:** MIT (Industrial Foregoing and this port); bundled Titanium (LGPL-3.0-only), Graft (LGPL-2.1-only), Forge Config API Port (MPL-2.0) and Energy API (MIT)
 - **Loaders:** Fabric
 - **Minecraft versions:** 1.21.1
 - **Icon:** `.github/icon-512.png`
