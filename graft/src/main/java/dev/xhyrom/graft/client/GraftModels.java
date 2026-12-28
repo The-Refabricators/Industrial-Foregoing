@@ -64,12 +64,12 @@ public final class GraftModels {
         ResourceLocation modelPath = ResourceLocation.parse(json.get("model").getAsString());
         ResourceLocation fallbackTexture = ResourceLocation.withDefaultNamespace("block/oak_planks");
         if (json.has("textures") && json.get("textures").isJsonObject()) {
-            for (JsonElement value : json.getAsJsonObject("textures").entrySet().stream().map(java.util.Map.Entry::getValue).toList()) {
-                if (value.isJsonPrimitive()) {
-                    String tex = value.getAsString();
-                    fallbackTexture = tex.contains(":") ? ResourceLocation.parse(tex) : ResourceLocation.fromNamespaceAndPath(modelId.getNamespace(), tex);
-                    break;
-                }
+            for (java.util.Map.Entry<String, JsonElement> entry : json.getAsJsonObject("textures").entrySet()) {
+                JsonElement value = entry.getValue();
+                if (!value.isJsonPrimitive()) continue;
+                String tex = value.getAsString();
+                fallbackTexture = tex.contains(":") ? ResourceLocation.parse(tex) : ResourceLocation.fromNamespaceAndPath(modelId.getNamespace(), tex);
+                break;
             }
         }
         return ObjParser.parse(modelId, modelPath, fallbackTexture);

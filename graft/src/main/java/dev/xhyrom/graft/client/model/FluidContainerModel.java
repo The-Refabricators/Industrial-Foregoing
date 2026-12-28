@@ -34,7 +34,6 @@ import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.Collection;
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -102,6 +101,10 @@ public class FluidContainerModel implements UnbakedModel {
             }
         });
 
+        Map<Direction, BlockElementFace> faces = new EnumMap<>(Direction.class);
+        for (Direction side : Direction.values()) {
+            faces.put(side, new BlockElementFace(null, FLUID_TINT, "fluid", new BlockFaceUV(null, 0)));
+        }
         List<BlockElement> elements = new ArrayList<>();
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -112,10 +115,6 @@ public class FluidContainerModel implements UnbakedModel {
                 while (yEnd < height && opaque.nextClearBit(x + yEnd * width) >= xEnd + yEnd * width) yEnd++;
                 for (int row = y; row < yEnd; row++) opaque.clear(x + row * width, xEnd + row * width);
 
-                Map<Direction, BlockElementFace> faces = new HashMap<>();
-                for (Direction side : Direction.values()) {
-                    faces.put(side, new BlockElementFace(null, FLUID_TINT, "fluid", new BlockFaceUV(null, 0)));
-                }
                 elements.add(new BlockElement(
                         new Vector3f(16F * x / width, 16F - 16F * yEnd / height, FRONT),
                         new Vector3f(16F * xEnd / width, 16F - 16F * y / height, BACK),

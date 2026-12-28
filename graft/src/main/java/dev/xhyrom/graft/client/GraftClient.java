@@ -1,8 +1,5 @@
 package dev.xhyrom.graft.client;
 
-import dev.xhyrom.graft.core.ServerLifecycleHooks;
-import dev.xhyrom.graft.core.loader.FabricModLoading;
-import dev.xhyrom.graft.event.lifecycle.FMLClientSetupEvent;
 import dev.xhyrom.graft.client.event.ClientTickEvent;
 import dev.xhyrom.graft.client.event.EntityRenderersEvent;
 import dev.xhyrom.graft.client.event.RegisterKeyMappingsEvent;
@@ -11,13 +8,15 @@ import dev.xhyrom.graft.client.event.RenderHighlightEvent;
 import dev.xhyrom.graft.client.extension.ClientExtensionsManager;
 import dev.xhyrom.graft.client.extension.IClientFluidTypeExtensions;
 import dev.xhyrom.graft.client.extension.RegisterClientExtensionsEvent;
+import dev.xhyrom.graft.core.ServerLifecycleHooks;
+import dev.xhyrom.graft.core.loader.FabricModLoading;
 import dev.xhyrom.graft.event.NeoForge;
-import dev.xhyrom.graft.util.LogicalSidedProvider;
-import dev.xhyrom.graft.registry.NeoForgeMod;
 import dev.xhyrom.graft.event.entity.player.ItemTooltipEvent;
+import dev.xhyrom.graft.event.lifecycle.FMLClientSetupEvent;
 import dev.xhyrom.graft.event.tick.LevelTickEvent;
+import dev.xhyrom.graft.registry.NeoForgeMod;
 import dev.xhyrom.graft.registry.NeoForgeRegistries;
-import dev.xhyrom.graft.client.GraftModels;
+import dev.xhyrom.graft.util.LogicalSidedProvider;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -51,16 +50,16 @@ public class GraftClient implements ClientModInitializer {
         FabricModLoading.postToMods(new RegisterClientExtensionsEvent());
         ClientExtensionsManager.registerFluidRendering();
 
-        registerEvents();
+        registerEvents(LOADED_BLOCK_ENTITIES);
     }
 
-    private static void registerEvents() {
+    private static void registerEvents(BlockEntityLoadQueue loadedBlockEntities) {
         ClientTickEvents.END_CLIENT_TICK.register(client -> NeoForge.EVENT_BUS.post(new ClientTickEvent.Post()));
         ClientTickEvents.END_WORLD_TICK.register(level -> NeoForge.EVENT_BUS.post(new LevelTickEvent.Post(level)));
 
-        ClientBlockEntityEvents.BLOCK_ENTITY_LOAD.register((blockEntity, level) -> LOADED_BLOCK_ENTITIES.add(blockEntity, level));
-        ClientTickEvents.START_WORLD_TICK.register(LOADED_BLOCK_ENTITIES::load);
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(LOADED_BLOCK_ENTITIES::clear));
+        ClientBlockEntityEvents.BLOCK_ENTITY_LOAD.register((blockEntity, level) -> loadedBlockEntities.add(blockEntity, level));
+        ClientTickEvents.START_WORLD_TICK.register(loadedBlockEntities::load);
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(loadedBlockEntities::clear));
 
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> NeoForge.EVENT_BUS.post(new ItemTooltipEvent(stack, lines)));
 

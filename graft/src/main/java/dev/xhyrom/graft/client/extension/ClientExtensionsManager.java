@@ -4,11 +4,11 @@ import dev.xhyrom.graft.fluid.FluidStack;
 import dev.xhyrom.graft.fluid.FluidType;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
-import net.minecraft.client.renderer.RenderType;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRenderHandler;
 import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -38,7 +38,8 @@ public final class ClientExtensionsManager {
             FluidRenderHandlerRegistry.INSTANCE.register(fluid, new SimpleFluidRenderHandler(extensions.getStillTexture(), extensions.getFlowingTexture()) {
                 @Override
                 public int getFluidColor(@Nullable BlockAndTintGetter view, @Nullable BlockPos pos, FluidState state) {
-                    return (view == null || pos == null ? extensions.getTintColor() : extensions.getTintColor(state, view, pos)) & 0xFFFFFF;
+                    int color = view == null || pos == null ? extensions.getTintColor() : extensions.getTintColor(state, view, pos);
+                    return color & 0xFFFFFF;
                 }
             });
             BlockRenderLayerMap.INSTANCE.putFluid(fluid, RenderType.translucent());
