@@ -456,6 +456,66 @@ public class IndustrialForegoingGameTests implements FabricGameTest {
         ctx.succeed();
     }
 
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void fluidBridgeWrapperReused(GameTestHelper ctx) {
+        ctx.setBlock(MACHINE_POS, ModuleCore.DISSOLUTION_CHAMBER.getBlock());
+        ServerLevel level = ctx.getLevel();
+        BlockPos abs = ctx.absolutePos(MACHINE_POS);
+        Direction side = findItemSide(level, abs);
+        ctx.assertTrue(side != null, "No side exposes capabilities");
+        Storage<FluidVariant> first = FluidStorage.SIDED.find(level, abs, side);
+        Storage<FluidVariant> second = FluidStorage.SIDED.find(level, abs, side);
+        ctx.assertTrue(first != null && first == second, "FluidStorage lookup did not reuse the cached wrapper");
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void fluidBridgePendingVisibleThroughSecondLookup(GameTestHelper ctx) {
+        ctx.setBlock(MACHINE_POS, ModuleCore.DISSOLUTION_CHAMBER.getBlock());
+        ServerLevel level = ctx.getLevel();
+        BlockPos abs = ctx.absolutePos(MACHINE_POS);
+        Direction side = findItemSide(level, abs);
+        ctx.assertTrue(side != null, "No side exposes capabilities");
+        IFluidHandler fluids = Capabilities.FluidHandler.BLOCK.getCapability(level, abs, side);
+        Storage<FluidVariant> first = FluidStorage.SIDED.find(level, abs, side);
+        ctx.assertTrue(fluids != null && first != null, "Fluid capability or storage missing");
+        Fluid pinkSlime = ModuleCore.PINK_SLIME.getSourceFluid().get();
+        FluidVariant variant = FluidVariant.of(pinkSlime);
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = first.insert(variant, 10L * 81L, tx);
+            ctx.assertTrue(moved == 10L * 81L, "Initial insert should accept 10 mB, got " + moved);
+            tx.commit();
+        }
+
+        try (Transaction tx = Transaction.openOuter()) {
+            long moved = first.insert(variant, 100L * 81L, tx);
+            ctx.assertTrue(moved == 100L * 81L, "Pending insert should accept 100 mB, got " + moved);
+            Storage<FluidVariant> second = FluidStorage.SIDED.find(level, abs, side);
+            ctx.assertTrue(second != null, "Second fluid lookup returned null");
+            long visible = 0;
+            for (var view : second) {
+                if (!view.isResourceBlank() && view.getResource().equals(variant)) visible += view.getAmount();
+            }
+            ctx.assertTrue(visible == 110L * 81L, "Second lookup did not report pending fluid amount: " + visible);
+        }
+        ctx.assertTrue(fluidAmount(fluids, pinkSlime) == 10, "Aborted pending insert changed the tank: " + fluidAmount(fluids, pinkSlime));
+        ctx.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void energyBridgeWrapperReused(GameTestHelper ctx) {
+        ctx.setBlock(MACHINE_POS, ModuleCore.DISSOLUTION_CHAMBER.getBlock());
+        ServerLevel level = ctx.getLevel();
+        BlockPos abs = ctx.absolutePos(MACHINE_POS);
+        Direction side = findItemSide(level, abs);
+        ctx.assertTrue(side != null, "No side exposes capabilities");
+        EnergyStorage first = EnergyStorage.SIDED.find(level, abs, side);
+        EnergyStorage second = EnergyStorage.SIDED.find(level, abs, side);
+        ctx.assertTrue(first != null && first == second, "EnergyStorage lookup did not reuse the cached wrapper");
+        ctx.succeed();
+    }
+
     private static Direction findItemSide(ServerLevel level, BlockPos pos) {
         for (Direction direction : Direction.values()) {
             if (Capabilities.ItemHandler.BLOCK.getCapability(level, pos, direction) != null) return direction;

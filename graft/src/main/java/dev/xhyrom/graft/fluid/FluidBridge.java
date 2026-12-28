@@ -1,10 +1,12 @@
 package dev.xhyrom.graft.fluid;
 
 import dev.xhyrom.graft.capability.Capabilities;
-import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.capability.transfer.PendingChange;
+import dev.xhyrom.graft.capability.transfer.StackSlot;
+import dev.xhyrom.graft.capability.transfer.TransactionKeyed;
+import dev.xhyrom.graft.capability.transfer.WeakIdentityCache;
 import dev.xhyrom.graft.fluid.capability.IFluidHandler;
 import dev.xhyrom.graft.fluid.capability.IFluidHandlerItem;
-import com.google.common.collect.MapMaker;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
@@ -14,7 +16,6 @@ import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
-import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
@@ -24,12 +25,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import dev.xhyrom.graft.capability.transfer.StackSlot;
-import dev.xhyrom.graft.capability.transfer.TransactionKeyed;
+import java.util.NoSuchElementException;
 
 /**
  * Translates between {@link IFluidHandler}, which counts in millibuckets, and Fabric's {@code Storage<FluidVariant>},
@@ -38,7 +35,9 @@ import dev.xhyrom.graft.capability.transfer.TransactionKeyed;
 public final class FluidBridge {
     public static final long DROPLETS_PER_MB = FluidConstants.BUCKET / 1000;
 
-    private static final Map<Object, Pending> PENDING = new MapMaker().weakKeys().makeMap();
+    private static final WeakIdentityCache<IFluidHandler, HandlerStorage> HANDLER_STORAGES = new WeakIdentityCache<>();
+    private static final WeakIdentityCache<Storage<FluidVariant>, StorageFluidHandler> STORAGE_HANDLERS = new WeakIdentityCache<>();
+    private static final WeakIdentityCache<Object, PendingFluid> PENDING = new WeakIdentityCache<>();
 
     private FluidBridge() {}
 
@@ -57,7 +56,8 @@ public final class FluidBridge {
     @Nullable
     public static IFluidHandler findBlock(Level level, BlockPos pos, @Nullable BlockEntity blockEntity, @Nullable Direction side) {
         Storage<FluidVariant> storage = FluidStorage.SIDED.find(level, pos, null, blockEntity, side);
-        return storage == null ? null : new StorageFluidHandler(storage);
+        if (storage == null) return null;
+        return STORAGE_HANDLERS.get(storage, StorageFluidHandler::new);
     }
 
     @Nullable
@@ -70,7 +70,7 @@ public final class FluidBridge {
     public static void exposeBlockEntity(BlockEntityType<?> type) {
         FluidStorage.SIDED.registerForBlockEntity((blockEntity, side) -> {
             IFluidHandler handler = Capabilities.FluidHandler.BLOCK.getOwn(blockEntity, side);
-            return handler == null ? null : new HandlerStorage(handler);
+            return handler == null ? null : HANDLER_STORAGES.get(handler, HandlerStorage::new);
         }, type);
     }
 
@@ -78,35 +78,27 @@ public final class FluidBridge {
         FluidStorage.ITEM.registerForItems((stack, context) -> Capabilities.FluidHandler.ITEM.getOwn(stack, null) == null ? null : new ItemHandlerStorage(context), item);
     }
 
-    /** See the item bridge: changes are simulated in the transaction and executed when it commits. */
-    private static final class Pending extends SnapshotParticipant<Pending.State> {
-        /** A positive amount waits to be filled, a negative one to be drained. */
-        private record State(IFluidHandler handler, FluidVariant variant, int amount) {}
+    /** A positive amount waits to be filled, a negative one to be drained. */
+    private record FluidChange(@Nullable IFluidHandler handler, FluidVariant variant, int amount) {}
 
-        private static final State NOTHING = new State(null, FluidVariant.blank(), 0);
-        private State state = NOTHING;
+    /** Changes are simulated in the transaction and executed when it commits. */
+    private static final class PendingFluid extends PendingChange<FluidChange> {
+        private final Object key;
 
-        @Override
-        protected State createSnapshot() {
-            return this.state;
+        private PendingFluid(Object key) {
+            super(new FluidChange(null, FluidVariant.blank(), 0));
+            this.key = key;
+        }
+
+        private void changeTo(FluidChange next, TransactionContext transaction) {
+            this.change(next, transaction);
         }
 
         @Override
-        protected void readSnapshot(State snapshot) {
-            this.state = snapshot;
-        }
-
-        void change(State state, TransactionContext transaction) {
-            this.updateSnapshots(transaction);
-            this.state = state;
-        }
-
-        @Override
-        protected void onFinalCommit() {
-            State done = this.state;
-            this.state = NOTHING;
-            if (done.amount > 0) done.handler.fill(toStack(done.variant, done.amount), IFluidHandler.FluidAction.EXECUTE);
-            if (done.amount < 0) done.handler.drain(toStack(done.variant, -done.amount), IFluidHandler.FluidAction.EXECUTE);
+        protected void apply(FluidChange done) {
+            if (done.handler() == null) return;
+            if (done.amount() > 0) done.handler().fill(toStack(done.variant(), done.amount()), IFluidHandler.FluidAction.EXECUTE);
+            if (done.amount() < 0) done.handler().drain(toStack(done.variant(), -done.amount()), IFluidHandler.FluidAction.EXECUTE);
         }
     }
 
@@ -139,60 +131,73 @@ public final class FluidBridge {
     }
 
     private static Iterator<StorageView<FluidVariant>> views(Storage<FluidVariant> storage, IFluidHandler handler, FluidVariant pendingVariant, int pending) {
-        List<StorageView<FluidVariant>> views = new ArrayList<>();
-        for (int i = 0; i < handler.getTanks(); i++) {
-            FluidStack fluid = handler.getFluidInTank(i);
-            int change = 0;
-            if (pending != 0 && toVariant(fluid).equals(pendingVariant)) {
-                change = pending;
-                pending = 0;
+        return new Iterator<>() {
+            private int index;
+            private int pendingAmount = pending;
+            private final int tankCount = handler.getTanks();
+
+            @Override
+            public boolean hasNext() {
+                return this.index < this.tankCount;
             }
-            views.add(new TankView(storage, fluid, handler.getTankCapacity(i), change));
-        }
-        return views.iterator();
+
+            @Override
+            public StorageView<FluidVariant> next() {
+                if (this.index >= this.tankCount) throw new NoSuchElementException();
+                int tank = this.index++;
+                FluidStack fluid = handler.getFluidInTank(tank);
+                int change = 0;
+                if (this.pendingAmount != 0 && toVariant(fluid).equals(pendingVariant)) {
+                    change = this.pendingAmount;
+                    this.pendingAmount = 0;
+                }
+                return new TankView(storage, fluid, handler.getTankCapacity(tank), change);
+            }
+        };
     }
 
     private static final class HandlerStorage implements Storage<FluidVariant> {
         private final IFluidHandler handler;
-        private final Pending pending;
+        private final PendingFluid pending;
 
         private HandlerStorage(IFluidHandler handler) {
             this.handler = handler;
             Object key = handler instanceof TransactionKeyed keyed ? keyed.transactionKey() : handler;
-            this.pending = PENDING.computeIfAbsent(key, unused -> new Pending());
+            this.pending = PENDING.get(key, PendingFluid::new);
         }
 
         @Override
         public long insert(FluidVariant resource, long maxAmount, TransactionContext transaction) {
-            Pending.State state = this.pending.state;
+            FluidChange state = this.pending.state();
             int amount = toMillibuckets(maxAmount);
-            if (resource.isBlank() || amount <= 0 || state.amount < 0) return 0;
-            if (state.amount > 0 && !state.variant.equals(resource)) return 0;
-            int total = (int) Math.min(Integer.MAX_VALUE, (long) state.amount + amount);
-            int accepted = this.handler.fill(toStack(resource, total), IFluidHandler.FluidAction.SIMULATE) - state.amount;
+            if (resource.isBlank() || amount <= 0 || state.amount() < 0) return 0;
+            if (state.amount() > 0 && !state.variant().equals(resource)) return 0;
+            int total = (int) Math.min(Integer.MAX_VALUE, (long) state.amount() + amount);
+            int accepted = this.handler.fill(toStack(resource, total), IFluidHandler.FluidAction.SIMULATE) - state.amount();
             if (accepted <= 0) return 0;
-            this.pending.change(new Pending.State(this.handler, resource, state.amount + accepted), transaction);
+            this.pending.changeTo(new FluidChange(this.handler, resource, state.amount() + accepted), transaction);
             return accepted * DROPLETS_PER_MB;
         }
 
         @Override
         public long extract(FluidVariant resource, long maxAmount, TransactionContext transaction) {
-            Pending.State state = this.pending.state;
+            FluidChange state = this.pending.state();
             int amount = toMillibuckets(maxAmount);
-            if (resource.isBlank() || amount <= 0 || state.amount > 0) return 0;
-            if (state.amount < 0 && !state.variant.equals(resource)) return 0;
-            int already = -state.amount;
+            if (resource.isBlank() || amount <= 0 || state.amount() > 0) return 0;
+            if (state.amount() < 0 && !state.variant().equals(resource)) return 0;
+            int already = -state.amount();
             int total = (int) Math.min(Integer.MAX_VALUE, (long) already + amount);
             FluidStack drained = this.handler.drain(toStack(resource, total), IFluidHandler.FluidAction.SIMULATE);
             int accepted = drained.getAmount() - already;
             if (accepted <= 0 || !toVariant(drained).equals(resource)) return 0;
-            this.pending.change(new Pending.State(this.handler, resource, -(already + accepted)), transaction);
+            this.pending.changeTo(new FluidChange(this.handler, resource, -(already + accepted)), transaction);
             return accepted * DROPLETS_PER_MB;
         }
 
         @Override
         public Iterator<StorageView<FluidVariant>> iterator() {
-            return views(this, this.handler, this.pending.state.variant, this.pending.state.amount);
+            FluidChange state = this.pending.state();
+            return views(this, this.handler, state.variant(), state.amount());
         }
     }
 
@@ -229,7 +234,7 @@ public final class FluidBridge {
         @Override
         public Iterator<StorageView<FluidVariant>> iterator() {
             IFluidHandlerItem handler = this.open();
-            return handler == null ? List.<StorageView<FluidVariant>>of().iterator() : views(this, handler, FluidVariant.blank(), 0);
+            return handler == null ? java.util.Collections.emptyIterator() : views(this, handler, FluidVariant.blank(), 0);
         }
     }
 
@@ -247,28 +252,37 @@ public final class FluidBridge {
             return this.storage;
         }
 
-        private List<StorageView<FluidVariant>> tanks() {
-            List<StorageView<FluidVariant>> tanks = new ArrayList<>();
+        @Nullable
+        private StorageView<FluidVariant> tankAt(int index) {
+            if (index < 0) return null;
             Storage<FluidVariant> storage = this.storage();
-            if (storage != null) storage.forEach(tanks::add);
-            return tanks;
+            if (storage == null) return null;
+            int current = 0;
+            for (StorageView<FluidVariant> view : storage) {
+                if (current++ == index) return view;
+            }
+            return null;
         }
 
         @Override
         public int getTanks() {
-            return this.tanks().size();
+            Storage<FluidVariant> storage = this.storage();
+            if (storage == null) return 0;
+            int count = 0;
+            for (StorageView<FluidVariant> ignored : storage) count++;
+            return count;
         }
 
         @Override
         public FluidStack getFluidInTank(int tank) {
-            List<StorageView<FluidVariant>> tanks = this.tanks();
-            return tank >= tanks.size() ? FluidStack.EMPTY : toStack(tanks.get(tank).getResource(), toMillibuckets(tanks.get(tank).getAmount()));
+            StorageView<FluidVariant> view = this.tankAt(tank);
+            return view == null ? FluidStack.EMPTY : toStack(view.getResource(), toMillibuckets(view.getAmount()));
         }
 
         @Override
         public int getTankCapacity(int tank) {
-            List<StorageView<FluidVariant>> tanks = this.tanks();
-            return tank >= tanks.size() ? 0 : toMillibuckets(tanks.get(tank).getCapacity());
+            StorageView<FluidVariant> view = this.tankAt(tank);
+            return view == null ? 0 : toMillibuckets(view.getCapacity());
         }
 
         @Override
@@ -306,7 +320,9 @@ public final class FluidBridge {
 
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
-            for (StorageView<FluidVariant> tank : this.tanks()) {
+            Storage<FluidVariant> storage = this.storage();
+            if (storage == null) return FluidStack.EMPTY;
+            for (StorageView<FluidVariant> tank : storage) {
                 if (tank.isResourceBlank()) continue;
                 FluidVariant variant = tank.getResource();
                 int drained = this.move(variant, maxDrain, false, action);
@@ -318,16 +334,18 @@ public final class FluidBridge {
 
     private static final class StorageFluidHandlerItem extends StorageFluidHandler implements IFluidHandlerItem {
         private final StackSlot slot;
+        private final ContainerItemContext context;
 
         private StorageFluidHandlerItem(StackSlot slot) {
             super(null);
             this.slot = slot;
+            this.context = ContainerItemContext.ofSingleSlot(slot);
         }
 
         @Nullable
         @Override
         protected Storage<FluidVariant> storage() {
-            return ContainerItemContext.ofSingleSlot(this.slot).find(FluidStorage.ITEM);
+            return this.context.find(FluidStorage.ITEM);
         }
 
         @Override
