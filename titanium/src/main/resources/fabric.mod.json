@@ -6,10 +6,10 @@
   "description": "A library of components, screens and utilities for machine mods. Unofficial Fabric port.",
   "authors": [
     "TheCodedOne",
-    "Buuz135"
+    "Buuz135",
+    "The Refabricators (xhyrom)"
   ],
   "contributors": [
-    "xhyrom",
     "Acula Corporation (original NeoPort)"
   ],
   "contact": {
