@@ -18,4 +18,7 @@
 - Added a fourth version component reserved for Fabric port revisions (`1.21.1-3.6.40.0+mc1.21.1`)
 - Added laser lens tooltips that list the ores a lens boosts and the fluids that require it, read from the loaded recipes
 - Added a recipe shortcut to machine screens: left-click the work progress bar to open the machine's recipes in EMI or JEI
+- Added optional Jade integration showing machine energy, active progress, fluids, generator output and laser mining depth
+- Expanded EMI/JEI integration: crushing recipes, Pitiful Generator fuels, Biofuel Generator output, Dye Mixer dye inputs, Machine Outputs catalysts for producing machines, and JEI bucket-to-fluid recipe lookups
+- Fixed viewer-facing issues: laser drill requirement icon texture, Spores Recreator lava/water requirement, stable Mycelial Generator recipe ids, and the recipe shortcut on Pitiful and Biofuel generators
 - Documented port differences and known limitations in `DIFFERENCES.md`

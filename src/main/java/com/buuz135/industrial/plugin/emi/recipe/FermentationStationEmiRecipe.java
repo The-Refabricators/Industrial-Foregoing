@@ -17,8 +17,8 @@ public class FermentationStationEmiRecipe extends CustomEmiRecipe {
 
     public FermentationStationEmiRecipe(OreFluidEntryFermenter recipe) {
         super(syntheticId(OreTitaniumFluidType.getFluidTag(recipe.getOutput())), IFEmiPlugin.FERMENTATION_STATION_EMI_CATEGORY,
-                fromInput(recipe.getInput()),
-                fromOutput(EmiFluids.of(recipe.getOutput())));
+                appendInputBuckets(fromInput(recipe.getInput()), recipe.getInput()),
+                appendOutputBuckets(fromOutput(EmiFluids.of(recipe.getOutput())), recipe.getOutput()));
         this.recipe = recipe;
     }
 

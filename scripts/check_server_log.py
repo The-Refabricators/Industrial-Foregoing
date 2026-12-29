@@ -51,7 +51,7 @@ def main():
                          + count("src/main/resources/data/industrialforegoing/advancement/**/*.json"), 212),
         "loot_tables": (count("src/main/resources/data/industrialforegoing/loot_table/**/*.json")
                         + count("src/generated/resources/data/industrialforegoing/loot_table/**/*.json"), 71),
-        "textures": (count("src/main/resources/assets/industrialforegoing/textures/**/*"), 420),
+        "textures": (count("src/main/resources/assets/industrialforegoing/textures/**/*"), 421),
     }
     for name, (actual, want) in expected.items():
         if actual != want:

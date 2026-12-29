@@ -25,7 +25,7 @@ public class BioreactorEmiRecipe extends CustomEmiRecipe {
     public BioreactorEmiRecipe(TagKey<Item> stack, FluidStack fluid) {
         super(ResourceLocation.fromNamespaceAndPath(stack.location().getNamespace(), "/emi_" + stack.location().getPath()), IFEmiPlugin.BIOREACTOR_EMI_CATEGORY,
                 fromInput(EmiIngredient.of(stack)),
-                fromOutput(EmiFluids.of(fluid)));
+                appendOutputBuckets(fromOutput(EmiFluids.of(fluid)), fluid));
     }
 
 

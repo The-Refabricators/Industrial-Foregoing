@@ -29,6 +29,9 @@
     "emi": [
       "com.buuz135.industrial.plugin.emi.IFEmiPlugin"
     ],
+    "jade": [
+      "com.buuz135.industrial.plugin.jade.IFJadePlugin"
+    ],
     "fabric-datagen": [
       "com.buuz135.industrial.datagen.IndustrialDataGenerator"
     ]
@@ -49,6 +52,7 @@
   "suggests": {
     "jei": "*",
     "emi": "*",
+    "jade": "*",
     "patchouli": "*",
     "trinkets": "*",
     "ftbchunks": "*",

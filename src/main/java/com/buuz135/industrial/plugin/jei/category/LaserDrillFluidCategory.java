@@ -22,6 +22,7 @@
 
 package com.buuz135.industrial.plugin.jei.category;
 
+import com.buuz135.industrial.plugin.jei.JEIHelper;
 import mezz.jei.api.fabric.constants.FabricTypes;
 import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes;
@@ -94,6 +95,7 @@ public class LaserDrillFluidCategory implements IRecipeCategory<LaserDrillFluidR
     public void setRecipe(IRecipeLayoutBuilder builder, LaserDrillFluidRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 36, 5).addIngredients(recipe.catalyst);
         builder.addSlot(RecipeIngredientRole.OUTPUT, 60 + 35 + 6, 6).setFluidRenderer(JeiFluids.droplets(200), false, 12, 13).setOverlay(smallTank, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(Arrays.stream(recipe.output.getFluids()).toList()));
+        JEIHelper.addFluidBuckets(builder, RecipeIngredientRole.OUTPUT, recipe.output);
 
     }
 
@@ -108,8 +110,8 @@ public class LaserDrillFluidCategory implements IRecipeCategory<LaserDrillFluidR
         var toasts = ResourceLocation.fromNamespaceAndPath("minecraft", "toast/tree");
         guiGraphics.blitSprite(toasts, recipeWidth / 10 * 2, 30 + (Minecraft.getInstance().font.lineHeight + 2) * 3, 20, 20);
         guiGraphics.blitSprite(toasts, recipeWidth / 10 * 7, 30 + (Minecraft.getInstance().font.lineHeight + 2) * 3, 20, 20);
-        var icons = ResourceLocation.fromNamespaceAndPath("neoforge", "textures/gui/icons.png");
-        guiGraphics.blit(icons, recipeWidth / 10 * 7 + 1, 30 + (Minecraft.getInstance().font.lineHeight + 2) * 3 + 3, 0, 16, 16, 16);
+        var icons = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/icons.png");
+        guiGraphics.blit(icons, recipeWidth / 10 * 7 + 1, 30 + (Minecraft.getInstance().font.lineHeight + 2) * 3 + 3, 0, 0, 16, 16);
 
         String minY = Component.translatable("text.industrialforegoing.miny").getString() + " " + recipe.rarity.get(recipe.pointer).depth_min();
         String maxY = Component.translatable("text.industrialforegoing.maxy").getString() + " " + recipe.rarity.get(recipe.pointer).depth_max();

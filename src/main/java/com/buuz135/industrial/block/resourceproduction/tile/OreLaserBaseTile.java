@@ -219,6 +219,10 @@ public class OreLaserBaseTile extends IndustrialMachineTile<OreLaserBaseTile> im
         return work;
     }
 
+    public int getMiningDepth() {
+        return miningDepth;
+    }
+
     @Override
     public boolean canAcceptAugment(ItemStack augment) {
         if (AugmentWrapper.hasType(augment, AugmentTypes.EFFICIENCY)) {

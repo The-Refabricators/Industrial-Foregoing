@@ -32,4 +32,6 @@ public class IndustrialRecipeTypes {
     public static RecipeType<StoneWorkGenerateRecipe> STONE_WORK_GENERATOR = RecipeType.create(Reference.MOD_ID, "stone_work_generator", StoneWorkGenerateRecipe.class);
 
     public static RecipeType<MachineProduceWrapper> MACHINE_PRODUCE = RecipeType.create(Reference.MOD_ID, "machine_produce", MachineProduceWrapper.class);
+
+    public static RecipeType<CrusherRecipe> CRUSHER = RecipeType.create(Reference.MOD_ID, "crusher", CrusherRecipe.class);
 }

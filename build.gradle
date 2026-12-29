@@ -39,6 +39,7 @@ dependencies {
 
     modCompileOnly "mezz.jei:jei-1.21.1-fabric-api:${jei_version}"
     modCompileOnly("dev.emi:emi-fabric:${emi_version}:api") { transitive = false }
+    modCompileOnly("maven.modrinth:jade:${jade_version}") { transitive = false }
     modCompileOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
     modCompileOnly "dev.emi:trinkets:${trinkets_version}"
     modCompileOnly("dev.ftb.mods:ftb-chunks-fabric:${ftb_chunks_version}") { transitive = false }
@@ -54,6 +55,7 @@ dependencies {
         if (project.hasProperty('jei')) {
             modRuntimeOnly "mezz.jei:jei-1.21.1-fabric:${jei_version}"
         }
+        modRuntimeOnly("maven.modrinth:jade:${jade_version}") { transitive = false }
         modRuntimeOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
         modRuntimeOnly("dev.emi:trinkets:${trinkets_version}") { transitive = false }
         modRuntimeOnly "org.ladysnake.cardinal-components-api:cardinal-components-base:${cca_version}"

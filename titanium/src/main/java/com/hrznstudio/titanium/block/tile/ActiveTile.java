@@ -384,6 +384,10 @@ public abstract class ActiveTile<T extends ActiveTile<T>> extends BasicTile<T> i
         return multiTankComponent;
     }
 
+    public List<ProgressBarComponent<T>> getProgressBars() {
+        return multiProgressBarHandler == null ? List.of() : multiProgressBarHandler.getProgressBars();
+    }
+
     public IFluidHandler getFluidHandler(@Nullable Direction direction) {
         return multiTankComponent == null ? null : multiTankComponent.getCapabilityForSide(FacingUtil.getFacingRelative(getFacingDirection(), direction)).orElse(null);
     }

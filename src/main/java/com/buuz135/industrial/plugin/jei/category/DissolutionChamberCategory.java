@@ -21,6 +21,7 @@
  */
 package com.buuz135.industrial.plugin.jei.category;
 
+import com.buuz135.industrial.plugin.jei.JEIHelper;
 import mezz.jei.api.fabric.constants.FabricTypes;
 import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.block.core.tile.DissolutionChamberTile;
@@ -97,6 +98,7 @@ public class DissolutionChamberCategory implements IRecipeCategory<DissolutionCh
                 .setFluidRenderer(JeiFluids.droplets(1000), false, 12, 13)
                 .setOverlay(smallTank, 0, 0)
                 .addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(Arrays.asList(recipe.inputFluid.getFluids())));
+            JEIHelper.addFluidBuckets(builder, RecipeIngredientRole.INPUT, recipe.inputFluid);
         }
         if (!recipe.output.isEmpty()) {
             ItemStack stack = recipe.output.get();
@@ -104,6 +106,7 @@ public class DissolutionChamberCategory implements IRecipeCategory<DissolutionCh
         }
         if (recipe.outputFluid != null && !recipe.outputFluid.isEmpty()) {
             builder.addSlot(RecipeIngredientRole.OUTPUT, 139 + 3, 14 + 3).setFluidRenderer(JeiFluids.droplets(1000), false, 12, 50).setOverlay(bigTank, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.outputFluid.get()));
+            JEIHelper.addFluidBucket(builder, RecipeIngredientRole.OUTPUT, recipe.outputFluid.get());
         }
     }
 

@@ -39,6 +39,7 @@ import com.buuz135.industrial.module.ModuleResourceProduction;
 import com.buuz135.industrial.module.ModuleTool;
 import com.buuz135.industrial.plugin.RecipeViewerHelper;
 import com.buuz135.industrial.plugin.jei.category.BioReactorRecipeCategory;
+import com.buuz135.industrial.plugin.jei.category.CrusherCategory;
 import com.buuz135.industrial.plugin.jei.category.DissolutionChamberCategory;
 import com.buuz135.industrial.plugin.jei.category.DyeMixerCategory;
 import com.buuz135.industrial.plugin.jei.category.FermentationStationCategory;
@@ -53,12 +54,16 @@ import com.buuz135.industrial.plugin.jei.category.SludgeRefinerCategory;
 import com.buuz135.industrial.plugin.jei.category.SporesRecreatorCategory;
 import com.buuz135.industrial.plugin.jei.category.StoneWorkCategory;
 import com.buuz135.industrial.plugin.jei.category.StoneWorkGeneratorCategory;
+import com.buuz135.industrial.plugin.jei.generator.BiofuelGeneratorCategory;
 import com.buuz135.industrial.plugin.jei.generator.MycelialGeneratorCategory;
 import com.buuz135.industrial.plugin.jei.generator.MycelialGeneratorRecipe;
+import com.buuz135.industrial.plugin.jei.generator.PitifulGeneratorCategory;
+import com.buuz135.industrial.plugin.jei.generator.PitifulGeneratorFuel;
 import com.buuz135.industrial.plugin.jei.machineproduce.MachineProduceCategory;
 import com.buuz135.industrial.plugin.jei.machineproduce.MachineProduceWrapper;
 import com.buuz135.industrial.plugin.jei.subtype.AddonSubtypeInterpreter;
 import com.buuz135.industrial.plugin.jei.subtype.InfinitySubtypeInterpreter;
+import com.buuz135.industrial.recipe.CrusherRecipe;
 import com.buuz135.industrial.recipe.DissolutionChamberRecipe;
 import com.buuz135.industrial.recipe.FluidExtractorRecipe;
 import com.buuz135.industrial.recipe.LaserDrillFluidRecipe;
@@ -134,6 +139,9 @@ public class JEICustomPlugin implements IModPlugin {
     private SewageComposterCategory sewageComposterCategory;
     private DyeMixerCategory dyeMixerCategory;
     private SporesRecreatorCategory sporesRecreatorCategory;
+    private CrusherCategory crusherCategory;
+    private PitifulGeneratorCategory pitifulGeneratorCategory;
+    private BiofuelGeneratorCategory biofuelGeneratorCategory;
 
     public static void showUses(ItemStack stack) {
         //if (recipesGui != null && recipeRegistry != null)
@@ -248,6 +256,12 @@ public class JEICustomPlugin implements IModPlugin {
         registry.addRecipeCategories(dyeMixerCategory);
         sporesRecreatorCategory = new SporesRecreatorCategory(registry.getJeiHelpers().getGuiHelper());
         registry.addRecipeCategories(sporesRecreatorCategory);
+        crusherCategory = new CrusherCategory(registry.getJeiHelpers().getGuiHelper());
+        registry.addRecipeCategories(crusherCategory);
+        pitifulGeneratorCategory = new PitifulGeneratorCategory(registry.getJeiHelpers().getGuiHelper());
+        registry.addRecipeCategories(pitifulGeneratorCategory);
+        biofuelGeneratorCategory = new BiofuelGeneratorCategory(registry.getJeiHelpers().getGuiHelper());
+        registry.addRecipeCategories(biofuelGeneratorCategory);
     }
 
 
@@ -265,18 +279,10 @@ public class JEICustomPlugin implements IModPlugin {
 
         registration.addRecipes(IndustrialRecipeTypes.STONE_WORK, RecipeViewerHelper.getStoneWork());
 
-        registration.addRecipes(
-                machineProduceCategory.getRecipeType(),
-                Arrays.asList(
-                        new MachineProduceWrapper(ModuleAgricultureHusbandry.MOB_CRUSHER.getBlock(), new FluidStack(ModuleCore.ESSENCE.getSourceFluid().get(), 1000)),
-                        new MachineProduceWrapper(ModuleAgricultureHusbandry.SLAUGHTER_FACTORY.getBlock(), new FluidStack(ModuleCore.MEAT.getSourceFluid().get(), 1000)),
-                        new MachineProduceWrapper(ModuleAgricultureHusbandry.SLAUGHTER_FACTORY.getBlock(), new FluidStack(ModuleCore.PINK_SLIME.getSourceFluid().get(), 1000)),
-                        new MachineProduceWrapper(ModuleAgricultureHusbandry.ANIMAL_RANCHER.getBlock(), new FluidStack(NeoForgeMod.MILK.get(), 1000)),
-                        new MachineProduceWrapper(ModuleAgricultureHusbandry.SEWER.getBlock(), new FluidStack(ModuleCore.SEWAGE.getSourceFluid().get(), 1000)),
-                        new MachineProduceWrapper(ModuleAgricultureHusbandry.PLANT_GATHERER.getBlock(), new FluidStack(ModuleCore.SLUDGE.getSourceFluid().get(), 1000)),
-                        new MachineProduceWrapper(ModuleResourceProduction.WATER_CONDENSATOR.getBlock(), new FluidStack(Fluids.WATER, 1000))
-                )
-        );
+        registration.addRecipes(machineProduceCategory.getRecipeType(), RecipeViewerHelper.machineProduceRecipes());
+        registration.addRecipes(IndustrialRecipeTypes.CRUSHER, RecipeUtil.getRecipes(Minecraft.getInstance().level, (RecipeType<CrusherRecipe>) ModuleCore.CRUSHER_TYPE.get()).stream().filter(recipe -> !recipe.output.isEmpty()).collect(Collectors.toList()));
+        registration.addRecipes(PitifulGeneratorCategory.RECIPE_TYPE, RecipeViewerHelper.pitifulGeneratorFuels());
+        registration.addRecipes(BiofuelGeneratorCategory.RECIPE_TYPE, Collections.singletonList(new BiofuelGeneratorCategory.Recipe()));
 
         registration.addRecipes(IndustrialRecipeTypes.STONE_WORK_GENERATOR, RecipeUtil.getRecipes(Minecraft.getInstance().level, (RecipeType<StoneWorkGenerateRecipe>) ModuleCore.STONEWORK_GENERATE_TYPE.get()));
 
@@ -307,7 +313,9 @@ public class JEICustomPlugin implements IModPlugin {
         }
         registration.addRecipes(DyeMixerCategory.RECIPE_TYPE, mixerRecipes);
 
-        registration.addRecipes(SporesRecreatorCategory.RECIPE_TYPE, List.of(new SporesRecreatorCategory.Recipe(Ingredient.of(Tags.Items.MUSHROOMS)), new SporesRecreatorCategory.Recipe(Ingredient.of(Items.CRIMSON_FUNGUS, Items.WARPED_FUNGUS))));
+        registration.addRecipes(SporesRecreatorCategory.RECIPE_TYPE, List.of(
+                new SporesRecreatorCategory.Recipe(Ingredient.of(Tags.Items.MUSHROOMS), new FluidStack(Fluids.WATER, 100)),
+                new SporesRecreatorCategory.Recipe(Ingredient.of(Items.CRIMSON_FUNGUS, Items.WARPED_FUNGUS), new FluidStack(Fluids.LAVA, 100))));
     }
 
 
@@ -340,6 +348,15 @@ public class JEICustomPlugin implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(ModuleAgricultureHusbandry.SEWAGE_COMPOSTER.getBlock()), SewageComposterCategory.RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModuleResourceProduction.DYE_MIXER.getBlock()), DyeMixerCategory.RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModuleResourceProduction.SPORES_RECREATOR.getBlock()), SporesRecreatorCategory.RECIPE_TYPE);
+        registration.addRecipeCatalyst(new ItemStack(ModuleResourceProduction.MATERIAL_STONEWORK_FACTORY.getBlock()), IndustrialRecipeTypes.CRUSHER);
+        registration.addRecipeCatalyst(new ItemStack(ModuleGenerator.PITIFUL_GENERATOR.getBlock()), PitifulGeneratorCategory.RECIPE_TYPE);
+        registration.addRecipeCatalyst(new ItemStack(ModuleGenerator.BIOFUEL_GENERATOR.getBlock()), BiofuelGeneratorCategory.RECIPE_TYPE);
+        java.util.Set<net.minecraft.world.level.block.Block> produceCatalysts = new java.util.HashSet<>();
+        for (MachineProduceWrapper wrapper : RecipeViewerHelper.machineProduceRecipes()) {
+            if (produceCatalysts.add(wrapper.getBlock())) {
+                registration.addRecipeCatalyst(new ItemStack(wrapper.getBlock()), IndustrialRecipeTypes.MACHINE_PRODUCE);
+            }
+        }
     }
 
     @Override

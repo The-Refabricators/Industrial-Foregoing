@@ -67,6 +67,10 @@ public abstract class GeneratorTile<T extends GeneratorTile<T>> extends PoweredT
      */
     public abstract ProgressBarComponent<T> getProgressBar();
 
+    public ProgressBarComponent<T> getProgressBarComponent() {
+        return progressBar;
+    }
+
     /**
      * Gets how big the energy buffer on the generator is
      *

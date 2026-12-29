@@ -1,6 +1,7 @@
 package com.buuz135.industrial.plugin.emi.recipe;
 
 import com.buuz135.industrial.plugin.emi.IFEmiPlugin;
+import com.buuz135.industrial.utils.Reference;
 import com.buuz135.industrial.plugin.emi.widget.SmallTankEmiWidget;
 import com.buuz135.industrial.recipe.LaserDrillFluidRecipe;
 import com.buuz135.industrial.recipe.data.EntityIngredient;
@@ -32,7 +33,7 @@ public class LaserDrillFluidEmiRecipe extends CustomEmiRecipe {
     public LaserDrillFluidEmiRecipe(RecipeHolder<LaserDrillFluidRecipe> recipe) {
         super(recipe.id(), IFEmiPlugin.LASER_DRILL_FLUID_EMI_CATEGORY,
                 List.of(),
-                Arrays.stream(recipe.value().output.getFluids()).map(EmiFluids::of).toList());
+                appendOutputBuckets(Arrays.stream(recipe.value().output.getFluids()).map(EmiFluids::of).toList(), recipe.value().output.getFluids()));
         this.recipe = recipe;
     }
 
@@ -64,8 +65,8 @@ public class LaserDrillFluidEmiRecipe extends CustomEmiRecipe {
             var toasts = ResourceLocation.fromNamespaceAndPath("minecraft", "toast/tree");
             draw.blitSprite(toasts, recipeWidth / 10 * 2, 30 + (Minecraft.getInstance().font.lineHeight + 2) * 3, 20, 20);
             draw.blitSprite(toasts, recipeWidth / 10 * 7, 30 + (Minecraft.getInstance().font.lineHeight + 2) * 3, 20, 20);
-            var icons = ResourceLocation.fromNamespaceAndPath("neoforge", "textures/gui/icons.png");
-            draw.blit(icons, recipeWidth / 10 * 7 + 1, 30 + (Minecraft.getInstance().font.lineHeight + 2) * 3 + 3, 0, 16, 16, 16);
+            var icons = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/icons.png");
+            draw.blit(icons, recipeWidth / 10 * 7 + 1, 30 + (Minecraft.getInstance().font.lineHeight + 2) * 3 + 3, 0, 0, 16, 16);
 
             String minY = Component.translatable("text.industrialforegoing.miny").getString() + " " + recipe.value().rarity.get(recipe.value().pointer).depth_min();
             String maxY = Component.translatable("text.industrialforegoing.maxy").getString() + " " + recipe.value().rarity.get(recipe.value().pointer).depth_max();

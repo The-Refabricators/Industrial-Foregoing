@@ -33,11 +33,11 @@ public class DissChamberEmiRecipe extends CustomEmiRecipe {
 
     public DissChamberEmiRecipe(RecipeHolder<DissolutionChamberRecipe> recipe) {
         super(recipe.id(), IFEmiPlugin.DISSOLUTION_CHAMBER_EMI_CATEGORY,
-                combineIng(
+                appendInputBuckets(combineIng(
                         fromInputDiss(recipe.value().input),
                         fromInput(recipe.value().inputFluid)
-                ),
-                fromOutputDiss(recipe.value().output.orElse(ItemStack.EMPTY), recipe.value().outputFluid.orElse(FluidStack.EMPTY)));
+                ), recipe.value().inputFluid.getFluids()),
+                appendOutputBuckets(fromOutputDiss(recipe.value().output.orElse(ItemStack.EMPTY), recipe.value().outputFluid.orElse(FluidStack.EMPTY)), recipe.value().outputFluid.orElse(FluidStack.EMPTY)));
         this.recipe = recipe;
     }
 
@@ -61,11 +61,11 @@ public class DissChamberEmiRecipe extends CustomEmiRecipe {
 
     @Override
     public void addWidgets(WidgetHolder widgets) {
-        for (int i = 0; i < this.getInputs().size() - 1; i++) {
+        for (int i = 0; i < this.recipe.value().input.size(); i++) {
             widgets.addSlot(this.getInputs().get(i), 23 + DissolutionChamberTile.getSlotPos(i).getLeft(), 10 + DissolutionChamberTile.getSlotPos(i).getRight());
         }
         widgets.addSlot(EmiIngredient.of(List.of(this.getOutputs().get(0))), 118, 15).recipeContext(this);
-        widgets.add(new SmallTankEmiWidget(this.getInputs().get(this.getInputs().size() - 1), 1000, 33 + 12, 32));
+        widgets.add(new SmallTankEmiWidget(this.getInputs().get(this.recipe.value().input.size()), 1000, 33 + 12, 32));
 
         widgets.add(new NormalTankEmiWidget(this.getOutputs().get(1), 1000, 139, 2)).recipeContext(this);
         int consumed = this.recipe.value().processingTime * DissolutionChamberConfig.powerPerTick;

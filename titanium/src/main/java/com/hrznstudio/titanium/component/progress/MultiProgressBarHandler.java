@@ -31,6 +31,10 @@ public class MultiProgressBarHandler<T extends IComponentHarness> implements ISc
         Arrays.stream(components).filter(this::accepts).forEach(o -> this.progressBarComponents.add((ProgressBarComponent<T>) o));
     }
 
+    public List<ProgressBarComponent<T>> getProgressBars() {
+        return List.copyOf(progressBarComponents);
+    }
+
     public void update() {
         for (ProgressBarComponent<T> posWorkBar : progressBarComponents) {
             if (posWorkBar.getCanIncrease().test(posWorkBar.getComponentHarness())) {

@@ -22,6 +22,7 @@
 
 package com.buuz135.industrial.plugin.jei.generator;
 
+import com.buuz135.industrial.plugin.jei.JEIHelper;
 import mezz.jei.api.fabric.constants.FabricTypes;
 import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.block.generator.mycelial.IMycelialGeneratorType;
@@ -101,6 +102,7 @@ public class MycelialGeneratorCategory implements IRecipeCategory<MycelialGenera
                         .setFluidRenderer(JeiFluids.droplets(1000), false, 12, 13)
                         .setOverlay(smallTank, 0, 0)
                         .addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.getFluidItems().get(i)));
+                JEIHelper.addFluidBuckets(builder, RecipeIngredientRole.INPUT, recipe.getFluidItems().get(i));
             }
         }
     }

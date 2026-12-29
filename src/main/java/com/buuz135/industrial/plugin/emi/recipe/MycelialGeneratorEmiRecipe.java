@@ -30,8 +30,8 @@ public class MycelialGeneratorEmiRecipe extends CustomEmiRecipe {
     private final MycelialGeneratorRecipe recipe;
     private final IMycelialGeneratorType type;
 
-    public MycelialGeneratorEmiRecipe(IMycelialGeneratorType type, MycelialGeneratorRecipe recipe, EmiRecipeCategory category) {
-        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi_" + type.getName().toLowerCase(Locale.ROOT) + "_" + UUID.randomUUID().toString()), category,
+    public MycelialGeneratorEmiRecipe(IMycelialGeneratorType type, MycelialGeneratorRecipe recipe, EmiRecipeCategory category, int index) {
+        super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi_" + type.getName().toLowerCase(Locale.ROOT) + "_" + index), category,
                 transformRecipe(recipe),
                 fromOutput(EmiStack.EMPTY));
         this.type = type;
@@ -53,14 +53,16 @@ public class MycelialGeneratorEmiRecipe extends CustomEmiRecipe {
             list.set(i, EmiIngredient.of(items.get(i).stream().map(EmiIngredient::of).toList()));
         }
 
+        List<dev.xhyrom.graft.fluid.FluidStack> buckets = new ArrayList<>();
         for (int i = 0; i < fluids.size(); i++) {
             var fluidStacks = fluids.get(i);
             if (!fluidStacks.isEmpty()) {
                 list.set(i, EmiFluids.of(fluidStacks.get(0)));
+                buckets.addAll(fluidStacks);
             }
         }
 
-        return list;
+        return appendInputBuckets(list, buckets);
     }
 
     @Override

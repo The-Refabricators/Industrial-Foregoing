@@ -22,6 +22,7 @@
 
 package com.buuz135.industrial.plugin.jei.category;
 
+import com.buuz135.industrial.plugin.jei.JEIHelper;
 import mezz.jei.api.fabric.constants.FabricTypes;
 import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.config.machine.resourceproduction.SludgeRefinerConfig;
@@ -88,7 +89,9 @@ public class SludgeRefinerCategory implements IRecipeCategory<SludgeRefinerCateg
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, Recipe recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 24 + 3, 3 + 3).setFluidRenderer(JeiFluids.droplets(SludgeRefinerConfig.maxSludgeTankSize), false, 12, 50).setOverlay(bigTank, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(new FluidStack(ModuleCore.SLUDGE.getSourceFluid(), 500)));
+        var sludgeFluid = new FluidStack(ModuleCore.SLUDGE.getSourceFluid(), 500);
+        builder.addSlot(RecipeIngredientRole.INPUT, 24 + 3, 3 + 3).setFluidRenderer(JeiFluids.droplets(SludgeRefinerConfig.maxSludgeTankSize), false, 12, 50).setOverlay(bigTank, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(sludgeFluid));
+        JEIHelper.addFluidBucket(builder, RecipeIngredientRole.INPUT, sludgeFluid);
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, 80, 5).addIngredients(Ingredient.of(IndustrialTags.Items.SLUDGE_OUTPUT));
     }

@@ -25,8 +25,8 @@ public class OreWasherEmiRecipe extends CustomEmiRecipe {
 
     public OreWasherEmiRecipe(OreFluidEntryRaw recipe) {
         super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/washing_" + ResourceLocation.parse(OreTitaniumFluidType.getFluidTag(recipe.getOutput())).getPath()), IFEmiPlugin.ORE_WASHER_EMI_CATEGORY,
-                combineIng(fromInput(recipe.getInput()), fromInput(EmiIngredient.of(recipe.getOre()))),
-                fromOutput(EmiFluids.of(recipe.getOutput())));
+                appendInputBuckets(combineIng(fromInput(recipe.getInput()), fromInput(EmiIngredient.of(recipe.getOre()))), recipe.getInput()),
+                appendOutputBuckets(fromOutput(EmiFluids.of(recipe.getOutput())), recipe.getOutput()));
         this.recipe = recipe;
     }
 

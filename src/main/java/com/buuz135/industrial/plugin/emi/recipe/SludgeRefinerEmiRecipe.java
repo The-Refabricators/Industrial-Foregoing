@@ -28,7 +28,8 @@ public class SludgeRefinerEmiRecipe extends CustomEmiRecipe {
 
     public SludgeRefinerEmiRecipe(EmiStack output) {
         super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi/sludge_refiner/" + output.getItemStack().getItem().builtInRegistryHolder().key().location().toString().replace(':', '/')), IFEmiPlugin.SLUDGE_REFINER_EMI_CATEGORY,
-                List.of(SLUDGE), List.of(output));
+                appendInputBuckets(List.of(SLUDGE), new dev.xhyrom.graft.fluid.FluidStack(ModuleCore.SLUDGE.getSourceFluid(), 500)),
+                List.of(output));
     }
 
     public static List<EmiStack> getPossibleOutputs() {

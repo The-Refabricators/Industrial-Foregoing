@@ -22,6 +22,7 @@
 
 package com.buuz135.industrial.plugin.jei.machineproduce;
 
+import com.buuz135.industrial.plugin.jei.JEIHelper;
 import mezz.jei.api.fabric.constants.FabricTypes;
 import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.module.ModuleCore;
@@ -99,6 +100,7 @@ public class MachineProduceCategory implements IRecipeCategory<MachineProduceWra
                     .setFluidRenderer(JeiFluids.droplets(1000), false, 12, 13)
                     .setOverlay(smallTank, 0, 0)
                     .addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.getOutputFluid()));
+            JEIHelper.addFluidBucket(builder, RecipeIngredientRole.OUTPUT, recipe.getOutputFluid());
         } else {
             List<ItemStack> output = Arrays.asList(outputItem.getItems().clone());
             builder.addSlot(RecipeIngredientRole.OUTPUT, 57, 5)

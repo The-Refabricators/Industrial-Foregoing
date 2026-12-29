@@ -22,6 +22,7 @@
 
 package com.buuz135.industrial.plugin.jei.category;
 
+import com.buuz135.industrial.plugin.jei.JEIHelper;
 import mezz.jei.api.fabric.constants.FabricTypes;
 import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes;
@@ -80,6 +81,7 @@ public class BioReactorRecipeCategory implements IRecipeCategory<BioReactorRecip
     public void setRecipe(IRecipeLayoutBuilder builder, ReactorRecipeWrapper recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 1, 17).addIngredients(Ingredient.of(recipe.stack));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 57, 1).setFluidRenderer(JeiFluids.droplets(1000), false, 12, 48).setOverlay(tankOverlay, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.getFluid()));
+        JEIHelper.addFluidBucket(builder, RecipeIngredientRole.OUTPUT, recipe.getFluid());
     }
 
     public static class ReactorRecipeWrapper {

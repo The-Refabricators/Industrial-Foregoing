@@ -22,12 +22,15 @@ import java.awt.*;
 import java.util.List;
 
 public class LatexProcessingUnitEmiRecipe extends CustomEmiRecipe {
-    public static final EmiStack LATEX = EmiFluids.of(ModuleCore.LATEX.getFlowingFluid().get(), 750);
+    public static final EmiStack LATEX = EmiFluids.of(ModuleCore.LATEX.getSourceFluid().get(), 750);
     public static final EmiStack WATER = EmiFluids.of(Fluids.WATER.getSource(), 500);
 
     public LatexProcessingUnitEmiRecipe() {
         super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi/latex_processing_unit"), IFEmiPlugin.LATEX_PROCESSING_UNIT_EMI_CATEGORY,
-                List.of(LATEX, WATER), List.of(EmiStack.of(ModuleCore.DRY_RUBBER.get())));
+                appendInputBuckets(List.of(LATEX, WATER),
+                        new dev.xhyrom.graft.fluid.FluidStack(ModuleCore.LATEX.getSourceFluid(), 750),
+                        new dev.xhyrom.graft.fluid.FluidStack(Fluids.WATER, 500)),
+                List.of(EmiStack.of(ModuleCore.DRY_RUBBER.get())));
     }
 
     @Override

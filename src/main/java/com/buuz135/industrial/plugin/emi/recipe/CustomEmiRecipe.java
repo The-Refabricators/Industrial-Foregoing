@@ -69,6 +69,41 @@ public abstract class CustomEmiRecipe implements EmiRecipe {
         return List.of(output);
     }
 
+    public static List<EmiIngredient> appendInputBuckets(List<EmiIngredient> inputs, FluidStack... stacks) {
+        List<EmiIngredient> result = new ArrayList<>(inputs);
+        for (FluidStack stack : stacks) addBucket(result, stack);
+        return result;
+    }
+
+    public static List<EmiIngredient> appendInputBuckets(List<EmiIngredient> inputs, Collection<FluidStack> stacks) {
+        List<EmiIngredient> result = new ArrayList<>(inputs);
+        for (FluidStack stack : stacks) addBucket(result, stack);
+        return result;
+    }
+
+    public static List<EmiStack> appendOutputBuckets(List<EmiStack> outputs, FluidStack... stacks) {
+        List<EmiStack> result = new ArrayList<>(outputs);
+        for (FluidStack stack : stacks) {
+            ItemStack bucket = com.buuz135.industrial.plugin.RecipeViewerHelper.bucketFor(stack);
+            if (!bucket.isEmpty()) result.add(EmiStack.of(bucket));
+        }
+        return result;
+    }
+
+    public static List<EmiStack> appendOutputBuckets(List<EmiStack> outputs, Collection<FluidStack> stacks) {
+        List<EmiStack> result = new ArrayList<>(outputs);
+        for (FluidStack stack : stacks) {
+            ItemStack bucket = com.buuz135.industrial.plugin.RecipeViewerHelper.bucketFor(stack);
+            if (!bucket.isEmpty()) result.add(EmiStack.of(bucket));
+        }
+        return result;
+    }
+
+    private static void addBucket(List<EmiIngredient> result, FluidStack stack) {
+        ItemStack bucket = com.buuz135.industrial.plugin.RecipeViewerHelper.bucketFor(stack);
+        if (!bucket.isEmpty()) result.add(EmiStack.of(bucket));
+    }
+
     @Override
     public EmiRecipeCategory getCategory() {
         return category;

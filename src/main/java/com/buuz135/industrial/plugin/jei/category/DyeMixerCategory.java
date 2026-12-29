@@ -96,6 +96,18 @@ public class DyeMixerCategory implements IRecipeCategory<DyeMixerCategory.Recipe
     public void setRecipe(IRecipeLayoutBuilder builder, Recipe recipe, IFocusGroup focuses) {
         ItemStack dye = new ItemStack(recipe.dyeItem());
         builder.addSlot(RecipeIngredientRole.OUTPUT, 92, 5).addIngredient(VanillaTypes.ITEM_STACK, dye);
+        int x = 20;
+        if (recipe.red > 0) {
+            builder.addSlot(RecipeIngredientRole.INPUT, x, 38).setStandardSlotBackground().addIngredients(net.minecraft.world.item.crafting.Ingredient.of(dev.xhyrom.graft.tag.Tags.Items.DYES_RED));
+            x += 18;
+        }
+        if (recipe.green > 0) {
+            builder.addSlot(RecipeIngredientRole.INPUT, x, 38).setStandardSlotBackground().addIngredients(net.minecraft.world.item.crafting.Ingredient.of(dev.xhyrom.graft.tag.Tags.Items.DYES_GREEN));
+            x += 18;
+        }
+        if (recipe.blue > 0) {
+            builder.addSlot(RecipeIngredientRole.INPUT, x, 38).setStandardSlotBackground().addIngredients(net.minecraft.world.item.crafting.Ingredient.of(dev.xhyrom.graft.tag.Tags.Items.DYES_BLUE));
+        }
     }
 
     @Override

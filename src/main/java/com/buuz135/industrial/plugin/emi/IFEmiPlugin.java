@@ -14,7 +14,9 @@ import com.buuz135.industrial.module.ModuleMisc;
 import com.buuz135.industrial.module.ModuleResourceProduction;
 import com.buuz135.industrial.module.ModuleTool;
 import com.buuz135.industrial.plugin.RecipeViewerHelper;
+import com.buuz135.industrial.plugin.emi.category.BiofuelGeneratorEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.BioreactorEmiCategory;
+import com.buuz135.industrial.plugin.emi.category.CrusherEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.DissolutionChamberEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.DyeMixerEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.FermentationStationEmiCategory;
@@ -26,12 +28,15 @@ import com.buuz135.industrial.plugin.emi.category.LatexProcessingUnitEmiCategory
 import com.buuz135.industrial.plugin.emi.category.MachineProduceEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.MycelialGeneratorEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.OreWasherEmiCategory;
+import com.buuz135.industrial.plugin.emi.category.PitifulGeneratorEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.SewageComposterEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.SludgeRefinerEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.SporesRecreatorEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.StoneWorkEmiCategory;
 import com.buuz135.industrial.plugin.emi.category.StoneWorkGeneratorEmiCategory;
+import com.buuz135.industrial.plugin.emi.recipe.BiofuelGeneratorEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.BioreactorEmiRecipe;
+import com.buuz135.industrial.plugin.emi.recipe.CrusherEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.DissChamberEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.DyeMixerEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.FermentationStationEmiRecipe;
@@ -43,6 +48,7 @@ import com.buuz135.industrial.plugin.emi.recipe.LatexProcessingUnitEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.MachineProduceEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.MycelialGeneratorEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.OreWasherEmiRecipe;
+import com.buuz135.industrial.plugin.emi.recipe.PitifulGeneratorEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.SewageComposterEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.SludgeRefinerEmiRecipe;
 import com.buuz135.industrial.plugin.emi.recipe.SporesRecreatorEmiRecipe;
@@ -51,6 +57,7 @@ import com.buuz135.industrial.plugin.emi.recipe.StoneWorkGeneratorEmiRecipe;
 import com.buuz135.industrial.plugin.jei.category.BioReactorRecipeCategory;
 import com.buuz135.industrial.plugin.jei.generator.MycelialGeneratorRecipe;
 import com.buuz135.industrial.plugin.jei.machineproduce.MachineProduceWrapper;
+import com.buuz135.industrial.recipe.CrusherRecipe;
 import com.buuz135.industrial.recipe.DissolutionChamberRecipe;
 import com.buuz135.industrial.recipe.FluidExtractorRecipe;
 import com.buuz135.industrial.recipe.LaserDrillFluidRecipe;
@@ -121,6 +128,9 @@ public class IFEmiPlugin implements EmiPlugin {
     public static final SludgeRefinerEmiCategory SLUDGE_REFINER_EMI_CATEGORY = new SludgeRefinerEmiCategory();
     public static final SporesRecreatorEmiCategory SPORES_RECREATOR_EMI_CATEGORY = new SporesRecreatorEmiCategory();
     public static final MachineProduceEmiCategory MACHINE_PRODUCE_EMI_CATEGORY = new MachineProduceEmiCategory();
+    public static final CrusherEmiCategory CRUSHER_EMI_CATEGORY = new CrusherEmiCategory();
+    public static final PitifulGeneratorEmiCategory PITIFUL_GENERATOR_EMI_CATEGORY = new PitifulGeneratorEmiCategory();
+    public static final BiofuelGeneratorEmiCategory BIOFUEL_GENERATOR_EMI_CATEGORY = new BiofuelGeneratorEmiCategory();
 
     @Override
     public void initialize(EmiInitRegistry registry) {
@@ -203,6 +213,15 @@ public class IFEmiPlugin implements EmiPlugin {
             registry.addRecipe(new StoneWorkGeneratorEmiRecipe((RecipeHolder<StoneWorkGenerateRecipe>) recipe));
         }
 
+        //CRUSHER
+        registry.addCategory(CRUSHER_EMI_CATEGORY);
+        registry.addWorkstation(CRUSHER_EMI_CATEGORY, EmiStack.of(ModuleResourceProduction.MATERIAL_STONEWORK_FACTORY.getBlock()));
+        for (RecipeHolder<?> recipe : manager.getAllRecipesFor((RecipeType<CrusherRecipe>) ModuleCore.CRUSHER_TYPE.get())) {
+            if (!((CrusherRecipe) recipe.value()).output.isEmpty()) {
+                registry.addRecipe(new CrusherEmiRecipe((RecipeHolder<CrusherRecipe>) recipe));
+            }
+        }
+
         registry.addWorkstation(VanillaEmiRecipeCategories.SMELTING, EmiIngredient.of(Ingredient.of(ModuleResourceProduction.RESOURCEFUL_FURNACE.getBlock())));
         registry.addWorkstation(VanillaEmiRecipeCategories.BREWING, EmiIngredient.of(Ingredient.of(ModuleResourceProduction.POTION_BREWER.getBlock())));
         registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING, EmiIngredient.of(Ingredient.of(ModuleMisc.ENCHANTMENT_APPLICATOR.getBlock())));
@@ -225,9 +244,9 @@ public class IFEmiPlugin implements EmiPlugin {
                 registry.addWorkstation(category, EmiStack.of(display));
             }
             var recipes = type.getRecipes(IFAttachments.registryAccess()).stream().sorted(Comparator.comparingInt(value -> ((MycelialGeneratorRecipe) value).getTicks() * ((MycelialGeneratorRecipe) value).getPowerTick()).reversed()).collect(Collectors.toList());
-            recipes.forEach(recipe -> {
-                registry.addRecipe(new MycelialGeneratorEmiRecipe(type, recipe, category));
-            });
+            for (int i = 0; i < recipes.size(); i++) {
+                registry.addRecipe(new MycelialGeneratorEmiRecipe(type, recipes.get(i), category, i));
+            }
 
         }
 
@@ -261,9 +280,23 @@ public class IFEmiPlugin implements EmiPlugin {
         registry.addRecipe(new SporesRecreatorEmiRecipe(EmiStack.of(Items.WARPED_FUNGUS)));
 
         registry.addCategory(MACHINE_PRODUCE_EMI_CATEGORY);
-        for (MachineProduceWrapper wrapper : machineProduceRecipes()) {
+        java.util.Set<net.minecraft.world.level.block.Block> machineProduceWorkstations = new java.util.LinkedHashSet<>();
+        for (MachineProduceWrapper wrapper : RecipeViewerHelper.machineProduceRecipes()) {
+            if (machineProduceWorkstations.add(wrapper.getBlock())) {
+                registry.addWorkstation(MACHINE_PRODUCE_EMI_CATEGORY, EmiStack.of(wrapper.getBlock()));
+            }
             registry.addRecipe(new MachineProduceEmiRecipe(wrapper));
         }
+
+        registry.addCategory(PITIFUL_GENERATOR_EMI_CATEGORY);
+        registry.addWorkstation(PITIFUL_GENERATOR_EMI_CATEGORY, EmiStack.of(ModuleGenerator.PITIFUL_GENERATOR.getBlock()));
+        for (var fuel : RecipeViewerHelper.pitifulGeneratorFuels()) {
+            registry.addRecipe(new PitifulGeneratorEmiRecipe(fuel));
+        }
+
+        registry.addCategory(BIOFUEL_GENERATOR_EMI_CATEGORY);
+        registry.addWorkstation(BIOFUEL_GENERATOR_EMI_CATEGORY, EmiStack.of(ModuleGenerator.BIOFUEL_GENERATOR.getBlock()));
+        registry.addRecipe(new BiofuelGeneratorEmiRecipe());
 
         registerDragDropHandlers(registry);
         registerSubtypeComparisons(registry);
@@ -287,18 +320,6 @@ public class IFEmiPlugin implements EmiPlugin {
 
     private static boolean contains(List<EmiIngredient> ingredients, EmiStack stack) {
         return ingredients.stream().anyMatch(ingredient -> ingredient.getEmiStacks().stream().anyMatch(stack::isEqual));
-    }
-
-    private static List<MachineProduceWrapper> machineProduceRecipes() {
-        return List.of(
-                new MachineProduceWrapper(ModuleAgricultureHusbandry.MOB_CRUSHER.getBlock(), new FluidStack(ModuleCore.ESSENCE.getSourceFluid().get(), 1000)),
-                new MachineProduceWrapper(ModuleAgricultureHusbandry.SLAUGHTER_FACTORY.getBlock(), new FluidStack(ModuleCore.MEAT.getSourceFluid().get(), 1000)),
-                new MachineProduceWrapper(ModuleAgricultureHusbandry.SLAUGHTER_FACTORY.getBlock(), new FluidStack(ModuleCore.PINK_SLIME.getSourceFluid().get(), 1000)),
-                new MachineProduceWrapper(ModuleAgricultureHusbandry.ANIMAL_RANCHER.getBlock(), new FluidStack(NeoForgeMod.MILK.get(), 1000)),
-                new MachineProduceWrapper(ModuleAgricultureHusbandry.SEWER.getBlock(), new FluidStack(ModuleCore.SEWAGE.getSourceFluid().get(), 1000)),
-                new MachineProduceWrapper(ModuleAgricultureHusbandry.PLANT_GATHERER.getBlock(), new FluidStack(ModuleCore.SLUDGE.getSourceFluid().get(), 1000)),
-                new MachineProduceWrapper(ModuleResourceProduction.WATER_CONDENSATOR.getBlock(), new FluidStack(Fluids.WATER, 1000))
-        );
     }
 
     private static void registerDragDropHandlers(EmiRegistry registry) {

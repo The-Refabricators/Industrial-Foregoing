@@ -188,6 +188,7 @@ public final class SmokeOptionalChecks {
     public static void run() {
         if (FabricLoader.getInstance().isModLoaded("emi")) EmiCheck.run();
         if (FabricLoader.getInstance().isModLoaded("jei")) JeiCheck.run();
+        if (FabricLoader.getInstance().isModLoaded("jade")) JadeCheck.run();
         if (FabricLoader.getInstance().isModLoaded("patchouli")) PatchouliCheck.run();
         if (FabricLoader.getInstance().isModLoaded("trinkets")) TrinketsCheck.run();
         if (FabricLoader.getInstance().isModLoaded("ftbchunks")) FTBChunksCheck.run();
@@ -230,6 +231,34 @@ public final class SmokeOptionalChecks {
                 }
                 IndustrialForegoing.LOGGER.info("Smoke optional check: EMI industrialforegoing recipes={} fluidUnitsOk={} tankUnitsOk={} fluidStacks={} categories={} machineOutputs={}",
                         recipes, fluidUnitsOk, tankUnitsOk, fluidStacks, categories, machineOutputs);
+                var emiManager = dev.emi.emi.api.EmiApi.getRecipeManager();
+                var latexBucket = dev.emi.emi.api.stack.EmiStack.of(com.buuz135.industrial.module.ModuleCore.LATEX.getBucketFluid().get());
+                boolean bucketOut = !emiManager.getRecipesByOutput(latexBucket).isEmpty();
+                boolean bucketIn = !emiManager.getRecipesByInput(latexBucket).isEmpty();
+                java.util.List<String> noOutput = new java.util.ArrayList<>();
+                for (net.minecraft.world.item.Item item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+                    var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+                    if (!"industrialforegoing".equals(id.getNamespace())) continue;
+                    if (emiManager.getRecipesByOutput(dev.emi.emi.api.stack.EmiStack.of(item)).isEmpty()) noOutput.add(id.getPath());
+                }
+                boolean itemsCovered = noOutput.stream().allMatch("transporter"::equals);
+                boolean crusher = emiManager.getCategories().stream().anyMatch(category -> category == com.buuz135.industrial.plugin.emi.IFEmiPlugin.CRUSHER_EMI_CATEGORY)
+                        && emiManager.getRecipes(com.buuz135.industrial.plugin.emi.IFEmiPlugin.CRUSHER_EMI_CATEGORY).size() > 0;
+                boolean pitiful = emiManager.getRecipes(com.buuz135.industrial.plugin.emi.IFEmiPlugin.PITIFUL_GENERATOR_EMI_CATEGORY).size() > 0;
+                boolean biofuel = emiManager.getRecipes(com.buuz135.industrial.plugin.emi.IFEmiPlugin.BIOFUEL_GENERATOR_EMI_CATEGORY).size() == 1;
+                boolean fluidBuckets = emiLookup(emiManager, new ItemStack(com.buuz135.industrial.module.ModuleCore.RAW_ORE_MEAT.getBucketFluid()), true)
+                        && emiLookup(emiManager, new ItemStack(com.buuz135.industrial.module.ModuleCore.RAW_ORE_MEAT.getBucketFluid()), false)
+                        && emiLookup(emiManager, new ItemStack(com.buuz135.industrial.module.ModuleCore.FERMENTED_ORE_MEAT.getBucketFluid()), true)
+                        && emiLookup(emiManager, new ItemStack(com.buuz135.industrial.module.ModuleCore.FERMENTED_ORE_MEAT.getBucketFluid()), false)
+                        && emiLookup(emiManager, new ItemStack(com.buuz135.industrial.module.ModuleCore.SEWAGE.getBucketFluid().get()), true)
+                        && emiLookup(emiManager, new ItemStack(com.buuz135.industrial.module.ModuleCore.SEWAGE.getBucketFluid().get()), false)
+                        && emiLookup(emiManager, new ItemStack(com.buuz135.industrial.module.ModuleCore.SLUDGE.getBucketFluid().get()), true)
+                        && emiLookup(emiManager, new ItemStack(com.buuz135.industrial.module.ModuleCore.SLUDGE.getBucketFluid().get()), false)
+                        && emiLookup(emiManager, new ItemStack(com.buuz135.industrial.module.ModuleCore.BIOFUEL.getBucketFluid().get()), true)
+                        && emiLookup(emiManager, new ItemStack(com.buuz135.industrial.module.ModuleCore.BIOFUEL.getBucketFluid().get()), false)
+                        && emiLookup(emiManager, new ItemStack(com.buuz135.industrial.module.ModuleCore.ESSENCE.getBucketFluid().get()), true);
+                IndustrialForegoing.LOGGER.info("Smoke optional check: EMI itemsCovered={} bucketOutput={} bucketInput={} fluidBuckets={} crusher={} pitiful={} biofuel={} uncovered={}",
+                        itemsCovered, bucketOut, bucketIn, fluidBuckets, crusher, pitiful, biofuel, noOutput);
                 var uses = dev.emi.emi.api.EmiApi.getRecipeManager().getRecipesByInput(dev.emi.emi.api.stack.EmiStack.of(SmokeRecipeChecks.lens(DyeColor.ORANGE)));
                 IndustrialForegoing.LOGGER.info("Smoke EMI lens uses: copper={} lava={}",
                         uses.stream().anyMatch(recipe -> recipe.getOutputs().stream().anyMatch(stack -> stack.getKey() == Items.RAW_COPPER)),
@@ -237,6 +266,11 @@ public final class SmokeOptionalChecks {
             } catch (Throwable t) {
                 IndustrialForegoing.LOGGER.info("Smoke optional check: EMI check failed: {}", t.toString());
             }
+        }
+
+        private static boolean emiLookup(dev.emi.emi.api.recipe.EmiRecipeManager manager, ItemStack stack, boolean output) {
+            var emiStack = dev.emi.emi.api.stack.EmiStack.of(stack);
+            return !(output ? manager.getRecipesByOutput(emiStack) : manager.getRecipesByInput(emiStack)).isEmpty();
         }
 
         private static long tankCapacity(dev.emi.emi.api.widget.SlotWidget wrapper) throws ReflectiveOperationException {
@@ -254,6 +288,14 @@ public final class SmokeOptionalChecks {
             try {
                 var runtime = com.buuz135.industrial.plugin.jei.JEICustomPlugin.getRuntime();
                 long count = -1;
+                long categories = 0;
+                boolean bucketOut = false;
+                boolean bucketIn = false;
+                boolean crusher = false;
+                boolean pitiful = false;
+                boolean biofuel = false;
+                boolean dryRubber = false;
+                boolean fluidBuckets = false;
                 if (runtime != null) {
                     var focus = runtime.getJeiHelpers().getFocusFactory().createFocus(mezz.jei.api.recipe.RecipeIngredientRole.INPUT,
                             mezz.jei.api.constants.VanillaTypes.ITEM_STACK, SmokeRecipeChecks.lens(DyeColor.ORANGE));
@@ -264,15 +306,89 @@ public final class SmokeOptionalChecks {
                             manager.createRecipeLookup(com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.LASER_FLUID)
                                     .limitFocus(List.of(focus)).get().anyMatch(recipe -> java.util.Arrays.stream(recipe.output.getFluids())
                                             .anyMatch(stack -> stack.getFluid() == net.minecraft.world.level.material.Fluids.LAVA)));
-                    count = runtime.getRecipeManager()
-                            .createRecipeLookup(com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.DISSOLUTION)
-                            .includeHidden()
-                            .get()
-                            .count();
+                    count = 0;
+                    for (var category : manager.createRecipeCategoryLookup().includeHidden().get().toList()) {
+                        if (!"industrialforegoing".equals(category.getRecipeType().getUid().getNamespace())) continue;
+                        categories++;
+                        count += manager.createRecipeLookup((mezz.jei.api.recipe.RecipeType) category.getRecipeType()).includeHidden().get().count();
+                    }
+                    var focusFactory = runtime.getJeiHelpers().getFocusFactory();
+                    var bucket = new ItemStack(com.buuz135.industrial.module.ModuleCore.LATEX.getBucketFluid().get());
+                    bucketOut = manager.createRecipeLookup(com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.FLUID_EXTRACTOR)
+                            .limitFocus(List.of(focusFactory.createFocus(mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT, mezz.jei.api.constants.VanillaTypes.ITEM_STACK, bucket))).get().count() > 0;
+                    bucketIn = manager.createRecipeLookup(com.buuz135.industrial.plugin.jei.category.LatexProcessingUnitCategory.RECIPE_TYPE)
+                            .limitFocus(List.of(focusFactory.createFocus(mezz.jei.api.recipe.RecipeIngredientRole.INPUT, mezz.jei.api.constants.VanillaTypes.ITEM_STACK, bucket))).get().count() > 0;
+                    dryRubber = manager.createRecipeLookup(com.buuz135.industrial.plugin.jei.category.LatexProcessingUnitCategory.RECIPE_TYPE)
+                            .limitFocus(List.of(focusFactory.createFocus(mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT, mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                                    new ItemStack(com.buuz135.industrial.module.ModuleCore.DRY_RUBBER.get())))).get().count() > 0;
+                    crusher = manager.createRecipeLookup(com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.CRUSHER).includeHidden().get().count() > 0;
+                    pitiful = manager.createRecipeLookup(com.buuz135.industrial.plugin.jei.generator.PitifulGeneratorCategory.RECIPE_TYPE).includeHidden().get().count() > 0;
+                    biofuel = manager.createRecipeLookup(com.buuz135.industrial.plugin.jei.generator.BiofuelGeneratorCategory.RECIPE_TYPE).includeHidden().get().count() == 1;
+                    fluidBuckets = jeiLookup(runtime, com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.ORE_WASHER, mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT, new ItemStack(com.buuz135.industrial.module.ModuleCore.RAW_ORE_MEAT.getBucketFluid()))
+                            && jeiLookup(runtime, com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.FERMENTER, mezz.jei.api.recipe.RecipeIngredientRole.INPUT, new ItemStack(com.buuz135.industrial.module.ModuleCore.RAW_ORE_MEAT.getBucketFluid()))
+                            && jeiLookup(runtime, com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.FERMENTER, mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT, new ItemStack(com.buuz135.industrial.module.ModuleCore.FERMENTED_ORE_MEAT.getBucketFluid()))
+                            && jeiLookup(runtime, com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.ORE_SIEVE, mezz.jei.api.recipe.RecipeIngredientRole.INPUT, new ItemStack(com.buuz135.industrial.module.ModuleCore.FERMENTED_ORE_MEAT.getBucketFluid()))
+                            && jeiLookup(runtime, com.buuz135.industrial.plugin.jei.category.SewageComposterCategory.RECIPE_TYPE, mezz.jei.api.recipe.RecipeIngredientRole.INPUT, new ItemStack(com.buuz135.industrial.module.ModuleCore.SEWAGE.getBucketFluid().get()))
+                            && jeiLookup(runtime, com.buuz135.industrial.plugin.jei.category.SludgeRefinerCategory.RECIPE_TYPE, mezz.jei.api.recipe.RecipeIngredientRole.INPUT, new ItemStack(com.buuz135.industrial.module.ModuleCore.SLUDGE.getBucketFluid().get()))
+                            && jeiLookup(runtime, com.buuz135.industrial.plugin.jei.generator.BiofuelGeneratorCategory.RECIPE_TYPE, mezz.jei.api.recipe.RecipeIngredientRole.INPUT, new ItemStack(com.buuz135.industrial.module.ModuleCore.BIOFUEL.getBucketFluid().get()))
+                            && jeiLookup(runtime, com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.BIOREACTOR, mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT, new ItemStack(com.buuz135.industrial.module.ModuleCore.BIOFUEL.getBucketFluid().get()))
+                            && jeiLookup(runtime, com.buuz135.industrial.plugin.jei.IndustrialRecipeTypes.MACHINE_PRODUCE, mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT, new ItemStack(com.buuz135.industrial.module.ModuleCore.ESSENCE.getBucketFluid().get()));
                 }
-                IndustrialForegoing.LOGGER.info("Smoke optional check: JEI industrialforegoing recipes={}", count);
+                IndustrialForegoing.LOGGER.info("Smoke optional check: JEI industrialforegoing recipes={} categories={} bucketOutput={} bucketInput={} fluidBuckets={} dryRubber={} crusher={} pitiful={} biofuel={}",
+                        count, categories, bucketOut, bucketIn, fluidBuckets, dryRubber, crusher, pitiful, biofuel);
             } catch (Throwable t) {
                 IndustrialForegoing.LOGGER.info("Smoke optional check: JEI check failed: {}", t.toString());
+            }
+        }
+
+        private static boolean jeiLookup(mezz.jei.api.runtime.IJeiRuntime runtime, mezz.jei.api.recipe.RecipeType<?> type, mezz.jei.api.recipe.RecipeIngredientRole role, ItemStack stack) {
+            var focus = runtime.getJeiHelpers().getFocusFactory().createFocus(role, mezz.jei.api.constants.VanillaTypes.ITEM_STACK, stack);
+            return runtime.getRecipeManager().createRecipeLookup((mezz.jei.api.recipe.RecipeType) type).limitFocus(List.of(focus)).get().count() > 0;
+        }
+    }
+
+    private static final class JadeCheck {
+        static void run() {
+            try {
+                boolean provider = net.fabricmc.loader.api.FabricLoader.getInstance()
+                        .getEntrypointContainers("jade", snownee.jade.api.IWailaPlugin.class)
+                        .stream().anyMatch(container -> container.getEntrypoint() instanceof com.buuz135.industrial.plugin.jade.IFJadePlugin);
+                var client = net.minecraft.client.Minecraft.getInstance();
+                com.hrznstudio.titanium.block.tile.PoweredTile<?> tile = null;
+                net.minecraft.core.BlockPos origin = client.player.blockPosition();
+                for (net.minecraft.core.BlockPos pos : net.minecraft.core.BlockPos.betweenClosed(origin.offset(-4, -3, -4), origin.offset(4, 3, 4))) {
+                    if (client.level.getBlockEntity(pos) instanceof com.hrznstudio.titanium.block.tile.PoweredTile<?> machine) {
+                        tile = machine;
+                        break;
+                    }
+                }
+                boolean energy = false;
+                boolean progress = false;
+                boolean fluid = false;
+                if (tile != null) {
+                    var lines = com.buuz135.industrial.plugin.jade.IndustrialMachineProvider.lines(tile);
+                    energy = lines.stream().anyMatch(line -> line.getString().startsWith("Energy:"));
+                    if (!tile.getProgressBars().isEmpty()) {
+                        var bar = tile.getProgressBars().getFirst();
+                        int old = bar.getProgress();
+                        bar.setProgress(Math.max(1, bar.getMaxProgress() / 2));
+                        progress = com.buuz135.industrial.plugin.jade.IndustrialMachineProvider.lines(tile).stream()
+                                .anyMatch(line -> line.getString().startsWith("Progress:"));
+                        bar.setProgress(old);
+                    }
+                    if (tile.getMultiTankComponent() != null && !tile.getMultiTankComponent().getTanks().isEmpty()) {
+                        var tank = tile.getMultiTankComponent().getTanks().iterator().next();
+                        var old = tank.getFluid();
+                        tank.setFluidStack(new dev.xhyrom.graft.fluid.FluidStack(com.buuz135.industrial.module.ModuleCore.ESSENCE.getSourceFluid().get(), 500));
+                        fluid = com.buuz135.industrial.plugin.jade.IndustrialMachineProvider.lines(tile).stream()
+                                .anyMatch(line -> line.getString().startsWith("Essence:"));
+                        tank.setFluidStack(old);
+                    }
+                }
+                IndustrialForegoing.LOGGER.info("Smoke optional check: Jade provider={} energy={} progress={} fluid={}",
+                        provider, energy, progress, fluid);
+            } catch (Throwable t) {
+                IndustrialForegoing.LOGGER.info("Smoke optional check: Jade check failed: {}", t.toString());
             }
         }
     }

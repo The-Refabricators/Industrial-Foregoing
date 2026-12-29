@@ -25,7 +25,8 @@ public class SewageComposterEmiRecipe extends CustomEmiRecipe {
 
     public SewageComposterEmiRecipe() {
         super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi/sewage_composter"), IFEmiPlugin.SEWAGE_COMPOSTER_EMI_CATEGORY,
-                List.of(SEWAGE), List.of(EmiStack.of(ModuleCore.FERTILIZER.get())));
+                appendInputBuckets(List.of(SEWAGE), new dev.xhyrom.graft.fluid.FluidStack(ModuleCore.SEWAGE.getSourceFluid(), 1000)),
+                List.of(EmiStack.of(ModuleCore.FERTILIZER.get())));
     }
 
     @Override

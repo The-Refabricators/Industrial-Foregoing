@@ -22,7 +22,7 @@ public class FluidExtractorEmiRecipe extends CustomEmiRecipe {
                 combineIng(
                         fromInput(EmiIngredient.of(recipe.value().input))
                 ),
-                fromOutput(new ItemStack(recipe.value().result.getBlock()), recipe.value().output));
+                appendOutputBuckets(fromOutput(new ItemStack(recipe.value().result.getBlock()), recipe.value().output), recipe.value().output));
         this.recipe = recipe;
     }
 

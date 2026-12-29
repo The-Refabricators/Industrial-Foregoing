@@ -22,6 +22,7 @@
 
 package com.buuz135.industrial.plugin.jei.category;
 
+import com.buuz135.industrial.plugin.jei.JEIHelper;
 import mezz.jei.api.fabric.constants.FabricTypes;
 import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.module.ModuleCore;
@@ -85,6 +86,7 @@ public class FluidExtractorCategory implements IRecipeCategory<FluidExtractorRec
             builder.addSlot(RecipeIngredientRole.OUTPUT, 27, 34).addIngredient(VanillaTypes.ITEM_STACK, out).setBackground(guiHelper.getSlotDrawable(), -1, -1);
         }
         builder.addSlot(RecipeIngredientRole.OUTPUT, 57, 1).setFluidRenderer(JeiFluids.droplets(20), false, 12, 48).setOverlay(tankOverlay, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.output));
+        JEIHelper.addFluidBucket(builder, RecipeIngredientRole.OUTPUT, recipe.output);
 
     }
 

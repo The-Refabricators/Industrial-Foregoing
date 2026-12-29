@@ -26,16 +26,27 @@ import com.buuz135.industrial.block.tile.IndustrialGeneratorTile;
 import com.buuz135.industrial.config.machine.generator.BiofuelGeneratorConfig;
 import com.buuz135.industrial.module.ModuleCore;
 import com.buuz135.industrial.module.ModuleGenerator;
+import com.buuz135.industrial.proxy.client.RecipeProgressBar;
 import com.hrznstudio.titanium.annotation.Save;
+import com.hrznstudio.titanium.api.IFactory;
+import com.hrznstudio.titanium.api.client.IScreenAddon;
 import com.hrznstudio.titanium.component.fluid.FluidTankComponent;
 import com.hrznstudio.titanium.component.fluid.SidedFluidTankComponent;
 import com.hrznstudio.titanium.component.progress.ProgressBarComponent;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
 import dev.xhyrom.graft.fluid.capability.IFluidHandler;
 
 import javax.annotation.Nonnull;
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class BiofuelGeneratorTile extends IndustrialGeneratorTile<BiofuelGeneratorTile> {
 
@@ -44,6 +55,7 @@ public class BiofuelGeneratorTile extends IndustrialGeneratorTile<BiofuelGenerat
 
     @Save
     private SidedFluidTankComponent<BiofuelGeneratorTile> biofuel;
+    private ProgressBarComponent<BiofuelGeneratorTile> bar;
 
     public BiofuelGeneratorTile(BlockPos blockPos, BlockState blockState) {
         super(ModuleGenerator.BIOFUEL_GENERATOR, blockPos, blockState);
@@ -78,10 +90,26 @@ public class BiofuelGeneratorTile extends IndustrialGeneratorTile<BiofuelGenerat
 
     @Override
     public ProgressBarComponent getProgressBar() {
-        return new ProgressBarComponent(30, 20, 0, BiofuelGeneratorConfig.maxProgress)
+        bar = new ProgressBarComponent<BiofuelGeneratorTile>(30, 20, 0, BiofuelGeneratorConfig.maxProgress) {
+            @Override
+            @Environment(EnvType.CLIENT)
+            public List<IFactory<? extends IScreenAddon>> getScreenAddons() {
+                return Collections.singletonList(() -> new RecipeProgressBar<BiofuelGeneratorTile>(30, 20, bar, getBasicTileBlock()) {
+                    @Override
+                    @Environment(EnvType.CLIENT)
+                    protected List<Component> getProgressLines() {
+                        List<Component> tooltip = new ArrayList<>();
+                        tooltip.add(Component.literal(ChatFormatting.GOLD + Component.translatable("tooltip.titanium.progressbar.progress").getString() + ChatFormatting.WHITE + new DecimalFormat().format(bar.getProgress()) + ChatFormatting.GOLD + "/" + ChatFormatting.WHITE + new DecimalFormat().format(bar.getMaxProgress())));
+                        tooltip.add(Component.literal(ChatFormatting.GOLD + Component.translatable("tooltip.industrialforegoing.generating").getString() + ChatFormatting.WHITE + getEnergyProducedEveryTick() + ChatFormatting.DARK_AQUA + " FE" + ChatFormatting.GOLD + "/" + ChatFormatting.WHITE + ChatFormatting.DARK_AQUA + "t"));
+                        return tooltip;
+                    }
+                });
+            }
+        }
                 .setComponentHarness(this)
                 .setBarDirection(ProgressBarComponent.BarDirection.VERTICAL_UP)
                 .setColor(DyeColor.CYAN);
+        return bar;
     }
 
     @Override

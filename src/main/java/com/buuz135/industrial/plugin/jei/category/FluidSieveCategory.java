@@ -22,6 +22,7 @@
 
 package com.buuz135.industrial.plugin.jei.category;
 
+import com.buuz135.industrial.plugin.jei.JEIHelper;
 import mezz.jei.api.fabric.constants.FabricTypes;
 import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.api.recipe.ore.OreFluidEntrySieve;
@@ -85,6 +86,7 @@ public class FluidSieveCategory implements IRecipeCategory<OreFluidEntrySieve> {
     public void setRecipe(IRecipeLayoutBuilder builder, OreFluidEntrySieve recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 24, 36).addIngredients(Ingredient.of(recipe.getSieveItem()));
         builder.addSlot(RecipeIngredientRole.INPUT, 1, 1).setFluidRenderer(JeiFluids.droplets(200), false, 12, 48).setOverlay(tankOverlay, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.getInput()));
+        JEIHelper.addFluidBucket(builder, RecipeIngredientRole.INPUT, recipe.getInput());
         builder.addSlot(RecipeIngredientRole.OUTPUT, 50, 17).addIngredient(VanillaTypes.ITEM_STACK, recipe.getOutput());
     }
 

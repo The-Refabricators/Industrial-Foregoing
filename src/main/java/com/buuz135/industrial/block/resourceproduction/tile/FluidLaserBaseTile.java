@@ -209,6 +209,10 @@ public class FluidLaserBaseTile extends IndustrialMachineTile<FluidLaserBaseTile
         return work;
     }
 
+    public int getMiningDepth() {
+        return miningDepth;
+    }
+
     @Override
     public boolean canAcceptAugment(ItemStack augment) {
         if (AugmentWrapper.hasType(augment, AugmentTypes.EFFICIENCY)) {

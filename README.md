@@ -58,8 +58,9 @@ inside the mod jar. Fresh Fabric worlds and datapacks are supported (see [DIFFER
 
 | Mod | Version used in development | What it adds |
 |---|---|---|
-| JEI (Fabric) | 19.21.0.247 | Recipe categories for Industrial Foregoing machines |
-| EMI (Fabric) | 1.1.20+1.21.1 | Recipe categories for Industrial Foregoing machines |
+| JEI (Fabric) | 19.21.0.247 | Recipe categories for Industrial Foregoing machines, with bucket-to-fluid lookups |
+| EMI (Fabric) | 1.1.20+1.21.1 | Recipe categories for Industrial Foregoing machines, with item and fluid lookups |
+| Jade (Fabric) | 15.11.1+fabric | Machine tooltips showing energy, progress, fluids, generator output and laser depth |
 | Patchouli (Fabric) | 1.21.1-93-FABRIC | In-game guide book and the custom Dissolution Chamber recipe page |
 | Trinkets | 3.10.0 (+ Cardinal Components API 6.1.2) | Wearing the Infinity Backpack in `chest/back` and Meat Feeder in `head/hat` (replaces Curios) |
 | FTB Chunks (Fabric) | 2101.1.25 (+ FTB Library 2101.1.41, FTB Teams 2101.1.12, Architectury 13.0.11) | Claim protection for machines and explosions |
@@ -74,6 +75,14 @@ EMI's JEI bridge can log duplicate synthetic recipe warnings for shared block/it
   required mobs for each recipe.
 - Left-click the work progress bar in a machine's screen to open that machine's recipes. The bar's tooltip says so
   when there are recipes to show. EMI is used when both viewers are installed.
+- Recipes cover every Industrial Foregoing recipe type, including Material Stonework Factory crushing, Pitiful
+  Generator fuels and Biofuel Generator output. Machine Outputs recipes list the items and fluids produced by
+  mob, animal and fluid-collecting machines, and all machines with recipes appear as catalysts/workstations in the
+  recipe viewers.
+- Fluid-producing and fluid-consuming recipes link their buckets in JEI, so looking up a bucket finds recipes that
+  make or use its fluid.
+- With Jade installed, looking at a machine shows its stored energy, active progress bars, non-empty tanks, generator
+  output per tick, and the selected mining depth on laser bases.
 
 ## Configuration
 
@@ -111,14 +120,14 @@ Other useful Gradle tasks:
 ./gradlew runServer                        # dev dedicated server
 ```
 
-The dev run directory is `run/`. By default the dev runtime includes Trinkets, Patchouli, FTB Chunks and EMI.
+The dev run directory is `run/`. By default the dev runtime includes Trinkets, Patchouli, FTB Chunks, Jade and EMI.
 Additional Gradle properties choose the optional mod set for a dev run:
 
 | Property | Effect |
 |---|---|
-| *(none)* | Trinkets, Patchouli, FTB Chunks and EMI |
-| `-Pjei` | Trinkets, Patchouli, FTB Chunks and JEI instead of EMI |
-| `-Pjei -Pemi` | Trinkets, Patchouli, FTB Chunks, JEI and EMI |
+| *(none)* | Trinkets, Patchouli, FTB Chunks, Jade and EMI |
+| `-Pjei` | Trinkets, Patchouli, FTB Chunks, Jade and JEI instead of EMI |
+| `-Pjei -Pemi` | Trinkets, Patchouli, FTB Chunks, Jade, JEI and EMI |
 | `-PnoOptional` | None of the optional mods |
 
 ### Data generation
@@ -169,8 +178,8 @@ smoke world on a dedicated server, launches the client into it, opens a machine 
 validates the client log (`scripts/check_client_log.py`), including checks that the standalone Cat Ears and
 Hydroponic Simulation Processor models and the conveyor/transporter upgrade models baked correctly, that laser
 lens previews and machine recipe shortcuts work, plus checks
-for each optional mod that is loaded (EMI/JEI recipe counts, EMI fluid droplet units, Patchouli page + book,
-Trinkets renderer, FTB Chunks manager). The GameTests cover machine capabilities and processing, NBT
+for each optional mod that is loaded (EMI/JEI recipe counts and item/bucket coverage, EMI fluid droplet units,
+Jade machine tooltip data, Patchouli page + book, Trinkets renderer, FTB Chunks manager). The GameTests cover machine capabilities and processing, NBT
 persistence, data conditions, item components, Trinkets and FTB Chunks when those mods are present.
 
 To run the smoke scripts without optional mods, pass the Gradle property through the environment:

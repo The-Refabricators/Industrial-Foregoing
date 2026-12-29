@@ -22,6 +22,7 @@
 
 package com.buuz135.industrial.plugin.jei.category;
 
+import com.buuz135.industrial.plugin.jei.JEIHelper;
 import mezz.jei.api.fabric.constants.FabricTypes;
 import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.api.recipe.ore.OreFluidEntryRaw;
@@ -85,6 +86,8 @@ public class OreWasherCategory implements IRecipeCategory<OreFluidEntryRaw> {
         builder.addSlot(RecipeIngredientRole.INPUT, 47, 1).setFluidRenderer(JeiFluids.droplets(1000), false, 12, 48).setOverlay(tankOverlay, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.getInput()));
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, 99, 1).setFluidRenderer(JeiFluids.droplets(1000), false, 12, 48).setOverlay(tankOverlay, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.getOutput()));
+        JEIHelper.addFluidBucket(builder, RecipeIngredientRole.INPUT, recipe.getInput());
+        JEIHelper.addFluidBucket(builder, RecipeIngredientRole.OUTPUT, recipe.getOutput());
     }
 
     @Override

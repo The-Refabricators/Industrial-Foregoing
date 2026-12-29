@@ -33,7 +33,7 @@ public class DyeMixerEmiRecipe extends CustomEmiRecipe {
 
     public DyeMixerEmiRecipe(int red, int green, int blue, int dye) {
         super(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "/emi/dye_mixer_" + dye), IFEmiPlugin.DYE_MIXER_EMI_CATEGORY,
-                List.of(EmiStack.EMPTY), List.of(EmiStack.of(DyeItem.byColor(DyeColor.byId(dye)))));
+                dyeInputs(red, green, blue), List.of(EmiStack.of(DyeItem.byColor(DyeColor.byId(dye)))));
 
         var redProgress = new ProgressBarScreenAddon<>(20, 0, new ProgressBarComponent<>(0, 0, 3)) {
             @Override
@@ -65,6 +65,14 @@ public class DyeMixerEmiRecipe extends CustomEmiRecipe {
         this.blueWidget = new ProgressBarEmiWidget(blueProgress, DefaultAssetProvider.DEFAULT_PROVIDER.getAsset(AssetTypes.PROGRESS_BAR_BORDER_VERTICAL).getArea());
     }
 
+    private static List<dev.emi.emi.api.stack.EmiIngredient> dyeInputs(int red, int green, int blue) {
+        List<dev.emi.emi.api.stack.EmiIngredient> list = new java.util.ArrayList<>();
+        if (red > 0) list.add(dev.emi.emi.api.stack.EmiIngredient.of(dev.xhyrom.graft.tag.Tags.Items.DYES_RED));
+        if (green > 0) list.add(dev.emi.emi.api.stack.EmiIngredient.of(dev.xhyrom.graft.tag.Tags.Items.DYES_GREEN));
+        if (blue > 0) list.add(dev.emi.emi.api.stack.EmiIngredient.of(dev.xhyrom.graft.tag.Tags.Items.DYES_BLUE));
+        return list;
+    }
+
     @Override
     public int getDisplayWidth() {
         return 112;
@@ -79,6 +87,9 @@ public class DyeMixerEmiRecipe extends CustomEmiRecipe {
     public void addWidgets(WidgetHolder widgets) {
         widgets.addFillingArrow(62, 19, 100 * 50);
         widgets.addSlot(this.getOutputs().getFirst(), 91, 1).recipeContext(this);
+        for (int i = 0; i < this.getInputs().size(); i++) {
+            widgets.addSlot(this.getInputs().get(i), 20 + i * 18, 34);
+        }
 
         widgets.add(this.redWidget);
         widgets.add(this.greenWidget);

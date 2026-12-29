@@ -36,7 +36,7 @@ public class MachineProduceEmiRecipe extends CustomEmiRecipe {
 
     private static List<EmiStack> outputs(MachineProduceWrapper recipe) {
         if (recipe.getOutputItem() == null) {
-            return List.of(EmiFluids.of(recipe.getOutputFluid()));
+            return appendOutputBuckets(List.of(EmiFluids.of(recipe.getOutputFluid())), recipe.getOutputFluid());
         }
         return Arrays.stream(recipe.getOutputItem().getItems()).map(EmiStack::of).toList();
     }

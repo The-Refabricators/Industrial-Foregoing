@@ -81,8 +81,10 @@ def main():
     if not headless and not re.search(r"Smoke tool render check: pose=true animation=true idleStable=true thirdPerson=true tools=drill=true,saw=true,hammer=true,launcher=true", log):
         errors.append("infinity tool third-person render check missing/failed")
     check_pattern("emi", r"Smoke optional check: EMI industrialforegoing recipes=[1-9]\d* fluidUnitsOk=true tankUnitsOk=true fluidStacks=[1-9]\d* categories=[1-9]\d* machineOutputs=7", "EMI recipes, fluid droplet units or machine output category missing")
+    check_pattern("emi", r"Smoke optional check: EMI itemsCovered=true bucketOutput=true bucketInput=true fluidBuckets=true crusher=true pitiful=true biofuel=true", "EMI item or machine recipe coverage check failed")
     if active_jei:
-        check_pattern("jei", r"Smoke optional check: JEI industrialforegoing recipes=([1-9]\d*)", "no industrialforegoing JEI recipes")
+        check_pattern("jei", r"Smoke optional check: JEI industrialforegoing recipes=[1-9]\d* categories=[1-9]\d* bucketOutput=true bucketInput=true fluidBuckets=true dryRubber=true crusher=true pitiful=true biofuel=true", "JEI recipe, bucket or machine coverage check failed")
+    check_pattern("jade", r"Smoke optional check: Jade provider=true energy=true progress=true fluid=true", "Jade machine provider check failed")
     check_pattern("patchouli", r"Smoke optional check: Patchouli page=true book=true ok=true", "dissolution page type or book failed to load")
     check_pattern("trinkets", r"Smoke optional check: Trinkets backpack renderer=true", "backpack renderer not registered")
     check_pattern("ftbchunks", r"Smoke optional check: FTBChunks managerLoaded=true", "chunk manager not loaded")

@@ -2,19 +2,30 @@ package com.buuz135.industrial.plugin;
 
 import com.buuz135.industrial.block.generator.tile.BioReactorTile;
 import com.buuz135.industrial.block.resourceproduction.tile.MaterialStoneWorkFactoryTile;
+import com.buuz135.industrial.config.machine.generator.PitifulGeneratorConfig;
+import com.buuz135.industrial.module.ModuleAgricultureHusbandry;
 import com.buuz135.industrial.module.ModuleCore;
+import com.buuz135.industrial.module.ModuleResourceProduction;
 import com.buuz135.industrial.plugin.jei.StoneWorkWrapper;
 import com.buuz135.industrial.plugin.jei.category.BioReactorRecipeCategory;
+import com.buuz135.industrial.plugin.jei.generator.PitifulGeneratorFuel;
+import com.buuz135.industrial.plugin.jei.machineproduce.MachineProduceWrapper;
 import com.buuz135.industrial.recipe.StoneWorkGenerateRecipe;
 import com.hrznstudio.titanium.util.RecipeUtil;
+import dev.xhyrom.graft.fluid.FluidStack;
+import dev.xhyrom.graft.registry.NeoForgeMod;
+import net.fabricmc.fabric.api.registry.FuelRegistry;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
-import dev.xhyrom.graft.fluid.FluidStack;
+import net.minecraft.world.level.material.Fluids;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class RecipeViewerHelper {
@@ -25,6 +36,50 @@ public class RecipeViewerHelper {
             recipes.add(new BioReactorRecipeCategory.ReactorRecipeWrapper(itemTag, new FluidStack(ModuleCore.BIOFUEL.getSourceFluid().get(), 80)));
         }
         return recipes;
+    }
+
+    public static List<MachineProduceWrapper> machineProduceRecipes() {
+        return List.of(
+                new MachineProduceWrapper(ModuleAgricultureHusbandry.MOB_CRUSHER.getBlock(), new FluidStack(ModuleCore.ESSENCE.getSourceFluid().get(), 1000)),
+                new MachineProduceWrapper(ModuleAgricultureHusbandry.SLAUGHTER_FACTORY.getBlock(), new FluidStack(ModuleCore.MEAT.getSourceFluid().get(), 1000)),
+                new MachineProduceWrapper(ModuleAgricultureHusbandry.SLAUGHTER_FACTORY.getBlock(), new FluidStack(ModuleCore.PINK_SLIME.getSourceFluid().get(), 1000)),
+                new MachineProduceWrapper(ModuleAgricultureHusbandry.ANIMAL_RANCHER.getBlock(), new FluidStack(NeoForgeMod.MILK.get(), 1000)),
+                new MachineProduceWrapper(ModuleAgricultureHusbandry.SEWER.getBlock(), new FluidStack(ModuleCore.SEWAGE.getSourceFluid().get(), 1000)),
+                new MachineProduceWrapper(ModuleAgricultureHusbandry.PLANT_GATHERER.getBlock(), new FluidStack(ModuleCore.SLUDGE.getSourceFluid().get(), 1000)),
+                new MachineProduceWrapper(ModuleResourceProduction.WATER_CONDENSATOR.getBlock(), new FluidStack(Fluids.WATER, 1000))
+        );
+    }
+
+    public static List<PitifulGeneratorFuel> pitifulGeneratorFuels() {
+        List<PitifulGeneratorFuel> fuels = new ArrayList<>();
+        for (Item item : BuiltInRegistries.ITEM) {
+            if (item == Items.AIR) continue;
+            Integer burnTicks = FuelRegistry.INSTANCE.get(item);
+            if (burnTicks == null || burnTicks <= 0) continue;
+            fuels.add(new PitifulGeneratorFuel(new ItemStack(item), burnTicks, (long) burnTicks * PitifulGeneratorConfig.powerPerTick));
+        }
+        fuels.sort(Comparator.comparingLong(PitifulGeneratorFuel::totalEnergy).reversed()
+                .thenComparing(fuel -> BuiltInRegistries.ITEM.getKey(fuel.fuel().getItem()).toString()));
+        return fuels;
+    }
+
+    public static FluidStack biofuelGeneratorFuel() {
+        return new FluidStack(ModuleCore.BIOFUEL.getSourceFluid().get(), 1000);
+    }
+
+    public static long biofuelGeneratorBurnTicks() {
+        return 1000L * 4L;
+    }
+
+    public static long biofuelGeneratorTotalEnergy() {
+        return biofuelGeneratorBurnTicks() * com.buuz135.industrial.config.machine.generator.BiofuelGeneratorConfig.powerPerTick;
+    }
+
+    /** Plain bucket item for a fluid, used to link bucket lookups to fluid recipes in JEI. */
+    public static ItemStack bucketFor(FluidStack stack) {
+        if (stack.isEmpty()) return ItemStack.EMPTY;
+        Item bucket = stack.getFluid().getBucket();
+        return bucket == null || bucket == Items.AIR ? ItemStack.EMPTY : new ItemStack(bucket);
     }
 
     public static ItemStack getStoneWorkOutputFrom(ItemStack stack, MaterialStoneWorkFactoryTile.StoneWorkAction mode) {

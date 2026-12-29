@@ -22,6 +22,7 @@
 
 package com.buuz135.industrial.plugin.jei.category;
 
+import com.buuz135.industrial.plugin.jei.JEIHelper;
 import mezz.jei.api.fabric.constants.FabricTypes;
 import com.buuz135.industrial.plugin.jei.JeiFluids;
 import com.buuz135.industrial.api.recipe.ore.OreFluidEntryFermenter;
@@ -77,6 +78,8 @@ public class FermentationStationCategory implements IRecipeCategory<OreFluidEntr
     public void setRecipe(IRecipeLayoutBuilder builder, OreFluidEntryFermenter recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 47 - 45, 1).setFluidRenderer(JeiFluids.droplets(200), false, 12, 48).setOverlay(tankOverlay, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.getInput()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 99 - 45, 1).setFluidRenderer(JeiFluids.droplets(200), false, 12, 48).setOverlay(tankOverlay, 0, 0).addIngredients(FabricTypes.FLUID_STACK, JeiFluids.of(recipe.getOutput()));
+        JEIHelper.addFluidBucket(builder, RecipeIngredientRole.INPUT, recipe.getInput());
+        JEIHelper.addFluidBucket(builder, RecipeIngredientRole.OUTPUT, recipe.getOutput());
     }
 
     @Override

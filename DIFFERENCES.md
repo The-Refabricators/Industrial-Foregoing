@@ -84,6 +84,15 @@ the supported use case.
 - **Laser lens tooltips (not in upstream):** a lens lists up to three ores it boosts and up to three fluids
   that require it, followed by a count of the rest. The list comes from the loaded recipes and does not need
   a recipe viewer. It does not check whether the current depth, biome or dimension suits a recipe.
+- **Expanded recipe coverage (not in upstream):** both viewers also expose Material Stonework Factory crushing
+  recipes, Pitiful Generator fuels (from the active fuel registry), the Biofuel Generator's biofuel output, and
+  the Dye Mixer's dye inputs. Spores Recreator uses lava for Crimson/Warped fungi and water for mushrooms; the
+  Mycelial Generator recipe ids are stable across reloads; the laser drill requirement icon uses a bundled
+  texture instead of a missing `neoforge:` asset. Machine Outputs recipes are also registered as catalysts and
+  workstations for their producing machines, so looking up the machine finds its outputs as well.
+- **JEI bucket lookups (not in upstream):** JEI does not associate fluid ingredients with bucket items on
+  Fabric, so every fluid recipe adds hidden bucket ingredients in the same input/output role. Looking up a
+  bucket in JEI now finds recipes that produce or consume its fluid, matching EMI's built-in behavior.
 
 ### Patchouli (Fabric)
 
@@ -130,6 +139,16 @@ Curios is NeoForge-only, so the Fabric port uses **Trinkets** for the two Curios
   builder) and over machine explosions, not just explosions.
 - When FTB Chunks is absent the checker's default allows all operations, as upstream.
 
+### Jade (Fabric)
+
+- Upstream has no Industrial Foregoing-specific Jade code, so the port adds a client-side provider for
+  Industrial Foregoing machines. It shows stored energy, active progress bars, non-empty tanks, generator
+  output per tick and the selected mining depth of laser bases. The provider is registered only through
+  Fabric's `jade` entrypoint and no Jade classes load without the mod.
+- Graft also registers Fabric `FluidVariantAttributes` from NeoForge `FluidType` metadata, and all locales
+  include the namespaced `block.industrialforegoing.<fluid>` keys used by vanilla `LiquidBlock` fluid blocks,
+  so Jade displays fluid names rather than raw translation keys.
+
 ### NeoForge-only integrations disabled
 
 These integrations are disabled on Fabric because the target mods or APIs do not exist here. Their
@@ -144,10 +163,6 @@ never causes classloading errors:
 - **Apotheosis** — radial-mining suppression in the Infinity Drill is a no-op; the drill still
   performs its own area mining, but Apotheosis' radial affix is never suppressed because Apotheosis is
   not available on Fabric.
-- **Jade** — upstream has no Industrial Foregoing-specific Jade code to port; nothing is added.
-  Graft registers Fabric `FluidVariantAttributes` from NeoForge `FluidType` metadata, and all locales
-  include the namespaced `block.industrialforegoing.<fluid>` keys used by vanilla `LiquidBlock`
-  fluid blocks, so Jade displays fluid names rather than raw translation keys.
 - **EMI extras** — in addition to the shared recipe categories, EMI has its own Machine Outputs
   category, brewing/anvil/laser drill catalysts, all mycelial generator workstations, ghost-slot drag
   and drop for conveyor/transporter filters, and component-aware comparisons for Infinity tools and

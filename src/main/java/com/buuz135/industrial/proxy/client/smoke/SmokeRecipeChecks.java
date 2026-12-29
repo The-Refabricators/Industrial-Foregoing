@@ -124,6 +124,7 @@ public final class SmokeRecipeChecks {
     private static Set<Block> supportedMachines() {
         Set<Block> machines = new LinkedHashSet<>();
         Stream.of(ModuleCore.DISSOLUTION_CHAMBER, ModuleCore.FLUID_EXTRACTOR, ModuleCore.LATEX_PROCESSING, ModuleGenerator.BIOREACTOR,
+                ModuleGenerator.PITIFUL_GENERATOR, ModuleGenerator.BIOFUEL_GENERATOR,
                 ModuleResourceProduction.ORE_LASER_BASE, ModuleResourceProduction.FLUID_LASER_BASE, ModuleResourceProduction.LASER_DRILL,
                 ModuleResourceProduction.WASHING_FACTORY, ModuleResourceProduction.FERMENTATION_STATION, ModuleResourceProduction.FLUID_SIEVING_MACHINE,
                 ModuleResourceProduction.MATERIAL_STONEWORK_FACTORY, ModuleResourceProduction.RESOURCEFUL_FURNACE, ModuleResourceProduction.POTION_BREWER,
