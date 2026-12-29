@@ -24,7 +24,8 @@ machines, generators, transport, storage and automation tools to Fabric.
 Industrial Foregoing automates everything from farming and mob spawning to ore processing, fluids, power
 generation and item/energy teleportation. Refabricated keeps the full 3.6.40 content set — machines,
 conveyors, transporters, generators, addons, Infinity tools, the guide book, recipes, advancements and
-loot tables — and runs it on Fabric API through the bundled Fabric ports of Titanium and Graft.
+loot tables — and runs it on Fabric API through the bundled Fabric port of Titanium and the shared
+[Graft](https://github.com/The-Refabricators/Graft) compatibility layer.
 
 <p align="center">
   <img src=".github/screenshots/machine-gui.png" alt="An Industrial Foregoing machine GUI opened in game" width="720">
@@ -90,7 +91,8 @@ They are the same Forge Config API Port / Titanium TOML configs as upstream, wit
 
 ## Building from source
 
-Requires JDK 21. The Gradle wrapper is included.
+Requires JDK 21 and a checkout with submodules (`git clone --recurse-submodules`, or
+`git submodule update --init --recursive`). The Gradle wrapper is included.
 
 ```bash
 ./gradlew build
@@ -103,7 +105,7 @@ Graft jar, so Fabric API is the only external mod dependency.
 Other useful Gradle tasks:
 
 ```bash
-./gradlew :graft:build :titanium:build   # build the vendored library modules on their own
+./gradlew :graft:build :titanium:build   # build the library module and Titanium on their own
 ./gradlew runDatagen                       # regenerate recipes, tags, loot tables, blockstates and missing item models
 ./gradlew runClient                        # dev client
 ./gradlew runServer                        # dev dedicated server
@@ -210,7 +212,7 @@ license notices are preserved:
 |---|---|---|
 | Industrial Foregoing (upstream) / this port | MIT | [LICENSE](LICENSE) |
 | Titanium (Fabric port) | LGPL-3.0-only | [titanium/LICENSE.md](titanium/LICENSE.md) |
-| Graft (Fabric compatibility shim, started from NeoPort and derived in part from NeoForge) | LGPL-2.1-only | [graft/LICENSE](graft/LICENSE), [graft/NOTICE](graft/NOTICE) |
+| Graft (Fabric compatibility shim, started from NeoPort and derived in part from NeoForge) | LGPL-2.1-only | [Graft repository](https://github.com/The-Refabricators/Graft), [LICENSE](https://github.com/The-Refabricators/Graft/blob/port/fabric/1.21.1/LICENSE), [NOTICE](https://github.com/The-Refabricators/Graft/blob/port/fabric/1.21.1/NOTICE) |
 | Forge Config API Port (from Fuzs, embedded in Graft) | MPL-2.0 | embedded in the Graft jar (`LICENSE.md` and third-party notices inside) |
 | Energy API (`team.reborn.energy`) | MIT | embedded in the Graft jar |
 
@@ -221,7 +223,7 @@ contributors as noted in their sources and license files.
   contributors — the original mod, content, textures, recipes and API.
 - [Titanium](https://github.com/InnovativeOnlineIndustries/Titanium) by TheCodedOne and Buuz135 — the machine
   framework, screens and components.
-- Graft — the Fabric shim for the NeoForge API surface used by Industrial Foregoing and Titanium, started from NeoPort by Acula Corporation.
+- [Graft](https://github.com/The-Refabricators/Graft) — the shared Fabric shim for the NeoForge API surface used by Industrial Foregoing, Titanium and Create Crafts & Additions, started from NeoPort by Acula Corporation.
 
 Refabricated is an unofficial port and is not affiliated with or endorsed by the Industrial Foregoing or
 NeoForge maintainers.

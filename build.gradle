@@ -127,6 +127,7 @@ processResources {
 }
 
 subprojects {
+    if (name == 'graft') return
     apply plugin: 'fabric-loom'
     apply plugin: 'java-library'
 
@@ -178,7 +179,7 @@ subprojects {
     }
 
     processResources {
-        def props = [version: "${minecraft_version}-${[':titanium': titanium_version, ':graft': graft_version][project.path]}", minecraft_version: minecraft_version]
+        def props = [version: "${minecraft_version}-${titanium_version}", minecraft_version: minecraft_version]
         inputs.properties props
         filesMatching('fabric.mod.json') { expand props }
     }
