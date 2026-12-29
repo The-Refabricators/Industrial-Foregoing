@@ -34,7 +34,7 @@ PY
 
 # 3. Launch the client with quick play into the smoke world and capture a screenshot.
 CLIENT_LOG="$ROOT/build/client-smoke.log"
-rm -f "$CLIENT_LOG" build/client-smoke.png run/logs/latest.log run/screenshots/client-smoke.png build/client-smoke-lens.png run/screenshots/client-smoke-lens.png
+rm -f "$CLIENT_LOG" build/client-smoke.png run/logs/latest.log run/screenshots/client-smoke.png build/client-smoke-lens.png run/screenshots/client-smoke-lens.png build/client-smoke-jade.png run/screenshots/client-smoke-jade.png
 DISPLAY=:0 ./gradlew :runClient -PquickPlay=smokeworld -PsmokeGui -PsmokeToolPose ${GRADLE_EXTRA_ARGS:-} --console=plain > "$CLIENT_LOG" 2>&1 &
 CLIENT_PID=$!
 DEADLINE=$((SECONDS + 180))
@@ -67,6 +67,9 @@ if [ -s run/screenshots/client-smoke.png ]; then
 fi
 if [ -s run/screenshots/client-smoke-lens.png ]; then
   cp run/screenshots/client-smoke-lens.png build/client-smoke-lens.png
+fi
+if [ -s run/screenshots/client-smoke-jade.png ]; then
+  cp run/screenshots/client-smoke-jade.png build/client-smoke-jade.png
 fi
 kill "$CLIENT_PID" 2>/dev/null || true
 DLI_MATCH="fabric.dli.config=$ROOT/.gradle/loom-cache/launch.cfg"

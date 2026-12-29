@@ -33,8 +33,17 @@ public final class SmokeOptionalChecks {
             boolean hydroponicOk = hydroponic != null && hydroponic != missing;
             int conveyorUpgrades = com.buuz135.industrial.proxy.client.model.TransportStorageModels.CONVEYOR_UPGRADES_CACHE.size();
             int transporterUpgrades = com.buuz135.industrial.proxy.client.model.TransportStorageModels.TRANSPORTER_CACHE.size();
-            IndustrialForegoing.LOGGER.info("Smoke client check: catears={} hydroponic={} conveyorUpgrades={} transporterUpgrades={}",
-                    earsOk, hydroponicOk, conveyorUpgrades, transporterUpgrades);
+            boolean iconOk = false;
+            var iconPath = FabricLoader.getInstance().getModContainer("industrialforegoing")
+                    .flatMap(container -> container.getMetadata().getIconPath(512).flatMap(container::findPath));
+            if (iconPath.isPresent()) {
+                try (var in = java.nio.file.Files.newInputStream(iconPath.get());
+                     var image = com.mojang.blaze3d.platform.NativeImage.read(in)) {
+                    iconOk = image.getWidth() > 0 && image.getHeight() > 0;
+                }
+            }
+            IndustrialForegoing.LOGGER.info("Smoke client check: catears={} hydroponic={} icon={} conveyorUpgrades={} transporterUpgrades={}",
+                    earsOk, hydroponicOk, iconOk, conveyorUpgrades, transporterUpgrades);
         } catch (Throwable t) {
             IndustrialForegoing.LOGGER.info("Smoke client check failed: {}", t.toString());
         }
@@ -194,6 +203,10 @@ public final class SmokeOptionalChecks {
         if (FabricLoader.getInstance().isModLoaded("ftbchunks")) FTBChunksCheck.run();
     }
 
+    public static String liveJadeTooltip() {
+        return FabricLoader.getInstance().isModLoaded("jade") ? JadeCheck.liveTooltip() : "";
+    }
+
     private static final class EmiCheck {
         static void run() {
             try {
@@ -348,6 +361,13 @@ public final class SmokeOptionalChecks {
     }
 
     private static final class JadeCheck {
+        static String liveTooltip() {
+            var root = snownee.jade.overlay.WailaTickHandler.instance().rootElement;
+            if (root == null) return "";
+            String msg = root.getTooltip().getMessage();
+            return msg == null ? "" : msg.replace('\n', ' ');
+        }
+
         static void run() {
             try {
                 boolean provider = net.fabricmc.loader.api.FabricLoader.getInstance()
@@ -362,31 +382,36 @@ public final class SmokeOptionalChecks {
                         break;
                     }
                 }
-                boolean energy = false;
-                boolean progress = false;
-                boolean fluid = false;
+                boolean serverSync = false;
+                boolean noDuplicateEnergy = false;
+                boolean progressBar = false;
+                boolean progressDetails = false;
                 if (tile != null) {
-                    var lines = com.buuz135.industrial.plugin.jade.IndustrialMachineProvider.lines(tile);
-                    energy = lines.stream().anyMatch(line -> line.getString().startsWith("Energy:"));
+                    serverSync = snownee.jade.impl.WailaCommonRegistration.instance()
+                            .getBlockNBTProviders(tile.getBlockState().getBlock(), tile)
+                            .contains(com.buuz135.industrial.plugin.jade.IndustrialMachineProvider.INSTANCE);
+                    var idleData = com.buuz135.industrial.plugin.jade.IndustrialMachineProvider.writeServerData(tile);
+                    var idleTooltip = snownee.jade.api.ui.IElementHelper.get().tooltip();
+                    com.buuz135.industrial.plugin.jade.IndustrialMachineProvider.appendFromServerData(idleTooltip, idleData, false);
+                    noDuplicateEnergy = !idleTooltip.getMessage().contains("Energy:");
                     if (!tile.getProgressBars().isEmpty()) {
                         var bar = tile.getProgressBars().getFirst();
                         int old = bar.getProgress();
                         bar.setProgress(Math.max(1, bar.getMaxProgress() / 2));
-                        progress = com.buuz135.industrial.plugin.jade.IndustrialMachineProvider.lines(tile).stream()
-                                .anyMatch(line -> line.getString().startsWith("Progress:"));
+                        var activeData = com.buuz135.industrial.plugin.jade.IndustrialMachineProvider.writeServerData(tile);
+                        var compactTooltip = snownee.jade.api.ui.IElementHelper.get().tooltip();
+                        com.buuz135.industrial.plugin.jade.IndustrialMachineProvider.appendFromServerData(compactTooltip, activeData, false);
+                        var detailedTooltip = snownee.jade.api.ui.IElementHelper.get().tooltip();
+                        com.buuz135.industrial.plugin.jade.IndustrialMachineProvider.appendFromServerData(detailedTooltip, activeData, true);
+                        var tag = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("industrialforegoing", "progress_0");
+                        progressBar = !compactTooltip.get(tag).isEmpty() && compactTooltip.getMessage(tag).startsWith("Progress:");
+                        progressDetails = detailedTooltip.getMessage(tag).contains("/");
+                        noDuplicateEnergy &= !compactTooltip.getMessage().contains("Energy:");
                         bar.setProgress(old);
                     }
-                    if (tile.getMultiTankComponent() != null && !tile.getMultiTankComponent().getTanks().isEmpty()) {
-                        var tank = tile.getMultiTankComponent().getTanks().iterator().next();
-                        var old = tank.getFluid();
-                        tank.setFluidStack(new dev.xhyrom.graft.fluid.FluidStack(com.buuz135.industrial.module.ModuleCore.ESSENCE.getSourceFluid().get(), 500));
-                        fluid = com.buuz135.industrial.plugin.jade.IndustrialMachineProvider.lines(tile).stream()
-                                .anyMatch(line -> line.getString().startsWith("Essence:"));
-                        tank.setFluidStack(old);
-                    }
                 }
-                IndustrialForegoing.LOGGER.info("Smoke optional check: Jade provider={} energy={} progress={} fluid={}",
-                        provider, energy, progress, fluid);
+                IndustrialForegoing.LOGGER.info("Smoke optional check: Jade provider={} serverSync={} noDuplicateEnergy={} progressBar={} progressDetails={}",
+                        provider, serverSync, noDuplicateEnergy, progressBar, progressDetails);
             } catch (Throwable t) {
                 IndustrialForegoing.LOGGER.info("Smoke optional check: Jade check failed: {}", t.toString());
             }

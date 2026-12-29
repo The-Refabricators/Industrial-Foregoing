@@ -60,7 +60,7 @@ inside the mod jar. Fresh Fabric worlds and datapacks are supported (see [DIFFER
 |---|---|---|
 | JEI (Fabric) | 19.21.0.247 | Recipe categories for Industrial Foregoing machines, with bucket-to-fluid lookups |
 | EMI (Fabric) | 1.1.20+1.21.1 | Recipe categories for Industrial Foregoing machines, with item and fluid lookups |
-| Jade (Fabric) | 15.11.1+fabric | Machine tooltips showing energy, progress, fluids, generator output and laser depth |
+| Jade (Fabric) | 15.11.1+fabric | Server-synced machine progress bars, active generator output and laser depth (alongside Jade's energy and fluid bars) |
 | Patchouli (Fabric) | 1.21.1-93-FABRIC | In-game guide book and the custom Dissolution Chamber recipe page |
 | Trinkets | 3.10.0 (+ Cardinal Components API 6.1.2) | Wearing the Infinity Backpack in `chest/back` and Meat Feeder in `head/hat` (replaces Curios) |
 | FTB Chunks (Fabric) | 2101.1.25 (+ FTB Library 2101.1.41, FTB Teams 2101.1.12, Architectury 13.0.11) | Claim protection for machines and explosions |
@@ -81,8 +81,8 @@ EMI's JEI bridge can log duplicate synthetic recipe warnings for shared block/it
   recipe viewers.
 - Fluid-producing and fluid-consuming recipes link their buckets in JEI, so looking up a bucket finds recipes that
   make or use its fluid.
-- With Jade installed, looking at a machine shows its stored energy, active progress bars, non-empty tanks, generator
-  output per tick, and the selected mining depth on laser bases.
+- With Jade installed, looking at a machine shows live server-synced progress bars, active generator output per
+  tick, and the selected mining depth on laser bases, alongside Jade's built-in energy and fluid bars.
 
 ## Configuration
 

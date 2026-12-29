@@ -58,6 +58,7 @@ public class IndustrialForegoingClient implements ClientModInitializer {
         boolean[] idleResults = new boolean[SMOKE_TOOLS.length];
         boolean[] activeResults = new boolean[SMOKE_TOOLS.length];
         ItemStack[] savedItem = {ItemStack.EMPTY};
+        String[] jadeFirstSample = {""};
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (state[0] == 3 || client.player == null || client.level == null) return;
             if (state[0] == 10) {
@@ -119,7 +120,33 @@ public class IndustrialForegoingClient implements ClientModInitializer {
                 InfinityToolClientState.setSmokeForceAction(InfinityToolAction.NONE);
                 client.options.setCameraType(CameraType.FIRST_PERSON);
                 client.player.getInventory().setItem(client.player.getInventory().selected, savedItem[0]);
-                state[0] = 12;
+                phaseStart[0] = client.player.tickCount;
+                state[0] = 13;
+                return;
+            }
+            if (state[0] == 13 || state[0] == 14) {
+                BlockPos target = findNearestMachine(client);
+                if (target == null || !net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("jade")) {
+                    state[0] = 12;
+                    return;
+                }
+                client.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, Vec3.atCenterOf(target));
+                int elapsed = client.player.tickCount - phaseStart[0];
+                if (state[0] == 13 && elapsed >= 15) {
+                    jadeFirstSample[0] = com.buuz135.industrial.proxy.client.smoke.SmokeOptionalChecks.liveJadeTooltip();
+                    phaseStart[0] = client.player.tickCount;
+                    state[0] = 14;
+                } else if (state[0] == 14 && elapsed >= 15) {
+                    String second = com.buuz135.industrial.proxy.client.smoke.SmokeOptionalChecks.liveJadeTooltip();
+                    boolean updated = !jadeFirstSample[0].isEmpty() && !second.isEmpty() && !jadeFirstSample[0].equals(second);
+                    boolean hasProgress = second.contains("Progress:");
+                    boolean noDuplicateEnergy = !second.contains("Energy:");
+                    IndustrialForegoing.LOGGER.info("Smoke Jade live check: updated={} hasProgress={} noDuplicateEnergy={} first=[{}] second=[{}]",
+                            updated, hasProgress, noDuplicateEnergy, jadeFirstSample[0], second);
+                    net.minecraft.client.Screenshot.grab(client.gameDirectory, "client-smoke-jade.png", client.getMainRenderTarget(),
+                            message -> IndustrialForegoing.LOGGER.info("Smoke jade screenshot: {}", message.getString()));
+                    state[0] = 12;
+                }
                 return;
             }
             if (state[0] == 2) {
@@ -172,24 +199,29 @@ public class IndustrialForegoingClient implements ClientModInitializer {
             }
             if (state[0] != 0 && state[0] != 12) return;
             if (client.player.tickCount < 40) return;
-            BlockPos origin = client.player.blockPosition();
-            BlockPos nearest = null;
-            double nearestDistance = Double.MAX_VALUE;
-            for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-4, -3, -4), origin.offset(4, 3, 4))) {
-                if (client.level.getBlockEntity(pos) != null && "industrialforegoing".equals(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(client.level.getBlockState(pos).getBlock()).getNamespace())) {
-                    double distance = client.player.position().distanceToSqr(Vec3.atCenterOf(pos));
-                    if (distance < nearestDistance) {
-                        nearestDistance = distance;
-                        nearest = pos.immutable();
-                    }
-                }
-            }
-            if (nearest != null && nearestDistance <= 16.0) {
+            BlockPos nearest = findNearestMachine(client);
+            if (nearest != null) {
                 net.minecraft.world.InteractionResult result = client.gameMode.useItemOn(client.player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(nearest), Direction.UP, nearest, false));
                 IndustrialForegoing.LOGGER.info("Smoke GUI request at {} -> {}", nearest, result);
                 state[0] = 1;
             }
         });
+    }
+
+    private static BlockPos findNearestMachine(net.minecraft.client.Minecraft client) {
+        BlockPos origin = client.player.blockPosition();
+        BlockPos nearest = null;
+        double nearestDistance = Double.MAX_VALUE;
+        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-4, -3, -4), origin.offset(4, 3, 4))) {
+            if (client.level.getBlockEntity(pos) != null && "industrialforegoing".equals(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(client.level.getBlockState(pos).getBlock()).getNamespace())) {
+                double distance = client.player.position().distanceToSqr(Vec3.atCenterOf(pos));
+                if (distance <= 16.0 && distance < nearestDistance) {
+                    nearestDistance = distance;
+                    nearest = pos.immutable();
+                }
+            }
+        }
+        return nearest;
     }
 
     private static void registerToolHoldSmoke(String spec) {

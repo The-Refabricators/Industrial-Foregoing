@@ -54,8 +54,8 @@ def main():
         if not match:
             errors.append(f"optional integration check missing/failed for {mod}: {description}")
 
-    if not re.search(r"Smoke client check: catears=true hydroponic=true conveyorUpgrades=[1-9]\d* transporterUpgrades=[1-9]\d*", log):
-        errors.append("base client model check missing/failed (standalone models or upgrade models not baked)")
+    if not re.search(r"Smoke client check: catears=true hydroponic=true icon=true conveyorUpgrades=[1-9]\d* transporterUpgrades=[1-9]\d*", log):
+        errors.append("base client model/icon check missing/failed (standalone models, mod icon, or upgrade models not loaded)")
     if not re.search(r"Smoke base localization check: fluidNamesOk=true entityNameOk=true latex=Latex", log):
         errors.append("fluid/entity translations missing (Jade fluid names would show raw translation keys)")
     if "Smoke lens preview: ore=true fluid=true control=true" not in log:
@@ -84,7 +84,9 @@ def main():
     check_pattern("emi", r"Smoke optional check: EMI itemsCovered=true bucketOutput=true bucketInput=true fluidBuckets=true crusher=true pitiful=true biofuel=true", "EMI item or machine recipe coverage check failed")
     if active_jei:
         check_pattern("jei", r"Smoke optional check: JEI industrialforegoing recipes=[1-9]\d* categories=[1-9]\d* bucketOutput=true bucketInput=true fluidBuckets=true dryRubber=true crusher=true pitiful=true biofuel=true", "JEI recipe, bucket or machine coverage check failed")
-    check_pattern("jade", r"Smoke optional check: Jade provider=true energy=true progress=true fluid=true", "Jade machine provider check failed")
+    check_pattern("jade", r"Smoke optional check: Jade provider=true serverSync=true noDuplicateEnergy=true progressBar=true progressDetails=true", "Jade machine provider check failed")
+    if not headless:
+        check_pattern("jade", r"Smoke Jade live check: updated=true hasProgress=true noDuplicateEnergy=true", "Jade live progress bar sync check failed")
     check_pattern("patchouli", r"Smoke optional check: Patchouli page=true book=true ok=true", "dissolution page type or book failed to load")
     check_pattern("trinkets", r"Smoke optional check: Trinkets backpack renderer=true", "backpack renderer not registered")
     check_pattern("ftbchunks", r"Smoke optional check: FTBChunks managerLoaded=true", "chunk manager not loaded")

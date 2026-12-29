@@ -12,6 +12,7 @@
     "Acula Corporation (original NeoPort)"
   ],
   "license": "MIT",
+  "icon": "assets/industrialforegoing/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [

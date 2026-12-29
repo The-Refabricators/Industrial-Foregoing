@@ -141,10 +141,11 @@ Curios is NeoForge-only, so the Fabric port uses **Trinkets** for the two Curios
 
 ### Jade (Fabric)
 
-- Upstream has no Industrial Foregoing-specific Jade code, so the port adds a client-side provider for
-  Industrial Foregoing machines. It shows stored energy, active progress bars, non-empty tanks, generator
-  output per tick and the selected mining depth of laser bases. The provider is registered only through
-  Fabric's `jade` entrypoint and no Jade classes load without the mod.
+- Upstream has no Industrial Foregoing-specific Jade code, so the port adds a Jade block data and tooltip
+  provider for Industrial Foregoing machines. It syncs active machine progress bars, active generator output
+  per tick and the selected mining depth of laser bases from the server and renders progress as Jade progress
+  bars, leaving energy and fluid tanks to Jade's built-in universal storage bars. The provider is registered
+  only through Fabric's `jade` entrypoint and no Jade classes load without the mod.
 - Graft also registers Fabric `FluidVariantAttributes` from NeoForge `FluidType` metadata, and all locales
   include the namespaced `block.industrialforegoing.<fluid>` keys used by vanilla `LiquidBlock` fluid blocks,
   so Jade displays fluid names rather than raw translation keys.
